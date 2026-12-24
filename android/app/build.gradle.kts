@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.guihaitao.stardew_valley_life_log_app"
+    namespace = "com.stardewvalleylifelog.stardewvalleylifelogapp"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -15,8 +15,7 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.guihaitao.stardew_valley_life_log_app"
+        applicationId = "com.stardewvalleylifelog.stardewvalleylifelogapp"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

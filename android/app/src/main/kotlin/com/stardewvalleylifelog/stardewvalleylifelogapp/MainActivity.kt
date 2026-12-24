@@ -1,4 +1,4 @@
-package com.guihaitao.stardew_valley_life_log_app
+package com.stardewvalleylifelog.stardewvalleylifelogapp
 
 import io.flutter.embedding.android.FlutterActivity
 
