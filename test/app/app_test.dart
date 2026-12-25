@@ -3,6 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stardew_valley_life_log_app/app/app.dart';
 import 'package:stardew_valley_life_log_app/features/home/presentation/home_page.dart';
+import 'package:stardew_valley_life_log_app/features/home/presentation/providers/life_log_controller.dart';
+
+import '../helpers/life_log_controller_fakes.dart';
 
 void main() {
   testWidgets('App 初始显示首页并可切换主题模式', (WidgetTester tester) async {
@@ -13,7 +16,14 @@ void main() {
       tester.platformDispatcher.clearLocalesTestValue();
     });
 
-    await tester.pumpWidget(const ProviderScope(child: App()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          lifeLogControllerProvider.overrideWith(EmptyLifeLogController.new),
+        ],
+        child: const App(),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.byType(HomePage), findsOneWidget);
