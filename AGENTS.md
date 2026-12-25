@@ -24,7 +24,7 @@
 | 目的             | 命令                                                    |
 | ---------------- | ------------------------------------------------------- |
 | 安装项目固定 SDK | `fvm install`                                           |
-| 安装锁定依赖     | `fvm flutter pub get`                                   |
+| 安装依赖         | `fvm flutter pub add`                                   |
 | 运行应用         | `fvm flutter run`                                       |
 | 静态检查         | `fvm flutter analyze`                                   |
 | 运行测试         | `fvm flutter test`                                      |
@@ -38,7 +38,6 @@
 ## 依赖规则
 
 - 新增第三方依赖前须评估是否为**成熟、维护活跃**的包：优先官方（flutter.dev / dart.dev）或社区广泛使用、近期持续发布、有持续测试、issue 响应活跃的包；避免长期停更、来源不明或单人维护的小众包。
-- 修改 `pubspec.yaml` 后必须执行 `fvm flutter pub get` 并一并提交 `pubspec.lock`；`pubspec.lock` 必须纳入版本控制，不得加入 `.gitignore`。
 - 不要随意执行 `fvm flutter pub upgrade` / `--major-versions`；依赖升级需单独评估影响并在提交中说明。
 - 新增依赖时在提交说明中记录选择理由（为何成熟、维护活跃）。
 
