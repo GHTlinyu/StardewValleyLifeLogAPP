@@ -23,6 +23,13 @@ dependencies:
 
   # Cupertino 风格图标字体（Flutter 官方维护）
   cupertino_icons: ^1.0.8
+  go_router: ^18.2.1
+  flutter_riverpod: ^3.5.0
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.3
+  drift: ^2.36.0
+  drift_flutter: ^0.3.1
 
 dev_dependencies:
   flutter_test:
@@ -31,12 +38,18 @@ dev_dependencies:
   # Flutter 官方推荐的 lint 规则集（flutter.dev 维护）
   flutter_lints: ^6.0.0
 
+  # Drift 代码生成（与 drift 2.36.0 配套）
+  drift_dev: ^2.36.0
+  build_runner: ^2.17.2
+
 flutter:
+  generate: true
   uses-material-design: true
 
   # 资源与字体在需要时再开启：
-  # assets:
-  #   - assets/images/
+  assets:
+    - assets/images/
+    - assets/icons/
   #
   # fonts:
   #   - family: ...

@@ -1,0 +1,43 @@
+{
+  "@@locale": "en",
+  "appTitle": "Stardew Valley Life Log",
+  "@appTitle": {
+    "description": "The application title."
+  },
+  "homeTitle": "Home",
+  "@homeTitle": {
+    "description": "Title of the home page."
+  },
+  "homeWelcome": "Stardew Valley Life Log",
+  "@homeWelcome": {
+    "description": "Welcome text on the home page."
+  },
+  "homeGoToUser": "Go to User Page",
+  "@homeGoToUser": {
+    "description": "Button label that navigates to the user page."
+  },
+  "userTitle": "User",
+  "@userTitle": {
+    "description": "Title of the user page."
+  },
+  "userInfo": "User Info",
+  "@userInfo": {
+    "description": "Placeholder content on the user page."
+  },
+  "themeModeTitle": "Theme",
+  "@themeModeTitle": {
+    "description": "Tooltip and title of the theme mode selector."
+  },
+  "themeModeSystem": "System",
+  "@themeModeSystem": {
+    "description": "Theme mode option that follows the system setting."
+  },
+  "themeModeLight": "Light",
+  "@themeModeLight": {
+    "description": "Light theme mode option."
+  },
+  "themeModeDark": "Dark",
+  "@themeModeDark": {
+    "description": "Dark theme mode option."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "@@locale": "zh",
+  "appTitle": "星露谷生活日志",
+  "homeTitle": "首页",
+  "homeWelcome": "星露谷生活日志",
+  "homeGoToUser": "进入用户页",
+  "userTitle": "用户",
+  "userInfo": "用户信息",
+  "themeModeTitle": "主题",
+  "themeModeSystem": "跟随系统",
+  "themeModeLight": "浅色",
+  "themeModeDark": "深色"
+}

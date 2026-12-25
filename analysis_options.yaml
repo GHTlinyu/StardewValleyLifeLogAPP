@@ -14,6 +14,8 @@ analyzer:
     - build/**
     - android/**
     - ios/**
+    # 生成代码（如 Drift 的 *.g.dart）不参与静态检查
+    - "**/*.g.dart"
 
 linter:
   # The lint rules applied to this project can be customized in the

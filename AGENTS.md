@@ -30,6 +30,8 @@
 | 运行测试         | `fvm flutter test`                                      |
 | 格式化 Dart      | `fvm dart format .`                                     |
 | 检查 Dart 格式   | `fvm dart format --output=none --set-exit-if-changed .` |
+| 生成本地化代码   | `fvm flutter gen-l10n`                                  |
+| 生成 Drift 代码  | `fvm dart run build_runner build`                       |
 
 提交代码前至少保证 `fvm flutter analyze`、`fvm flutter test`、`fvm dart format --output=none --set-exit-if-changed .` 全部通过。
 
@@ -44,6 +46,10 @@
 
 - Dart 代码遵循 `analysis_options.yaml` 中的 `flutter_lints` 规则与 `fvm dart format` 输出；不要无故禁用 lint（确需禁用时在代码中注释说明原因）。
 - 代码标识符与提交信息使用英文。
+- 测试目录采用与 `lib/` 镜像的结构：`lib/<path>/<name>.dart` 对应 `test/<path>/<name>_test.dart`。
+- 状态管理统一使用 `flutter_riverpod`：共享状态使用 `NotifierProvider` + `Notifier` 定义在所属模块（如 `lib/app/theme/theme_mode_provider.dart`），`main.dart` 用 `ProviderScope` 包裹 `App`，组件使用 `ConsumerWidget` 并通过 `ref.watch` / `ref.read` 读写状态。
+- 本地持久化使用 Drift：数据库定义、连接与 Provider 位于 `lib/core/storage/`，业务查询封装在 `features/<feature>/data/repositories/`；修改表结构后执行 `fvm dart run build_runner build` 生成 `*.g.dart`（生成文件需提交，不手改）。
+- 用户可见文案统一通过 `AppLocalizations.of(context)` 从 `lib/l10n` 获取，不硬编码；新增或修改文案时同步更新 `lib/l10n/app_en.arb`（模板）与 `app_zh.arb`，并执行 `fvm flutter gen-l10n`。
 - 不要修改生成物或本机文件：`build/`、`.dart_tool/`、`.fvm/`、`android/local.properties`、签名文件（keystore/jks/key.properties）等。平台模板文件（`android/`、`ios/`）仅在确有需要时做最小改动。
 
 ## 文档维护
@@ -51,16 +57,17 @@
 - 文档与面向用户的文案使用简体中文。
 - 命令、约定、目录结构变化 → 更新本文件
 - 若发现代码与细则不一致，先指出并向用户确认，不要默默选择一方。
-- 开发中发生故障异常，记录在[docs/troubleshooting.md](docs/troubleshooting.md)。
+- 开发中发生故障异常：记录在[docs/troubleshooting.md](docs/troubleshooting.md) 中，只记录现象与原因。
 
 ## 目录结构
 
 ```text
 .
 ├── lib/                  # 应用代码
-├── test/                 # 单元测试 / Widget 测试
+├── test/                 # 测试代码（与 lib/ 镜像结构）
 ├── android/  ios/        # 平台工程
 ├── docs/                 # 项目文档
+├── l10n.yaml             # 本地化生成配置
 ├── .fvmrc                # FVM 固定的 Flutter 版本
 ├── .fvm/                 # FVM 本机缓存与链接
 ├── pubspec.yaml          # 依赖与 Dart 约束
