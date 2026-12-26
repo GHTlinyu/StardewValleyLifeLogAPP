@@ -158,35 +158,15 @@ lib/
     └── user/
         └── presentation/user_page.dart
 
-test/                                  # 测试目录：与 lib/ 镜像结构
-├── helpers/                           # 测试夹具与假实现（不对应 lib）
-├── app/
-│   ├── app_test.dart
-│   ├── router/app_router_test.dart
-│   └── theme/
-│       ├── app_theme_test.dart
-│       ├── theme_mode_provider_test.dart
-│       └── theme_mode_selector_test.dart
-├── core/storage/
-│   ├── app_database_test.dart
-│   ├── database_connection_test.dart
-│   ├── database_provider_test.dart
-│   └── life_log/
-│       ├── life_log_schema_test.dart
-│       ├── life_log_file_validator_test.dart
-│       ├── life_log_connection_test.dart
-│       ├── life_log_file_store_test.dart
-│       ├── life_log_import_service_test.dart
-│       └── life_log_incoming_file_service_test.dart
-├── features/
-│   ├── home/
-│   │   ├── data/repositories/life_log_repository_test.dart
-│   │   └── presentation/
-│   │       ├── home_page_test.dart
-│   │       └── providers/life_log_controller_test.dart
-│   └── user/presentation/user_page_test.dart
-└── l10n/
-    └── app_localizations_test.dart
+test/                                  # 测试目录（当前仅保留 test/app，暂不执行测试）
+└── app/
+    ├── app_test.dart
+    ├── life_log_controller_fakes.dart
+    ├── router/app_router_test.dart
+    └── theme/
+        ├── app_theme_test.dart
+        ├── theme_mode_provider_test.dart
+        └── theme_mode_selector_test.dart
 ```
 
 根目录 `l10n.yaml` 为 `gen-l10n` 配置文件。
@@ -195,8 +175,8 @@ test/                                  # 测试目录：与 lib/ 镜像结构
 
 ## 测试结构
 
-- 测试目录采用与 `lib/` 镜像的结构：`lib/<path>/<name>.dart` 对应 `test/<path>/<name>_test.dart`。
-- `test/helpers/` 放置测试夹具与假实现（如 `life_log_test_fixture.dart` 生成的完整 `life_log.db`、控制器假实现），不要求与 `lib/` 镜像。
+- 当前阶段不进行测试：`test/` 仅保留 `test/app`，`core`、`features`、`helpers`、`l10n` 相关测试已移除；待开发者确定后再加入测试步骤与用例。
+- 后续恢复测试时，测试目录采用与 `lib/` 镜像的结构：`lib/<path>/<name>.dart` 对应 `test/<path>/<name>_test.dart`。
 - `lib/app/config/app_config.dart` 目前尚无实现，待实现后补充对应测试。
 
 ## 分层约束

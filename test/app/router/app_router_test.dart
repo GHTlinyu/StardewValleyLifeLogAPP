@@ -7,7 +7,7 @@ import 'package:stardew_valley_life_log_app/features/home/presentation/providers
 import 'package:stardew_valley_life_log_app/features/user/presentation/user_page.dart';
 import 'package:stardew_valley_life_log_app/l10n/app_localizations.dart';
 
-import '../../helpers/life_log_controller_fakes.dart';
+import '../life_log_controller_fakes.dart';
 
 void main() {
   group('AppRoutePaths', () {

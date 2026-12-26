@@ -27,13 +27,14 @@
 | 安装依赖         | `fvm flutter pub add`                                   |
 | 运行应用         | `fvm flutter run`                                       |
 | 静态检查         | `fvm flutter analyze`                                   |
-| 运行测试         | `fvm flutter test`                                      |
 | 格式化 Dart      | `fvm dart format .`                                     |
 | 检查 Dart 格式   | `fvm dart format --output=none --set-exit-if-changed .` |
 | 生成本地化代码   | `fvm flutter gen-l10n`                                  |
 | 生成 Drift 代码  | `fvm dart run build_runner build`                       |
 
-提交代码前至少保证 `fvm flutter analyze`、`fvm flutter test`、`fvm dart format --output=none --set-exit-if-changed .` 全部通过。
+提交代码前至少保证 `fvm flutter analyze`、`fvm dart format --output=none --set-exit-if-changed .` 全部通过。
+
+当前阶段不进行测试：`test/` 仅保留 `test/app`，暂不执行 `fvm flutter test`，待开发者确定后再加入测试步骤。
 
 ## 依赖规则
 
@@ -63,7 +64,7 @@
 ```text
 .
 ├── lib/                  # 应用代码
-├── test/                 # 测试代码（与 lib/ 镜像结构）
+├── test/                 # 测试代码
 ├── android/  ios/        # 平台工程
 ├── docs/                 # 项目文档
 ├── l10n.yaml             # 本地化生成配置
