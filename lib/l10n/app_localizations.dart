@@ -104,6 +104,18 @@ abstract class AppLocalizations {
   /// **'Stardew Valley Life Log'**
   String get appTitle;
 
+  /// No description provided for @navDiary.
+  ///
+  /// In en, this message translates to:
+  /// **'Diary'**
+  String get navDiary;
+
+  /// No description provided for @navVillagers.
+  ///
+  /// In en, this message translates to:
+  /// **'Villagers'**
+  String get navVillagers;
+
   /// No description provided for @homeTitle.
   ///
   /// In en, this message translates to:
@@ -116,23 +128,29 @@ abstract class AppLocalizations {
   /// **'Stardew Valley Life Log'**
   String get homeWelcome;
 
-  /// No description provided for @homeGoToUser.
-  ///
-  /// In en, this message translates to:
-  /// **'User Page'**
-  String get homeGoToUser;
-
   /// No description provided for @userTitle.
   ///
   /// In en, this message translates to:
   /// **'User'**
   String get userTitle;
 
-  /// No description provided for @userInfo.
+  /// No description provided for @languageTitle.
   ///
   /// In en, this message translates to:
-  /// **'User Info'**
-  String get userInfo;
+  /// **'Language'**
+  String get languageTitle;
+
+  /// No description provided for @languageChinese.
+  ///
+  /// In en, this message translates to:
+  /// **'简体中文'**
+  String get languageChinese;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
 
   /// No description provided for @themeModeTitle.
   ///

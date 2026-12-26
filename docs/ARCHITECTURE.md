@@ -9,20 +9,21 @@
   - `lib/app/router/app_router.dart`：基于 `go_router` 的路由表；
   - `lib/features/`：按功能划分的页面，当前包含 `home`、`user` 两个页面；
   - `lib/l10n/`：本地化资源（ARB）与 `gen-l10n` 生成代码；
-  - `lib/app/theme/`：浅色/深色主题与主题模式状态管理（Riverpod demo）；
+  - `lib/app/theme/`：浅色/深色主题与主题模式状态管理（Riverpod）；`lib/app/localization/`：默认中文的语言状态管理；
   - `lib/core/storage/`：Drift 数据库管理，分为 `local_database/`（本地数据库）与 `life_log_database/`（上传的 `life_log.db` 只读数据库），模块说明见 [../lib/core/storage/README.md](../lib/core/storage/README.md)；
   - `lib/features/home/`：首页游戏日志功能（导入 `life_log.db` + 日志列表展示）。
 
 ## 路由
 
 - 路由方案：`go_router`。
-- 路由表位于 `lib/app/router/app_router.dart`，路径常量见 `AppRoutePaths`：
+- 路由表位于 `lib/app/router/app_router.dart`，使用 `StatefulShellRoute.indexedStack` 承载底部导航，路径常量见 `AppRoutePaths`：
 
-| 页面   | 路径    | 常量                | 页面文件                                               |
-| ------ | ------- | ------------------- | ------------------------------------------------------ |
-| 首页   | `/`     | `AppRoutePaths.home` | `lib/features/home/presentation/home_page.dart`        |
-| 用户页 | `/user` | `AppRoutePaths.user` | `lib/features/user/presentation/user_page.dart`        |
+| 页面   | 路径    | 常量                 | 页面文件                                        | 底部导航 |
+| ------ | ------- | -------------------- | ----------------------------------------------- | -------- |
+| 首页   | `/`     | `AppRoutePaths.home` | `lib/features/home/presentation/home_page.dart` | 日记     |
+| 用户页 | `/user` | `AppRoutePaths.user` | `lib/features/user/presentation/user_page.dart` | 老乡     |
 
+- 底部导航壳位于 `lib/app/router/app_shell.dart`（`AppShell`），使用 Material `NavigationBar` 在「日记」与「老乡」两个 Tab 间切换，并保留各分支页面状态。
 - 页面统一放在 `lib/features/<feature>/presentation/` 下；新增页面时同步在 `app_router.dart` 注册路由。
 
 ## 状态管理（Riverpod）
@@ -35,7 +36,8 @@
   - Widget 使用 `ConsumerWidget`（或 `Consumer`）获取 `WidgetRef`，通过 `ref.watch` 读取状态、`ref.read(provider.notifier)` 调用方法修改状态；
   - 状态类命名使用 `XxxNotifier` / `XxxController`，Provider 使用 `xxxProvider`。
 - 当前实现：
-  - **主题模式**：`lib/app/theme/theme_mode_provider.dart`（`themeModeProvider`）、`app_theme.dart`、`theme_mode_selector.dart`；
+  - **主题模式**：`lib/app/theme/theme_mode_provider.dart`（`themeModeProvider`）、`app_theme.dart`；切换入口位于用户模块 `lib/features/user/presentation/widgets/theme_mode_selector.dart`；
+  - **语言状态**：`lib/app/localization/locale_provider.dart`（`localeProvider`，默认中文 `zh`，支持简体中文 / English 切换）；切换入口位于用户模块 `lib/features/user/presentation/widgets/language_selector.dart`；
   - **首页日志**：`lib/features/home/presentation/providers/life_log_controller_provider.dart` 中的 `lifeLogControllerProvider`（`AsyncNotifierProvider<LifeLogController, LifeLogHomeState>`），负责导入文件、打开只读数据库、加载日志与错误状态。
 - 测试：单元测试使用 `ProviderContainer`；Widget 测试使用 `ProviderScope` 或 `UncontrolledProviderScope` 提供作用域。
 
@@ -43,7 +45,7 @@
 
 - 数据来源：由 `StardewValleyLifeLog` Mod 生成的 `life_log.db`，由外部导入 App 后只读展示。
 - 数据库结构：见 [event-database-schema.md](event-database-schema.md)。
-  - `game_events` 公共事件表 + 27 张事件详情表（1:1，`game_event_id` 唯一）+ 11 张子表（1:N）。
+  - `game_events` 公共事件表 + 事件详情表（1:1，`game_event_id` 唯一）+子表（1:N）。
   - 无 SQLite 外键，关联均通过 `game_event_id = game_events.id` 逻辑关联；详情缺失时兼容为空。
   - `occurred_at` 按 ISO 8601 文本读取；布尔值 `0/1`；品质为 `0/1/2/4`。
 - 读取方案：通过 `lib/core/storage/life_log_database/life_log_database_connection.dart` 的入口 `openLifeLogDatabase(path)`，内部由 `sqlite3` 以 `OpenMode.readOnly` 打开文件，经 `NativeDatabase.opened(..., enableMigrations: false)` 包装为 Drift 数据库 `LifeLogDatabase`，并通过 `closeLifeLogDatabase(database)` 关闭；表定义位于 `lib/core/storage/life_log_database/tables/`（每个事件一个文件），用于强类型查询。
@@ -52,20 +54,6 @@
   2. `LifeLogFileValidator` 校验：SQLite 可只读打开且包含 `game_events` 表。
   3. `LifeLogImportService` 先复制到应用私有目录临时文件并再次校验，成功后替换为 `<应用文档目录>/life_log.db`；再次导入直接覆盖。
   4. 不保存导入元信息，仅根据应用私有目录中该文件是否存在判断是否已导入。
-- 目录与职责：
-  - `lib/core/storage/life_log_database/life_log_database.dart`：`LifeLogDatabase`（39 张表）、生成的 `life_log_database.g.dart` 与 `tables/`（每个事件类型一个表定义文件）；
-  - `lib/core/storage/life_log_database/life_log_database_connection.dart`：上传的 `life_log.db` 的 Drift 入口 `openLifeLogDatabase(path)`（sqlite3 只读打开并包装为 Drift 数据库）与关闭方法 `closeLifeLogDatabase(database)`；
-  - `lib/features/home/domain/errors/life_log_exception.dart`：`life_log.db` 导入/读取错误码与异常；
-  - `lib/features/home/data/services/`：`life_log.db` 上传/导入相关服务：
-    - `life_log_import_service.dart`：`LifeLogImportService`，封装文件选择、校验、复制/覆盖、查询与删除；
-    - `life_log_file_validator.dart`：`LifeLogFileValidator`，校验 SQLite 文件是否可读且包含 `game_events` 表；
-    - `life_log_incoming_file_service.dart`：接收原生端转交的分享/打开文件路径；
-  - `lib/features/home/utils/`：工具：
-    - `life_log_file_picker.dart`：`file_picker` 封装（可替换接口 `LifeLogFilePicker` / `NativeLifeLogFilePicker`）；
-  - `lib/features/home/domain/entities/`：`LifeLogEvent`、`LifeLogEventDetail`（27 种事件详情强类型模型及子条目模型）；
-  - `lib/features/home/data/repositories/life_log_repository.dart`：读取 `game_events` 并按事件类型批量加载详情/子表，转换为领域模型；
-  - `lib/features/home/presentation/`：首页状态视图、`LifeLogEventCard` 事件卡片、`life_log_localization.dart` 事件类型/分类/枚举显示名映射（中文优先，未知值回退原始英文标识）。
-- 当前范围（第一版）：仅支持“导入 + 列表展示”；不包含分页/筛选/独立详情页/多份数据库管理/导入元信息持久化。
 - 已知约束：文件校验仅要求 SQLite 可只读打开且包含 `game_events` 表；若 Mod 后续变更表结构需同步更新 `tables/`、`life_log_database.dart` 并执行 `fvm dart run build_runner build`。
 
 ## 本地化
@@ -75,11 +63,10 @@
   - `app_en.arb`：英文模板文件；
   - `app_zh.arb`：中文翻译；
   - `app_localizations.dart`、`app_localizations_en.dart`、`app_localizations_zh.dart`：由 `fvm flutter gen-l10n` 生成的文件（需提交到 git，不要手改）。
-- 支持语言：中文（`zh`，默认/回退语言）、英文（`en`）。
+- 支持语言：中文（`zh`，默认/回退语言）、英文（`en`）；应用默认显示中文，可通过用户页（老乡）的语言切换入口切换。
 - 使用方式：
-  - `App` 中配置 `localizationsDelegates`、`supportedLocales` 与 `onGenerateTitle`；
+  - `App` 中配置 `localizationsDelegates`、`supportedLocales`、`onGenerateTitle`，并通过 `localeProvider` 设置 `MaterialApp.locale`（默认 `zh`）；
   - 页面通过 `AppLocalizations.of(context).<key>` 获取文案（`nullable-getter: false`，无需判空）。
-- 当前覆盖：应用标题、首页/用户页文案、主题菜单、导入/空状态/错误提示，以及 27 种事件名称、分类/枚举显示名与详情字段标签；未映射的未知枚举值回退显示原始英文标识。
 - 新增文案流程：
   1. 在 `lib/l10n/app_en.arb` 增加 key；
   2. 在 `lib/l10n/app_zh.arb` 补充中文翻译；
@@ -113,11 +100,13 @@ lib/
 ├── app/                               # 应用级配置与装配
 │   ├── app.dart                       # 应用根 Widget（ConsumerWidget + MaterialApp.router）
 │   ├── config/app_config.dart         # 应用配置（待补充）
+│   ├── localization/
+│   │   └── locale_provider.dart       # 语言状态（默认中文 zh）
 │   ├── router/app_router.dart         # go_router 路由表
+│   ├── router/app_shell.dart          # 底部导航壳（日记 / 老乡）
 │   └── theme/
 │       ├── app_theme.dart             # 浅色/深色主题定义
-│       ├── theme_mode_provider.dart   # 主题模式状态（Riverpod）
-│       └── theme_mode_selector.dart   # 主题模式选择按钮
+│       └── theme_mode_provider.dart   # 主题模式状态（Riverpod）
 ├── core/                              # 基础设施
 │   └── storage/
 │       ├── local_database/            # 本地数据库管理
@@ -158,7 +147,11 @@ lib/
     │   └── utils/                     # 文件选择工具
     │       └── life_log_file_picker.dart
     └── user/
-        └── presentation/user_page.dart
+        └── presentation/
+            ├── user_page.dart
+            └── widgets/
+                ├── language_selector.dart
+                └── theme_mode_selector.dart
 
 test/                                  # 测试目录（当前仅保留 test/app，暂不执行测试）
 └── app/

@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
-import 'package:stardew_valley_life_log_app/app/theme/theme_mode_selector.dart';
 import 'package:stardew_valley_life_log_app/features/home/presentation/life_log_localization.dart';
 import 'package:stardew_valley_life_log_app/features/home/presentation/providers/life_log_controller_provider.dart';
 import 'package:stardew_valley_life_log_app/features/home/presentation/widgets/life_log_event_card.dart';
@@ -31,12 +29,6 @@ class HomePage extends ConsumerWidget {
                       .pickAndImport(),
             icon: const Icon(Icons.file_open_outlined),
           ),
-          IconButton(
-            tooltip: l10n.homeGoToUser,
-            onPressed: () => context.push('/user'),
-            icon: const Icon(Icons.person_outline),
-          ),
-          const ThemeModeSelector(),
         ],
       ),
       body: state.when(

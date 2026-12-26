@@ -8,6 +8,8 @@
 - **形态**：Flutter 移动端应用，目标平台为 Android 与 iOS
 - **标识**：Dart 包名 `stardew_valley_life_log_app`；Android `applicationId` / `namespace` 为 `com.stardewvalleylifelog.stardewvalleylifelogapp`，iOS Bundle ID 为 `com.stardewvalleylifelog.stardewvalleylifelogapp`
 
+开始前请先阅读docs/ARCHITECTURE.md理解项目结构
+
 ## 技术栈
 
 | 组件    | 版本            |
@@ -85,3 +87,8 @@
 ├── analysis_options.yaml # 静态检查规则
 └── .prettierignore       # Prettier
 ```
+
+## 相关文档
+
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)：项目架构、路由、状态管理、目录结构与分层说明。
+- [docs/troubleshooting.md](docs/troubleshooting.md)：开发故障现象与原因记录。

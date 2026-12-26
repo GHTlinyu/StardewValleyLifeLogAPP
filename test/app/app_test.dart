@@ -33,6 +33,8 @@ void main() {
       ThemeMode.system,
     );
 
+    await tester.tap(find.text('老乡'));
+    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('主题'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('深色'));

@@ -1,4 +1,6 @@
+import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
+import 'package:stardew_valley_life_log_app/app/router/app_shell.dart';
 import 'package:stardew_valley_life_log_app/features/home/presentation/home_page.dart';
 import 'package:stardew_valley_life_log_app/features/user/presentation/user_page.dart';
 
@@ -12,15 +14,32 @@ abstract final class AppRoutePaths {
 GoRouter createAppRouter() => GoRouter(
   initialLocation: AppRoutePaths.home,
   routes: <RouteBase>[
-    GoRoute(
-      path: AppRoutePaths.home,
-      name: 'home',
-      builder: (context, state) => const HomePage(),
-    ),
-    GoRoute(
-      path: AppRoutePaths.user,
-      name: 'user',
-      builder: (context, state) => const UserPage(),
+    StatefulShellRoute.indexedStack(
+      builder: (
+        BuildContext context,
+        GoRouterState state,
+        StatefulNavigationShell navigationShell,
+      ) => AppShell(navigationShell: navigationShell),
+      branches: <StatefulShellBranch>[
+        StatefulShellBranch(
+          routes: <RouteBase>[
+            GoRoute(
+              path: AppRoutePaths.home,
+              name: 'home',
+              builder: (context, state) => const HomePage(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: <RouteBase>[
+            GoRoute(
+              path: AppRoutePaths.user,
+              name: 'user',
+              builder: (context, state) => const UserPage(),
+            ),
+          ],
+        ),
+      ],
     ),
   ],
 );

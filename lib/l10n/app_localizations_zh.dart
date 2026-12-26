@@ -13,19 +13,28 @@ class AppLocalizationsZh extends AppLocalizations {
   String get appTitle => '星露谷生活日志';
 
   @override
+  String get navDiary => '日记';
+
+  @override
+  String get navVillagers => '老乡';
+
+  @override
   String get homeTitle => '首页';
 
   @override
   String get homeWelcome => '星露谷生活日志';
 
   @override
-  String get homeGoToUser => '用户页';
-
-  @override
   String get userTitle => '用户';
 
   @override
-  String get userInfo => '用户信息';
+  String get languageTitle => '语言';
+
+  @override
+  String get languageChinese => '简体中文';
+
+  @override
+  String get languageEnglish => 'English';
 
   @override
   String get themeModeTitle => '主题';

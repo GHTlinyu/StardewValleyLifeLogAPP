@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stardew_valley_life_log_app/app/theme/theme_mode_provider.dart';
-import 'package:stardew_valley_life_log_app/app/theme/theme_mode_selector.dart';
+import 'package:stardew_valley_life_log_app/features/user/presentation/widgets/theme_mode_selector.dart';
 import 'package:stardew_valley_life_log_app/l10n/app_localizations.dart';
 
 void main() {

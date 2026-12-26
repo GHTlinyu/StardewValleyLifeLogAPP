@@ -13,19 +13,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Stardew Valley Life Log';
 
   @override
+  String get navDiary => 'Diary';
+
+  @override
+  String get navVillagers => 'Villagers';
+
+  @override
   String get homeTitle => 'Home';
 
   @override
   String get homeWelcome => 'Stardew Valley Life Log';
 
   @override
-  String get homeGoToUser => 'User Page';
-
-  @override
   String get userTitle => 'User';
 
   @override
-  String get userInfo => 'User Info';
+  String get languageTitle => 'Language';
+
+  @override
+  String get languageChinese => '简体中文';
+
+  @override
+  String get languageEnglish => 'English';
 
   @override
   String get themeModeTitle => 'Theme';
