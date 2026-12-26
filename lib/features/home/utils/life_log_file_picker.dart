@@ -1,5 +1,5 @@
 import 'package:file_picker/file_picker.dart';
-import 'package:stardew_valley_life_log_app/core/storage/life_log/life_log_exception.dart';
+import 'package:stardew_valley_life_log_app/features/home/domain/errors/life_log_exception.dart';
 
 /// 选择 `life_log.db` 文件的能力抽象，便于测试替换。
 abstract interface class LifeLogFilePicker {

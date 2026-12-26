@@ -1,5 +1,5 @@
 import 'package:drift/drift.dart';
-import 'package:stardew_valley_life_log_app/core/storage/life_log/database/life_log_database.dart'
+import 'package:stardew_valley_life_log_app/core/storage/life_log_database/life_log_database.dart'
     as drift_db;
 import 'package:stardew_valley_life_log_app/features/home/domain/entities/life_log_event.dart';
 import 'package:stardew_valley_life_log_app/features/home/domain/entities/life_log_event_detail.dart';

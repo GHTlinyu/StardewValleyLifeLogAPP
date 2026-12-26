@@ -2,14 +2,13 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:stardew_valley_life_log_app/core/storage/life_log/database/life_log_database.dart';
-import 'package:stardew_valley_life_log_app/core/storage/life_log/life_log_connection.dart';
-import 'package:stardew_valley_life_log_app/core/storage/life_log/life_log_exception.dart';
-import 'package:stardew_valley_life_log_app/core/storage/life_log/life_log_import_service.dart';
-import 'package:stardew_valley_life_log_app/core/storage/life_log/life_log_incoming_file_service.dart';
-import 'package:stardew_valley_life_log_app/core/storage/life_log/life_log_providers.dart';
+import 'package:stardew_valley_life_log_app/core/storage/life_log_database/life_log_database.dart';
+import 'package:stardew_valley_life_log_app/core/storage/life_log_database/life_log_database_connection.dart';
 import 'package:stardew_valley_life_log_app/features/home/data/repositories/life_log_repository.dart';
+import 'package:stardew_valley_life_log_app/features/home/data/services/life_log_import_service.dart';
+import 'package:stardew_valley_life_log_app/features/home/data/services/life_log_incoming_file_service.dart';
 import 'package:stardew_valley_life_log_app/features/home/domain/entities/life_log_event.dart';
+import 'package:stardew_valley_life_log_app/features/home/domain/errors/life_log_exception.dart';
 
 /// 首页日志状态。
 class LifeLogHomeState {
@@ -35,24 +34,24 @@ lifeLogControllerProvider =
 
 /// 首页日志状态控制器。
 class LifeLogController extends AsyncNotifier<LifeLogHomeState> {
+  final LifeLogImportService _importService = LifeLogImportService();
+  final LifeLogIncomingFileService _incomingService =
+      LifeLogIncomingFileService();
   LifeLogDatabase? _database;
 
   @override
   Future<LifeLogHomeState> build() async {
-    final LifeLogIncomingFileService incomingService = ref.read(
-      lifeLogIncomingFileServiceProvider,
-    );
-    incomingService.attach(_handleIncomingFile);
+    _incomingService.attach(_handleIncomingFile);
     ref.onDispose(() {
-      incomingService.detach();
+      _incomingService.detach();
       final LifeLogDatabase? database = _database;
       _database = null;
       if (database != null) {
-        unawaited(database.close());
+        unawaited(closeLifeLogDatabase(database));
       }
     });
 
-    final String? initialIncomingFile = await incomingService.getInitialFile();
+    final String? initialIncomingFile = await _incomingService.getInitialFile();
     if (initialIncomingFile != null && initialIncomingFile.isNotEmpty) {
       return _importAndLoad(initialIncomingFile);
     }
@@ -61,10 +60,9 @@ class LifeLogController extends AsyncNotifier<LifeLogHomeState> {
 
   /// 打开系统文件选择器并导入所选 `life_log.db`。
   Future<void> pickAndImport() async {
-    final LifeLogImportService service = ref.read(lifeLogImportServiceProvider);
     String? sourcePath;
     try {
-      sourcePath = await service.pickFile();
+      sourcePath = await _importService.pickFile();
     } catch (error, stackTrace) {
       state = AsyncError<LifeLogHomeState>(_toException(error), stackTrace);
       return;
@@ -91,8 +89,7 @@ class LifeLogController extends AsyncNotifier<LifeLogHomeState> {
   }
 
   Future<LifeLogHomeState> _loadCurrent() async {
-    final LifeLogImportService service = ref.read(lifeLogImportServiceProvider);
-    final File? file = await service.findCurrentFile();
+    final File? file = await _importService.findCurrentFile();
     if (file == null) {
       return const LifeLogHomeState.empty();
     }
@@ -108,10 +105,9 @@ class LifeLogController extends AsyncNotifier<LifeLogHomeState> {
   }
 
   Future<LifeLogHomeState> _importAndLoad(String sourcePath) async {
-    final LifeLogImportService service = ref.read(lifeLogImportServiceProvider);
     final File target;
     try {
-      target = await service.importFromPath(sourcePath);
+      target = await _importService.importFromPath(sourcePath);
     } catch (error) {
       throw _toException(error);
     }
@@ -130,7 +126,7 @@ class LifeLogController extends AsyncNotifier<LifeLogHomeState> {
 
   Future<LifeLogDatabase> _openDatabase(String path) async {
     await _closeDatabase();
-    final LifeLogDatabase database = openLifeLogDatabaseReadOnly(path);
+    final LifeLogDatabase database = openLifeLogDatabase(path);
     _database = database;
     return database;
   }
@@ -139,7 +135,7 @@ class LifeLogController extends AsyncNotifier<LifeLogHomeState> {
     final LifeLogDatabase? database = _database;
     _database = null;
     if (database != null) {
-      await database.close();
+      await closeLifeLogDatabase(database);
     }
   }
 

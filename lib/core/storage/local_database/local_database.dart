@@ -1,6 +1,6 @@
 import 'package:drift/drift.dart';
 
-part 'app_database.g.dart';
+part 'local_database.g.dart';
 
 /// 应用本地数据库。
 ///

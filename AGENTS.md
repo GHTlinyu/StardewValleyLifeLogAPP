@@ -38,19 +38,29 @@
 
 ## 依赖规则
 
+- 开发前先阅读 `pubspec.yaml`，了解项目已有依赖与能力边界，优先复用现有依赖和项目已有封装。
+- 不要引入功能重复的依赖包，也不要重复实现已有依赖已覆盖的能力；确需替换现有依赖时先与开发者确认，并同步清理旧依赖与封装，避免代码组织混乱。
 - 新增第三方依赖前须评估是否为**成熟、维护活跃**的包：优先官方（flutter.dev / dart.dev）或社区广泛使用、近期持续发布、有持续测试、issue 响应活跃的包；避免长期停更、来源不明或单人维护的小众包。
 - 不要随意执行 `fvm flutter pub upgrade` / `--major-versions`；依赖升级需单独评估影响并在提交中说明。
-- 新增依赖时在提交说明中记录选择理由（为何成熟、维护活跃）。
+- 新增依赖时在提交说明中记录选择理由（为何成熟、维护活跃），并同步更新本文件中的核心依赖清单。
 
 ## 编码约定
 
 - Dart 代码遵循 `analysis_options.yaml` 中的 `flutter_lints` 规则与 `fvm dart format` 输出；不要无故禁用 lint（确需禁用时在代码中注释说明原因）。
 - 代码标识符与提交信息使用英文。
+- 使用 `flutter_riverpod` 的状态管理文件统一以 `_provider.dart` 结尾命名（如 `theme_mode_provider.dart`），文件内定义对应的 `xxxProvider` 及 Notifier/Controller。
 - 测试目录采用与 `lib/` 镜像的结构：`lib/<path>/<name>.dart` 对应 `test/<path>/<name>_test.dart`。
-- 状态管理统一使用 `flutter_riverpod`：共享状态使用 `NotifierProvider` + `Notifier` 定义在所属模块（如 `lib/app/theme/theme_mode_provider.dart`），`main.dart` 用 `ProviderScope` 包裹 `App`，组件使用 `ConsumerWidget` 并通过 `ref.watch` / `ref.read` 读写状态。
-- 本地持久化使用 Drift：数据库定义、连接与 Provider 位于 `lib/core/storage/`，业务查询封装在 `features/<feature>/data/repositories/`；修改表结构后执行 `fvm dart run build_runner build` 生成 `*.g.dart`（生成文件需提交，不手改）。
+- 本地持久化使用 Drift：`lib/core/storage/` 分为 `local_database/`（应用本地数据库）与 `life_log_database/`（上传的 `life_log.db` 只读数据库），模块说明见 `lib/core/storage/README.md`。
+- 功能内的服务类统一放在 `features/<feature>/data/services/`（如文件导入与校验服务），工具与常量放在 `features/<feature>/utils/`。
 - 用户可见文案统一通过 `AppLocalizations.of(context)` 从 `lib/l10n` 获取，不硬编码；新增或修改文案时同步更新 `lib/l10n/app_en.arb`（模板）与 `app_zh.arb`，并执行 `fvm flutter gen-l10n`。
 - 不要修改生成物或本机文件：`build/`、`.dart_tool/`、`.fvm/`、`android/local.properties`、签名文件（keystore/jks/key.properties）等。平台模板文件（`android/`、`ios/`）仅在确有需要时做最小改动。
+
+## 方法复用规则
+
+- 方法优先在所属模块内部实现，不要随意跨模块直接复用其他功能或服务内部的方法，避免模块耦合与组织结构混乱。
+- 单个模块专用的工具方法保留在所属模块的 `utils/` 下（如 `features/<feature>/utils/`），不要提前下沉。
+- 如果一个工具类方法被多处（跨模块）使用，应转移到 `lib/core/utils/` 下统一维护，并保持与具体业务解耦。
+- 新增工具方法前先检查 `lib/core/utils/` 与所属模块的 `utils/`，避免重复实现相同能力。
 
 ## 文档维护
 

@@ -6,7 +6,7 @@ enum LifeLogErrorCode {
   /// 不是可读取的 SQLite 数据库文件。
   invalidFile,
 
-  /// SQLite 文件有效，但缺少 life_log 所需的表或字段。
+  /// SQLite 文件有效，但缺少 `game_events` 表。
   incompatibleSchema,
 
   /// 复制/替换导入文件失败。

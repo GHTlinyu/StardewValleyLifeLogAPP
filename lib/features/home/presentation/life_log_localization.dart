@@ -1,4 +1,4 @@
-import 'package:stardew_valley_life_log_app/core/storage/life_log/life_log_exception.dart';
+import 'package:stardew_valley_life_log_app/features/home/domain/errors/life_log_exception.dart';
 import 'package:stardew_valley_life_log_app/l10n/app_localizations.dart';
 
 /// 事件类型显示名；未知类型/枚举值原样返回英文标识作为兜底。

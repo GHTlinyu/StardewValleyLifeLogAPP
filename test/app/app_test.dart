@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stardew_valley_life_log_app/app/app.dart';
 import 'package:stardew_valley_life_log_app/features/home/presentation/home_page.dart';
-import 'package:stardew_valley_life_log_app/features/home/presentation/providers/life_log_controller.dart';
+import 'package:stardew_valley_life_log_app/features/home/presentation/providers/life_log_controller_provider.dart';
 
 import 'life_log_controller_fakes.dart';
 
