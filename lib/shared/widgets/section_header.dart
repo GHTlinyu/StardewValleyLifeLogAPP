@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-/// 每日记忆各区块的统一标题栏。
-class DailySectionHeader extends StatelessWidget {
-  const DailySectionHeader({
+/// 页面区块的统一标题栏（图标 + 标题 + 可选尾部组件）。
+class SectionHeader extends StatelessWidget {
+  const SectionHeader({
     super.key,
     required this.icon,
     required this.title,

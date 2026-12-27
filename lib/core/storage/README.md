@@ -40,6 +40,7 @@ lib/core/storage/
 - Drift 入口：
   - `openLifeLogDatabase(String path)`：只读打开上传的 `life_log.db`。
   - `closeLifeLogDatabase(LifeLogDatabase database)`：关闭数据库。
+- 多实例约定：首页常驻连接与每日记忆 / 季节回忆页面各自持有独立的只读连接；应用对 `life_log.db` 不做任何写入，多个只读连接并存是安全的，因此 `openLifeLogDatabase` 会关闭 Drift 的多数据库实例警告。
 - 文件位置：
   - `importedLifeLogDatabaseFile({directoryProvider})`：返回应用私有目录中已导入的 `life_log.db` 文件（不保证已存在）；首页导入服务与每日记忆模块共用。
 - 职责边界：

@@ -5,14 +5,15 @@
 - 路由方案：`go_router`。
 - 路由表位于 `lib/app/router/app_router.dart`，使用 `StatefulShellRoute.indexedStack` 承载底部导航，路径常量见 `AppRoutePaths`：
 
-| 页面     | 路径               | 常量                         | 页面文件                                                          | 底部导航 |
-| -------- | ------------------ | ---------------------------- | ----------------------------------------------------------------- | -------- |
-| 首页     | `/`                | `AppRoutePaths.home`         | `lib/features/home/presentation/home_page.dart`                   | 日记     |
-| 用户页   | `/user`            | `AppRoutePaths.user`         | `lib/features/user/presentation/user_page.dart`                   | 老乡     |
-| 每日记忆 | `/memory/:saveId`  | `AppRoutePaths.dailyMemory`  | `lib/features/daily_memory/presentation/daily_memory_page.dart`   | 无（全屏页面） |
+| 页面     | 路径               | 常量                         | 页面文件                                                           | 底部导航       |
+| -------- | ------------------ | ---------------------------- | ------------------------------------------------------------------ | -------------- |
+| 首页     | `/`                | `AppRoutePaths.home`         | `lib/features/home/presentation/home_page.dart`                    | 日记           |
+| 用户页   | `/user`            | `AppRoutePaths.user`         | `lib/features/user/presentation/user_page.dart`                    | 老乡           |
+| 每日记忆 | `/memory/:saveId`  | `AppRoutePaths.dailyMemory`  | `lib/features/daily_memory/presentation/daily_memory_page.dart`    | 无（全屏页面） |
+| 季节回忆 | `/season/:saveId`  | `AppRoutePaths.seasonMemory` | `lib/features/season_memory/presentation/season_memory_page.dart`  | 无（全屏页面） |
 
 - 底部导航壳位于 `lib/app/router/app_shell.dart`（`AppShell`），使用 Material `NavigationBar` 在「日记」与「老乡」两个 Tab 间切换，并保留各分支页面状态。
-- 每日记忆路由位于底部导航壳之外（全屏页面，带返回按钮），由首页点击存档卡片进入，路由名 `dailyMemory`，路径参数为 `saveId`。
+- 每日记忆与季节回忆路由位于底部导航壳之外（全屏页面，带返回按钮）。首页点击存档卡片弹出选择面板，选择「每日记忆」进入 `/memory/:saveId`（路由名 `dailyMemory`），选择「季节回忆」进入 `/season/:saveId`（路由名 `seasonMemory`）；路径参数均为 `saveId`。
 - 页面统一放在 `lib/features/<feature>/presentation/` 下；新增页面时同步在 `app_router.dart` 注册路由。
 
 ## 状态管理（Riverpod）
@@ -23,6 +24,7 @@
 - 语言状态：`localeProvider`（`lib/app/localization/locale_provider.dart`）
 - 首页日志：`lifeLogControllerProvider`（`lib/features/home/presentation/providers/life_log_controller_provider.dart`）
 - 每日记忆：`dailyMemoryControllerProvider`（`lib/features/daily_memory/presentation/providers/daily_memory_controller_provider.dart`）
+- 季节回忆：`seasonMemoryControllerProvider`（`lib/features/season_memory/presentation/providers/season_memory_controller_provider.dart`）
 
 ## 本地化
 
@@ -59,8 +61,9 @@
 │   │   ├── storage/                     # 数据库管理（详见 core/storage/README.md）
 │   │   │   ├── local_database/          # 本地数据库管理
 │   │   │   └── life_log_database/       # 上传的 life_log.db 只读数据库管理（含表定义）
-│   │   └── utils/                       # 跨模块通用工具（按需建立）
-│   ├── shared/                          # 跨功能复用的 UI 组件与扩展（待建立）
+│   │   └── utils/                       # 跨模块通用工具（星露谷日历解析等）
+│   ├── shared/                          # 跨功能复用的 UI 组件与扩展
+│   │   └── widgets/                     # 区块标题栏、提示视图等
 │   ├── l10n/                            # 本地化资源与生成代码
 │   └── features/                        # 业务功能模块（功能间不直接互相引用）
 │       ├── home/                        # 首页（日记）：存档书架展示、life_log.db 导入与校验
@@ -71,7 +74,7 @@
 │       │   │   └── errors/              # 业务异常
 │       │   ├── presentation/
 │       │   │   ├── providers/           # Riverpod 状态管理
-│       │   │   └── widgets/             # 页面组件
+│       │   │   └── widgets/             # 页面组件（含存档回忆选择弹窗）
 │       │   └── utils/                   # 模块内工具：文件选择、错误提示本地化等
 │       ├── daily_memory/                # 每日记忆：每日概览、生活时间轴、当日收获（详见 docs/daily-memory.md）
 │       │   ├── data/
@@ -84,6 +87,17 @@
 │       │   ├── presentation/
 │       │   │   ├── providers/           # Riverpod 状态管理
 │       │   │   └── widgets/             # 日期条、概览卡片、时间轴、收获卡片等
+│       │   └── utils/                   # 文案模板渲染、本地化辅助
+│       ├── season_memory/               # 季节回忆：季节总览、领域统计、重要时刻、NPC 关系回顾（详见 docs/season-memory.md）
+│       │   ├── data/
+│       │   │   └── repositories/        # 季节日期、单季事件、首次事件日期查询
+│       │   ├── domain/
+│       │   │   ├── errors/              # 业务异常
+│       │   │   ├── models/              # 事件、详情、领域统计、NPC 回顾、亮点、报告
+│       │   │   └── services/            # 规则引擎：领域统计、亮点识别、报告组装
+│       │   ├── presentation/
+│       │   │   ├── providers/           # Riverpod 状态管理
+│       │   │   └── widgets/             # 赛季选择、总览卡片、领域统计、重要时刻、NPC 回顾
 │       │   └── utils/                   # 文案模板渲染、本地化辅助
 │       └── user/                        # 老乡（用户）模块
 │           ├── data/                    # 数据层（按需建立）

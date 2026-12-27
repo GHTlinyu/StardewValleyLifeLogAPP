@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:stardew_valley_life_log_app/features/home/presentation/providers/life_log_controller_provider.dart';
 import 'package:stardew_valley_life_log_app/features/home/presentation/widgets/life_log_save_card.dart';
+import 'package:stardew_valley_life_log_app/features/home/presentation/widgets/save_memory_sheet.dart';
 import 'package:stardew_valley_life_log_app/features/home/utils/life_log_localization.dart';
 import 'package:stardew_valley_life_log_app/l10n/app_localizations.dart';
 
@@ -90,12 +91,30 @@ class HomePage extends ConsumerWidget {
         final String saveId = saveIds[index];
         return LifeLogSaveCard(
           saveId: saveId,
-          onTap: () => context.pushNamed(
-            'dailyMemory',
-            pathParameters: <String, String>{'saveId': saveId},
-          ),
+          onTap: () => _showMemoryOptions(context, saveId),
         );
       },
+    );
+  }
+
+  Future<void> _showMemoryOptions(BuildContext context, String saveId) async {
+    final SaveMemoryOption? option =
+        await showModalBottomSheet<SaveMemoryOption>(
+          context: context,
+          showDragHandle: true,
+          builder: (BuildContext sheetContext) =>
+              SaveMemorySheet(saveId: saveId),
+        );
+    if (!context.mounted || option == null) {
+      return;
+    }
+    final String routeName = switch (option) {
+      SaveMemoryOption.dailyMemory => 'dailyMemory',
+      SaveMemoryOption.seasonMemory => 'seasonMemory',
+    };
+    await context.pushNamed<void>(
+      routeName,
+      pathParameters: <String, String>{'saveId': saveId},
     );
   }
 }

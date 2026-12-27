@@ -1282,4 +1282,601 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dailyMemoryHighlightFainted => '今天不小心晕倒了';
+
+  @override
+  String get seasonMemoryTitle => '季节回忆';
+
+  @override
+  String seasonYearLabel(int year, String season) {
+    return '第 $year 年 · $season';
+  }
+
+  @override
+  String seasonDayLabel(String season, int day) {
+    return '$season $day 日';
+  }
+
+  @override
+  String get seasonPrevious => '上一季';
+
+  @override
+  String get seasonNext => '下一季';
+
+  @override
+  String get seasonSelect => '选择季节';
+
+  @override
+  String get seasonMemoryLoadErrorTitle => '加载季节回忆失败';
+
+  @override
+  String get seasonMemoryErrorDatabaseUnavailable =>
+      '找不到已导入的 life_log.db，请先在首页重新导入日志。';
+
+  @override
+  String get seasonMemoryErrorReadFailed => '读取季节回忆数据失败。';
+
+  @override
+  String get seasonMemoryRetry => '重试';
+
+  @override
+  String get seasonMemoryEmptyTitle => '暂无季节记录';
+
+  @override
+  String get seasonMemoryEmptyDescription => '这个存档目前还没有可回顾的季节记录。';
+
+  @override
+  String get seasonClauseSeparator => '、';
+
+  @override
+  String get seasonClauseTerminator => '。';
+
+  @override
+  String get seasonValueSeparator => ' · ';
+
+  @override
+  String get homeMemorySheetTitle => '选择回忆';
+
+  @override
+  String get homeDailyMemorySubtitle => '回顾每一天的生活点滴';
+
+  @override
+  String get homeSeasonMemorySubtitle => '看看这个季节的成长与变化';
+
+  @override
+  String get seasonOverviewTitle => '季节数据总览';
+
+  @override
+  String get seasonOverviewActivity => '季节概述';
+
+  @override
+  String get seasonOverviewChanges => '成长变化';
+
+  @override
+  String get seasonOverviewImpression => '季节印象';
+
+  @override
+  String seasonOverviewSingleFull(String primary) {
+    return '过去 28 天里，你的生活重心一直在$primary上。';
+  }
+
+  @override
+  String seasonOverviewDualFull(String primary, String secondary) {
+    return '过去 28 天里，你的生活重心在$primary和$secondary之间。';
+  }
+
+  @override
+  String seasonOverviewSinglePartial(int days, String primary) {
+    return '这个季节已记录 $days 天，你的生活重心在$primary上。';
+  }
+
+  @override
+  String seasonOverviewDualPartial(int days, String primary, String secondary) {
+    return '这个季节已记录 $days 天，你的生活重心在$primary和$secondary之间。';
+  }
+
+  @override
+  String get seasonOverviewQuiet => '这个季节没有记录到明确的活动，过得平静而安稳。';
+
+  @override
+  String get seasonNoChanges => '这个季节没有更多可统计的变化。';
+
+  @override
+  String seasonImpressionWithHighlights(int count) {
+    return '这个季节留下了 $count 个值得珍藏的重要时刻。';
+  }
+
+  @override
+  String get seasonImpressionWithoutHighlights => '这个季节没有特别的波澜，但每一步都算数。';
+
+  @override
+  String get seasonDomainFarming => '农场经营';
+
+  @override
+  String get seasonDomainMining => '矿洞探险';
+
+  @override
+  String get seasonDomainSocial => '社交生活';
+
+  @override
+  String get seasonDomainEconomy => '经济生活';
+
+  @override
+  String get seasonDomainExploration => '收集探索';
+
+  @override
+  String get seasonDomainGrowth => '成长进步';
+
+  @override
+  String get seasonDomainSectionTitle => '这个季节做了什么';
+
+  @override
+  String get seasonHighlightsSectionTitle => '季节重要时刻';
+
+  @override
+  String get seasonHighlightsEmpty => '这个季节还没有值得纪念的重要时刻。';
+
+  @override
+  String get seasonNpcSectionTitle => 'NPC 关系回顾';
+
+  @override
+  String get seasonDomainEmpty => '这个季节暂无记录';
+
+  @override
+  String get seasonMetricPlanting => '种植';
+
+  @override
+  String get seasonMetricHarvest => '收获';
+
+  @override
+  String get seasonMetricTrees => '树木';
+
+  @override
+  String get seasonMetricAnimals => '家畜';
+
+  @override
+  String get seasonMetricFieldCare => '农田照料';
+
+  @override
+  String get seasonMetricHandmade => '手工与烹饪';
+
+  @override
+  String get seasonMetricOreMined => '挖矿';
+
+  @override
+  String get seasonMetricMonstersDefeated => '击败怪物';
+
+  @override
+  String get seasonMetricMineDepth => '矿洞层数';
+
+  @override
+  String get seasonMetricBombs => '使用炸弹';
+
+  @override
+  String get seasonMetricDialogue => '对话';
+
+  @override
+  String get seasonMetricGifts => '送礼';
+
+  @override
+  String get seasonMetricFriendship => '好感度变化';
+
+  @override
+  String get seasonMetricPurchases => '购买';
+
+  @override
+  String get seasonMetricSales => '出售';
+
+  @override
+  String get seasonMetricGoldBalance => '金币收支';
+
+  @override
+  String get seasonMetricQuestRewards => '任务金币奖励';
+
+  @override
+  String get seasonMetricFishing => '钓鱼';
+
+  @override
+  String get seasonMetricForaging => '采集';
+
+  @override
+  String get seasonMetricMuseum => '博物馆捐赠';
+
+  @override
+  String get seasonMetricDiggingTrash => '挖掘与翻找';
+
+  @override
+  String get seasonMetricSkillUps => '技能升级';
+
+  @override
+  String get seasonMetricQuestsCompleted => '任务完成';
+
+  @override
+  String get seasonMetricQuestsFailed => '任务失败';
+
+  @override
+  String get seasonMetricMilestones => '里程碑';
+
+  @override
+  String seasonValueTimes(int count) {
+    return '$count 次';
+  }
+
+  @override
+  String seasonValueHarvest(int count, int quantity) {
+    return '$count 次 · 共 $quantity 件';
+  }
+
+  @override
+  String seasonValueTreePlantingClause(int count) {
+    return '种植 $count 次';
+  }
+
+  @override
+  String seasonValueTreeChoppedClause(int count) {
+    return '砍伐 $count 次';
+  }
+
+  @override
+  String seasonValueAnimalPettedClause(int count) {
+    return '抚摸 $count 次';
+  }
+
+  @override
+  String seasonValueAnimalProduceClause(int count) {
+    return '收集产物 $count 次';
+  }
+
+  @override
+  String seasonValueTillageClause(int count) {
+    return '耕地 $count 次';
+  }
+
+  @override
+  String seasonValueWateringClause(int count) {
+    return '浇水 $count 次';
+  }
+
+  @override
+  String seasonValueFertilizingClause(int count) {
+    return '施肥 $count 次';
+  }
+
+  @override
+  String seasonValueArtisanClause(int count) {
+    return '收取手工制品 $count 次';
+  }
+
+  @override
+  String seasonValueCraftClause(int count) {
+    return '制作 $count 次';
+  }
+
+  @override
+  String seasonValueCookClause(int count) {
+    return '烹饪 $count 次';
+  }
+
+  @override
+  String seasonValueMonsters(int count) {
+    return '$count 只';
+  }
+
+  @override
+  String seasonValueMineFloor(int floor) {
+    return '第 $floor 层';
+  }
+
+  @override
+  String seasonValueGifts(int count) {
+    return '$count 份';
+  }
+
+  @override
+  String seasonValueFriendshipGain(int points) {
+    return '+$points';
+  }
+
+  @override
+  String seasonValueFriendshipLoss(int points) {
+    return '-$points';
+  }
+
+  @override
+  String seasonValueFriendshipMixed(int gain, int loss) {
+    return '+$gain / -$loss';
+  }
+
+  @override
+  String seasonValuePurchase(int count, String gold) {
+    return '$count 次 · 支出 $gold 金';
+  }
+
+  @override
+  String seasonValueSale(int count, String gold) {
+    return '$count 次 · 收入 $gold 金';
+  }
+
+  @override
+  String seasonValueNetIncome(String gold) {
+    return '净收入 +$gold 金';
+  }
+
+  @override
+  String seasonValueNetExpense(String gold) {
+    return '净支出 $gold 金';
+  }
+
+  @override
+  String get seasonValueBalanced => '收支平衡';
+
+  @override
+  String seasonGoldAmount(String amount) {
+    return '$amount 金';
+  }
+
+  @override
+  String seasonValueFishingCaught(int count) {
+    return '钓到 $count 条鱼';
+  }
+
+  @override
+  String seasonValueFishingAttempts(int count) {
+    return '尝试 $count 次';
+  }
+
+  @override
+  String seasonValueMuseum(int count) {
+    return '$count 件';
+  }
+
+  @override
+  String seasonValueDigClause(int count) {
+    return '挖掘 $count 次';
+  }
+
+  @override
+  String seasonValueTrashClause(int count) {
+    return '翻垃圾桶 $count 次';
+  }
+
+  @override
+  String seasonValueQuests(int count) {
+    return '$count 个';
+  }
+
+  @override
+  String seasonValueMilestones(int count) {
+    return '$count 个';
+  }
+
+  @override
+  String seasonClauseHarvest(int count, int quantity) {
+    return '收获 $count 次共 $quantity 件';
+  }
+
+  @override
+  String seasonClauseAnimals(int count) {
+    return '照顾家畜 $count 次';
+  }
+
+  @override
+  String seasonClauseFarmingGeneral(int count) {
+    return '在农场劳作 $count 次';
+  }
+
+  @override
+  String seasonClauseOreMined(int count) {
+    return '挖矿 $count 次';
+  }
+
+  @override
+  String seasonClauseMonsters(int count) {
+    return '击败怪物 $count 只';
+  }
+
+  @override
+  String seasonClauseMineDepth(int floor) {
+    return '最远到达矿洞第 $floor 层';
+  }
+
+  @override
+  String seasonClauseBombs(int count) {
+    return '使用炸弹 $count 次';
+  }
+
+  @override
+  String seasonClauseMiningGeneral(int count) {
+    return '在矿洞探险 $count 次';
+  }
+
+  @override
+  String seasonClauseSocial(int npcCount) {
+    return '与 $npcCount 位村民进行了互动';
+  }
+
+  @override
+  String seasonClauseSocialWithGifts(int npcCount, int gifts) {
+    return '与 $npcCount 位村民互动，送出 $gifts 份礼物';
+  }
+
+  @override
+  String seasonClauseSocialFallback(int count) {
+    return '进行了 $count 次村民交流';
+  }
+
+  @override
+  String seasonClausePurchases(int count, String gold) {
+    return '购买 $count 次共支出 $gold 金币';
+  }
+
+  @override
+  String seasonClauseSales(int count, String gold) {
+    return '出售 $count 次共获得 $gold 金币';
+  }
+
+  @override
+  String seasonClauseNetIncome(String gold) {
+    return '金币净收入 +$gold 金币';
+  }
+
+  @override
+  String seasonClauseNetExpense(String gold) {
+    return '金币净支出 $gold 金币';
+  }
+
+  @override
+  String get seasonClauseNetBalanced => '金币收支平衡';
+
+  @override
+  String seasonClauseFishing(int count) {
+    return '钓到 $count 条鱼';
+  }
+
+  @override
+  String seasonClauseFishingAttempts(int count) {
+    return '尝试钓鱼 $count 次';
+  }
+
+  @override
+  String seasonClauseForaging(int count) {
+    return '采集 $count 次';
+  }
+
+  @override
+  String seasonClauseMuseum(int count) {
+    return '向博物馆捐赠 $count 件藏品';
+  }
+
+  @override
+  String seasonClauseExplorationGeneral(int count) {
+    return '探索收集 $count 次';
+  }
+
+  @override
+  String seasonClauseSkillUps(int count) {
+    return '技能升级 $count 次';
+  }
+
+  @override
+  String seasonClauseQuests(int count) {
+    return '完成任务 $count 个';
+  }
+
+  @override
+  String seasonClauseMilestones(int count) {
+    return '达成里程碑 $count 个';
+  }
+
+  @override
+  String seasonClauseGrowthGeneral(int count) {
+    return '取得成长进步 $count 次';
+  }
+
+  @override
+  String get seasonHighlightFirstHarvest => '第一次收获农作物';
+
+  @override
+  String seasonHighlightFirstHarvestItem(String item) {
+    return '第一次收获农作物：$item';
+  }
+
+  @override
+  String get seasonHighlightFirstMine => '第一次进入矿洞';
+
+  @override
+  String get seasonHighlightFirstFish => '第一次钓到鱼';
+
+  @override
+  String seasonHighlightFirstFishItem(String item) {
+    return '第一次钓到鱼：$item';
+  }
+
+  @override
+  String get seasonHighlightFirstMuseum => '第一次向博物馆捐赠';
+
+  @override
+  String seasonHighlightFirstMuseumItem(String item) {
+    return '第一次向博物馆捐赠：$item';
+  }
+
+  @override
+  String get seasonHighlightFirstQuest => '完成第一个任务';
+
+  @override
+  String seasonHighlightSkill(String skill, int level) {
+    return '「$skill」技能升级到 $level 级';
+  }
+
+  @override
+  String seasonHighlightSkillWithProfession(
+    String skill,
+    int level,
+    String profession,
+  ) {
+    return '「$skill」升到 $level 级，解锁职业「$profession」';
+  }
+
+  @override
+  String get seasonHighlightSkillFallback => '有一项技能升级了';
+
+  @override
+  String seasonHighlightMilestoneBundle(String name) {
+    return '完成贡献包「$name」';
+  }
+
+  @override
+  String seasonHighlightMilestoneArea(String name) {
+    return '修复社区中心区域「$name」';
+  }
+
+  @override
+  String seasonHighlightMilestoneProject(String name) {
+    return '达成 Joja 里程碑「$name」';
+  }
+
+  @override
+  String get seasonHighlightMilestone => '达成一个重要的里程碑';
+
+  @override
+  String seasonHighlightSpecialOrder(String name) {
+    return '完成特别订单「$name」';
+  }
+
+  @override
+  String get seasonHighlightSpecialOrderFallback => '完成了一个特别订单';
+
+  @override
+  String seasonNpcSummary(int npcCount, int giftCount) {
+    return '这个季节与 $npcCount 位村民互动，送出了 $giftCount 份礼物。';
+  }
+
+  @override
+  String seasonNpcSummaryFallback(int interactions, int gifts) {
+    return '这个季节进行了 $interactions 次村民交流，送出了 $gifts 份礼物。';
+  }
+
+  @override
+  String get seasonNpcSummaryEmpty => '这个季节还没有和村民互动。';
+
+  @override
+  String get seasonNpcGrowthTitle => '好感度增长最多';
+
+  @override
+  String get seasonNpcDeclineTitle => '关系出现下降';
+
+  @override
+  String get seasonNpcGrowthEmpty => '这个季节没有村民的好感度增长。';
+
+  @override
+  String get seasonNpcDeclineEmpty => '这个季节没有村民的关系出现下降。';
+
+  @override
+  String seasonNpcPositiveChange(int points) {
+    return '+$points 好感度';
+  }
+
+  @override
+  String seasonNpcNegativeChange(int points) {
+    return '-$points 好感度';
+  }
 }

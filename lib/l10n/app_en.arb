@@ -906,5 +906,728 @@
   },
   "dailyMemoryHighlightFaintedExhausted": "Collapsed from exhaustion today",
   "dailyMemoryHighlightFaintedLateNight": "Collapsed from staying up too late today",
-  "dailyMemoryHighlightFainted": "Fainted today"
+  "dailyMemoryHighlightFainted": "Fainted today",
+  "seasonMemoryTitle": "Season Memories",
+  "seasonYearLabel": "{season}, Year {year}",
+  "@seasonYearLabel": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      },
+      "season": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonDayLabel": "{season} {day}",
+  "@seasonDayLabel": {
+    "placeholders": {
+      "season": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonPrevious": "Previous season",
+  "seasonNext": "Next season",
+  "seasonSelect": "Select season",
+  "seasonMemoryLoadErrorTitle": "Failed to load season memories",
+  "seasonMemoryErrorDatabaseUnavailable": "The imported life_log.db could not be found. Please import it again from the home page.",
+  "seasonMemoryErrorReadFailed": "Failed to read season memory data.",
+  "seasonMemoryRetry": "Retry",
+  "seasonMemoryEmptyTitle": "No season records",
+  "seasonMemoryEmptyDescription": "This save has no season records to look back on yet.",
+  "seasonClauseSeparator": ", ",
+  "seasonClauseTerminator": ".",
+  "seasonValueSeparator": " · ",
+  "homeMemorySheetTitle": "Choose a memory",
+  "homeDailyMemorySubtitle": "Look back on each day",
+  "homeSeasonMemorySubtitle": "See how you grew this season",
+  "seasonOverviewTitle": "Season Overview",
+  "seasonOverviewActivity": "Season Summary",
+  "seasonOverviewChanges": "Growth & Changes",
+  "seasonOverviewImpression": "Season Impression",
+  "seasonOverviewSingleFull": "Over the past 28 days, your days centered on {primary}.",
+  "@seasonOverviewSingleFull": {
+    "placeholders": {
+      "primary": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonOverviewDualFull": "Over the past 28 days, your days centered on {primary} and {secondary}.",
+  "@seasonOverviewDualFull": {
+    "placeholders": {
+      "primary": {
+        "type": "String"
+      },
+      "secondary": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonOverviewSinglePartial": "Across {days} recorded days this season, your days centered on {primary}.",
+  "@seasonOverviewSinglePartial": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "primary": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonOverviewDualPartial": "Across {days} recorded days this season, your days centered on {primary} and {secondary}.",
+  "@seasonOverviewDualPartial": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "primary": {
+        "type": "String"
+      },
+      "secondary": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonOverviewQuiet": "No clear activities logged this season — a calm and steady time.",
+  "seasonNoChanges": "No further changes to summarize this season.",
+  "seasonImpressionWithHighlights": "This season left {count, plural, =1{1 moment} other{{count} moments}} worth treasuring.",
+  "@seasonImpressionWithHighlights": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonImpressionWithoutHighlights": "A gentle season without big milestones — every step still counted.",
+  "seasonDomainFarming": "Farming",
+  "seasonDomainMining": "Mining",
+  "seasonDomainSocial": "Social Life",
+  "seasonDomainEconomy": "Economy",
+  "seasonDomainExploration": "Exploration & Collection",
+  "seasonDomainGrowth": "Growth & Progress",
+  "seasonDomainSectionTitle": "What You Did This Season",
+  "seasonHighlightsSectionTitle": "Season Highlights",
+  "seasonHighlightsEmpty": "No memorable highlights yet this season.",
+  "seasonNpcSectionTitle": "Villager Relationships",
+  "seasonDomainEmpty": "No records this season",
+  "seasonMetricPlanting": "Planting",
+  "seasonMetricHarvest": "Harvest",
+  "seasonMetricTrees": "Trees",
+  "seasonMetricAnimals": "Animals",
+  "seasonMetricFieldCare": "Field Care",
+  "seasonMetricHandmade": "Crafting & Cooking",
+  "seasonMetricOreMined": "Ore Mined",
+  "seasonMetricMonstersDefeated": "Monsters Defeated",
+  "seasonMetricMineDepth": "Deepest Mine Floor",
+  "seasonMetricBombs": "Bombs Used",
+  "seasonMetricDialogue": "Conversations",
+  "seasonMetricGifts": "Gifts Given",
+  "seasonMetricFriendship": "Friendship Change",
+  "seasonMetricPurchases": "Purchases",
+  "seasonMetricSales": "Sales",
+  "seasonMetricGoldBalance": "Gold Balance",
+  "seasonMetricQuestRewards": "Quest Gold Rewards",
+  "seasonMetricFishing": "Fishing",
+  "seasonMetricForaging": "Foraging",
+  "seasonMetricMuseum": "Museum Donations",
+  "seasonMetricDiggingTrash": "Digging & Trash",
+  "seasonMetricSkillUps": "Skill Level Ups",
+  "seasonMetricQuestsCompleted": "Quests Completed",
+  "seasonMetricQuestsFailed": "Quests Failed",
+  "seasonMetricMilestones": "Milestones",
+  "seasonValueTimes": "{count, plural, =1{1 time} other{{count} times}}",
+  "@seasonValueTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonValueHarvest": "{count, plural, =1{1 time} other{{count} times}} · {quantity, plural, =1{1 item} other{{quantity} items}}",
+  "@seasonValueHarvest": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonValueTreePlantingClause": "{count, plural, =1{planted 1 time} other{planted {count} times}}",
+  "@seasonValueTreePlantingClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonValueTreeChoppedClause": "{count, plural, =1{chopped 1 tree} other{chopped {count} trees}}",
+  "@seasonValueTreeChoppedClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonValueAnimalPettedClause": "{count, plural, =1{petted 1 animal} other{petted animals {count} times}}",
+  "@seasonValueAnimalPettedClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonValueAnimalProduceClause": "{count, plural, =1{collected produce 1 time} other{collected produce {count} times}}",
+  "@seasonValueAnimalProduceClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonValueTillageClause": "{count, plural, =1{tilled 1 tile} other{tilled {count} tiles}}",
+  "@seasonValueTillageClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonValueWateringClause": "{count, plural, =1{watered 1 tile} other{watered {count} tiles}}",
+  "@seasonValueWateringClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonValueFertilizingClause": "{count, plural, =1{fertilized 1 time} other{fertilized {count} times}}",
+  "@seasonValueFertilizingClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonValueArtisanClause": "{count, plural, =1{collected artisan goods 1 time} other{collected artisan goods {count} times}}",
+  "@seasonValueArtisanClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonValueCraftClause": "{count, plural, =1{crafted 1 time} other{crafted {count} times}}",
+  "@seasonValueCraftClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonValueCookClause": "{count, plural, =1{cooked 1 time} other{cooked {count} times}}",
+  "@seasonValueCookClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonValueMonsters": "{count, plural, =1{1 monster} other{{count} monsters}}",
+  "@seasonValueMonsters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonValueMineFloor": "Floor {floor}",
+  "@seasonValueMineFloor": {
+    "placeholders": {
+      "floor": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonValueGifts": "{count, plural, =1{1 gift} other{{count} gifts}}",
+  "@seasonValueGifts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonValueFriendshipGain": "+{points}",
+  "@seasonValueFriendshipGain": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonValueFriendshipLoss": "-{points}",
+  "@seasonValueFriendshipLoss": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonValueFriendshipMixed": "+{gain} / -{loss}",
+  "@seasonValueFriendshipMixed": {
+    "placeholders": {
+      "gain": {
+        "type": "int"
+      },
+      "loss": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonValuePurchase": "{count, plural, =1{1 purchase} other{{count} purchases}} · spent {gold}g",
+  "@seasonValuePurchase": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "gold": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonValueSale": "{count, plural, =1{1 sale} other{{count} sales}} · earned {gold}g",
+  "@seasonValueSale": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "gold": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonValueNetIncome": "net income +{gold}g",
+  "@seasonValueNetIncome": {
+    "placeholders": {
+      "gold": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonValueNetExpense": "net expense {gold}g",
+  "@seasonValueNetExpense": {
+    "placeholders": {
+      "gold": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonValueBalanced": "balanced",
+  "seasonGoldAmount": "{amount}g",
+  "@seasonGoldAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonValueFishingCaught": "{count, plural, =1{caught 1 fish} other{caught {count} fish}}",
+  "@seasonValueFishingCaught": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonValueFishingAttempts": "{count, plural, =1{tried 1 time} other{tried {count} times}}",
+  "@seasonValueFishingAttempts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonValueMuseum": "{count, plural, =1{1 item} other{{count} items}}",
+  "@seasonValueMuseum": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonValueDigClause": "{count, plural, =1{dug 1 time} other{dug {count} times}}",
+  "@seasonValueDigClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonValueTrashClause": "{count, plural, =1{searched 1 trash can} other{searched {count} trash cans}}",
+  "@seasonValueTrashClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonValueQuests": "{count, plural, =1{1 quest} other{{count} quests}}",
+  "@seasonValueQuests": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonValueMilestones": "{count, plural, =1{1 milestone} other{{count} milestones}}",
+  "@seasonValueMilestones": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonClauseHarvest": "{count, plural, =1{harvested 1 time} other{harvested {count} times}} for {quantity, plural, =1{1 item} other{{quantity} items}}",
+  "@seasonClauseHarvest": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonClauseAnimals": "{count, plural, =1{tended to 1 animal} other{tended to animals {count} times}}",
+  "@seasonClauseAnimals": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonClauseFarmingGeneral": "{count, plural, =1{did 1 farm task} other{did {count} farm tasks}}",
+  "@seasonClauseFarmingGeneral": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonClauseOreMined": "{count, plural, =1{mined 1 time} other{mined {count} times}}",
+  "@seasonClauseOreMined": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonClauseMonsters": "{count, plural, =1{defeated 1 monster} other{defeated {count} monsters}}",
+  "@seasonClauseMonsters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonClauseMineDepth": "reached mine floor {floor}",
+  "@seasonClauseMineDepth": {
+    "placeholders": {
+      "floor": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonClauseBombs": "{count, plural, =1{used 1 bomb} other{used {count} bombs}}",
+  "@seasonClauseBombs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonClauseMiningGeneral": "{count, plural, =1{had 1 mining trip} other{had {count} mining trips}}",
+  "@seasonClauseMiningGeneral": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonClauseSocial": "{npcCount, plural, =1{interacted with 1 villager} other{interacted with {npcCount} villagers}}",
+  "@seasonClauseSocial": {
+    "placeholders": {
+      "npcCount": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonClauseSocialWithGifts": "{npcCount, plural, =1{interacted with 1 villager} other{interacted with {npcCount} villagers}} and gave {gifts, plural, =1{1 gift} other{{gifts} gifts}}",
+  "@seasonClauseSocialWithGifts": {
+    "placeholders": {
+      "npcCount": {
+        "type": "int"
+      },
+      "gifts": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonClauseSocialFallback": "{count, plural, =1{had 1 village interaction} other{had {count} village interactions}}",
+  "@seasonClauseSocialFallback": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonClausePurchases": "{count, plural, =1{bought items 1 time} other{bought items {count} times}} for {gold}g",
+  "@seasonClausePurchases": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "gold": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonClauseSales": "{count, plural, =1{sold items 1 time} other{sold items {count} times}} for {gold}g",
+  "@seasonClauseSales": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "gold": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonClauseNetIncome": "net gold income +{gold}g",
+  "@seasonClauseNetIncome": {
+    "placeholders": {
+      "gold": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonClauseNetExpense": "net gold expense {gold}g",
+  "@seasonClauseNetExpense": {
+    "placeholders": {
+      "gold": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonClauseNetBalanced": "gold income and spending balanced",
+  "seasonClauseFishing": "{count, plural, =1{caught 1 fish} other{caught {count} fish}}",
+  "@seasonClauseFishing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonClauseFishingAttempts": "{count, plural, =1{tried fishing 1 time} other{tried fishing {count} times}}",
+  "@seasonClauseFishingAttempts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonClauseForaging": "{count, plural, =1{gathered forage 1 time} other{gathered forage {count} times}}",
+  "@seasonClauseForaging": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonClauseMuseum": "{count, plural, =1{donated 1 item} other{donated {count} items}} to the museum",
+  "@seasonClauseMuseum": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonClauseExplorationGeneral": "{count, plural, =1{explored and gathered 1 time} other{explored and gathered {count} times}}",
+  "@seasonClauseExplorationGeneral": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonClauseSkillUps": "{count, plural, =1{gained 1 skill level} other{gained {count} skill levels}}",
+  "@seasonClauseSkillUps": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonClauseQuests": "{count, plural, =1{completed 1 quest} other{completed {count} quests}}",
+  "@seasonClauseQuests": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonClauseMilestones": "{count, plural, =1{reached 1 milestone} other{reached {count} milestones}}",
+  "@seasonClauseMilestones": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonClauseGrowthGeneral": "{count, plural, =1{made 1 step forward} other{made {count} steps forward}}",
+  "@seasonClauseGrowthGeneral": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonHighlightFirstHarvest": "First crop harvest",
+  "seasonHighlightFirstHarvestItem": "First crop harvest: {item}",
+  "@seasonHighlightFirstHarvestItem": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonHighlightFirstMine": "First trip into the mines",
+  "seasonHighlightFirstFish": "First fish caught",
+  "seasonHighlightFirstFishItem": "First fish caught: {item}",
+  "@seasonHighlightFirstFishItem": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonHighlightFirstMuseum": "First museum donation",
+  "seasonHighlightFirstMuseumItem": "First museum donation: {item}",
+  "@seasonHighlightFirstMuseumItem": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonHighlightFirstQuest": "Completed your first quest",
+  "seasonHighlightSkill": "{skill} reached level {level}",
+  "@seasonHighlightSkill": {
+    "placeholders": {
+      "skill": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonHighlightSkillWithProfession": "{skill} reached level {level}, unlocking the {profession} profession",
+  "@seasonHighlightSkillWithProfession": {
+    "placeholders": {
+      "skill": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      },
+      "profession": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonHighlightSkillFallback": "A skill leveled up",
+  "seasonHighlightMilestoneBundle": "Completed the bundle {name}",
+  "@seasonHighlightMilestoneBundle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonHighlightMilestoneArea": "Restored the Community Center area {name}",
+  "@seasonHighlightMilestoneArea": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonHighlightMilestoneProject": "Reached the Joja milestone {name}",
+  "@seasonHighlightMilestoneProject": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonHighlightMilestone": "Reached an important milestone",
+  "seasonHighlightSpecialOrder": "Completed the special order {name}",
+  "@seasonHighlightSpecialOrder": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonHighlightSpecialOrderFallback": "Completed a special order",
+  "seasonNpcSummary": "You interacted with {npcCount, plural, =1{1 villager} other{{npcCount} villagers}} and gave {giftCount, plural, =1{1 gift} other{{giftCount} gifts}} this season.",
+  "@seasonNpcSummary": {
+    "placeholders": {
+      "npcCount": {
+        "type": "int"
+      },
+      "giftCount": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonNpcSummaryFallback": "You logged {interactions, plural, =1{1 village interaction} other{{interactions} village interactions}} and gave {gifts, plural, =1{1 gift} other{{gifts} gifts}} this season.",
+  "@seasonNpcSummaryFallback": {
+    "placeholders": {
+      "interactions": {
+        "type": "int"
+      },
+      "gifts": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonNpcSummaryEmpty": "No villager interactions this season yet.",
+  "seasonNpcGrowthTitle": "Most Friendship Gained",
+  "seasonNpcDeclineTitle": "Relationships That Declined",
+  "seasonNpcGrowthEmpty": "No villagers gained friendship this season.",
+  "seasonNpcDeclineEmpty": "No relationships declined this season.",
+  "seasonNpcPositiveChange": "+{points} friendship",
+  "@seasonNpcPositiveChange": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonNpcNegativeChange": "-{points} friendship",
+  "@seasonNpcNegativeChange": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  }
 }

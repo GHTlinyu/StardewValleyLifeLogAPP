@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:stardew_valley_life_log_app/features/daily_memory/presentation/widgets/daily_section_header.dart';
+import 'package:stardew_valley_life_log_app/shared/widgets/section_header.dart';
 import 'package:stardew_valley_life_log_app/features/daily_memory/utils/daily_memory_copy.dart';
 import 'package:stardew_valley_life_log_app/l10n/app_localizations.dart';
 
@@ -24,7 +24,7 @@ class DailyOverviewCard extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        DailySectionHeader(
+        SectionHeader(
           icon: Icons.auto_awesome,
           title: l10n.dailyMemoryOverviewTitle,
           trailing: weatherLabel == null

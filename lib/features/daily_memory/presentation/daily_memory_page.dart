@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:stardew_valley_life_log_app/features/daily_memory/presentation/providers/daily_memory_controller_provider.dart';
 import 'package:stardew_valley_life_log_app/features/daily_memory/presentation/widgets/daily_day_selector.dart';
 import 'package:stardew_valley_life_log_app/features/daily_memory/presentation/widgets/daily_harvest_card.dart';
-import 'package:stardew_valley_life_log_app/features/daily_memory/presentation/widgets/daily_message_view.dart';
+import 'package:stardew_valley_life_log_app/shared/widgets/message_view.dart';
 import 'package:stardew_valley_life_log_app/features/daily_memory/presentation/widgets/daily_overview_card.dart';
 import 'package:stardew_valley_life_log_app/features/daily_memory/presentation/widgets/daily_timeline_section.dart';
 import 'package:stardew_valley_life_log_app/features/daily_memory/utils/daily_memory_copy.dart';
@@ -26,7 +26,7 @@ class DailyMemoryPage extends ConsumerWidget {
       appBar: AppBar(title: Text(l10n.dailyMemoryTitle)),
       body: state.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (Object error, StackTrace stackTrace) => DailyMessageView(
+        error: (Object error, StackTrace stackTrace) => MessageView(
           icon: Icons.error_outline,
           title: l10n.dailyMemoryLoadErrorTitle,
           description: dailyMemoryErrorMessage(l10n, error),
@@ -36,7 +36,7 @@ class DailyMemoryPage extends ConsumerWidget {
         ),
         data: (DailyMemoryState value) {
           if (value.isEmpty) {
-            return DailyMessageView(
+            return MessageView(
               icon: Icons.article_outlined,
               title: l10n.dailyMemoryEmptySaveTitle,
               description: l10n.dailyMemoryEmptySaveDescription,

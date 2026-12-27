@@ -1630,4 +1630,920 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dailyMemoryHighlightFainted => 'Fainted today';
+
+  @override
+  String get seasonMemoryTitle => 'Season Memories';
+
+  @override
+  String seasonYearLabel(int year, String season) {
+    return '$season, Year $year';
+  }
+
+  @override
+  String seasonDayLabel(String season, int day) {
+    return '$season $day';
+  }
+
+  @override
+  String get seasonPrevious => 'Previous season';
+
+  @override
+  String get seasonNext => 'Next season';
+
+  @override
+  String get seasonSelect => 'Select season';
+
+  @override
+  String get seasonMemoryLoadErrorTitle => 'Failed to load season memories';
+
+  @override
+  String get seasonMemoryErrorDatabaseUnavailable =>
+      'The imported life_log.db could not be found. Please import it again from the home page.';
+
+  @override
+  String get seasonMemoryErrorReadFailed =>
+      'Failed to read season memory data.';
+
+  @override
+  String get seasonMemoryRetry => 'Retry';
+
+  @override
+  String get seasonMemoryEmptyTitle => 'No season records';
+
+  @override
+  String get seasonMemoryEmptyDescription =>
+      'This save has no season records to look back on yet.';
+
+  @override
+  String get seasonClauseSeparator => ', ';
+
+  @override
+  String get seasonClauseTerminator => '.';
+
+  @override
+  String get seasonValueSeparator => ' · ';
+
+  @override
+  String get homeMemorySheetTitle => 'Choose a memory';
+
+  @override
+  String get homeDailyMemorySubtitle => 'Look back on each day';
+
+  @override
+  String get homeSeasonMemorySubtitle => 'See how you grew this season';
+
+  @override
+  String get seasonOverviewTitle => 'Season Overview';
+
+  @override
+  String get seasonOverviewActivity => 'Season Summary';
+
+  @override
+  String get seasonOverviewChanges => 'Growth & Changes';
+
+  @override
+  String get seasonOverviewImpression => 'Season Impression';
+
+  @override
+  String seasonOverviewSingleFull(String primary) {
+    return 'Over the past 28 days, your days centered on $primary.';
+  }
+
+  @override
+  String seasonOverviewDualFull(String primary, String secondary) {
+    return 'Over the past 28 days, your days centered on $primary and $secondary.';
+  }
+
+  @override
+  String seasonOverviewSinglePartial(int days, String primary) {
+    return 'Across $days recorded days this season, your days centered on $primary.';
+  }
+
+  @override
+  String seasonOverviewDualPartial(int days, String primary, String secondary) {
+    return 'Across $days recorded days this season, your days centered on $primary and $secondary.';
+  }
+
+  @override
+  String get seasonOverviewQuiet =>
+      'No clear activities logged this season — a calm and steady time.';
+
+  @override
+  String get seasonNoChanges => 'No further changes to summarize this season.';
+
+  @override
+  String seasonImpressionWithHighlights(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count moments',
+      one: '1 moment',
+    );
+    return 'This season left $_temp0 worth treasuring.';
+  }
+
+  @override
+  String get seasonImpressionWithoutHighlights =>
+      'A gentle season without big milestones — every step still counted.';
+
+  @override
+  String get seasonDomainFarming => 'Farming';
+
+  @override
+  String get seasonDomainMining => 'Mining';
+
+  @override
+  String get seasonDomainSocial => 'Social Life';
+
+  @override
+  String get seasonDomainEconomy => 'Economy';
+
+  @override
+  String get seasonDomainExploration => 'Exploration & Collection';
+
+  @override
+  String get seasonDomainGrowth => 'Growth & Progress';
+
+  @override
+  String get seasonDomainSectionTitle => 'What You Did This Season';
+
+  @override
+  String get seasonHighlightsSectionTitle => 'Season Highlights';
+
+  @override
+  String get seasonHighlightsEmpty =>
+      'No memorable highlights yet this season.';
+
+  @override
+  String get seasonNpcSectionTitle => 'Villager Relationships';
+
+  @override
+  String get seasonDomainEmpty => 'No records this season';
+
+  @override
+  String get seasonMetricPlanting => 'Planting';
+
+  @override
+  String get seasonMetricHarvest => 'Harvest';
+
+  @override
+  String get seasonMetricTrees => 'Trees';
+
+  @override
+  String get seasonMetricAnimals => 'Animals';
+
+  @override
+  String get seasonMetricFieldCare => 'Field Care';
+
+  @override
+  String get seasonMetricHandmade => 'Crafting & Cooking';
+
+  @override
+  String get seasonMetricOreMined => 'Ore Mined';
+
+  @override
+  String get seasonMetricMonstersDefeated => 'Monsters Defeated';
+
+  @override
+  String get seasonMetricMineDepth => 'Deepest Mine Floor';
+
+  @override
+  String get seasonMetricBombs => 'Bombs Used';
+
+  @override
+  String get seasonMetricDialogue => 'Conversations';
+
+  @override
+  String get seasonMetricGifts => 'Gifts Given';
+
+  @override
+  String get seasonMetricFriendship => 'Friendship Change';
+
+  @override
+  String get seasonMetricPurchases => 'Purchases';
+
+  @override
+  String get seasonMetricSales => 'Sales';
+
+  @override
+  String get seasonMetricGoldBalance => 'Gold Balance';
+
+  @override
+  String get seasonMetricQuestRewards => 'Quest Gold Rewards';
+
+  @override
+  String get seasonMetricFishing => 'Fishing';
+
+  @override
+  String get seasonMetricForaging => 'Foraging';
+
+  @override
+  String get seasonMetricMuseum => 'Museum Donations';
+
+  @override
+  String get seasonMetricDiggingTrash => 'Digging & Trash';
+
+  @override
+  String get seasonMetricSkillUps => 'Skill Level Ups';
+
+  @override
+  String get seasonMetricQuestsCompleted => 'Quests Completed';
+
+  @override
+  String get seasonMetricQuestsFailed => 'Quests Failed';
+
+  @override
+  String get seasonMetricMilestones => 'Milestones';
+
+  @override
+  String seasonValueTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: '1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonValueHarvest(int count, int quantity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: '1 time',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      quantity,
+      locale: localeName,
+      other: '$quantity items',
+      one: '1 item',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String seasonValueTreePlantingClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'planted $count times',
+      one: 'planted 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonValueTreeChoppedClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'chopped $count trees',
+      one: 'chopped 1 tree',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonValueAnimalPettedClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'petted animals $count times',
+      one: 'petted 1 animal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonValueAnimalProduceClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'collected produce $count times',
+      one: 'collected produce 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonValueTillageClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'tilled $count tiles',
+      one: 'tilled 1 tile',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonValueWateringClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'watered $count tiles',
+      one: 'watered 1 tile',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonValueFertilizingClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'fertilized $count times',
+      one: 'fertilized 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonValueArtisanClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'collected artisan goods $count times',
+      one: 'collected artisan goods 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonValueCraftClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'crafted $count times',
+      one: 'crafted 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonValueCookClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'cooked $count times',
+      one: 'cooked 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonValueMonsters(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count monsters',
+      one: '1 monster',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonValueMineFloor(int floor) {
+    return 'Floor $floor';
+  }
+
+  @override
+  String seasonValueGifts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gifts',
+      one: '1 gift',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonValueFriendshipGain(int points) {
+    return '+$points';
+  }
+
+  @override
+  String seasonValueFriendshipLoss(int points) {
+    return '-$points';
+  }
+
+  @override
+  String seasonValueFriendshipMixed(int gain, int loss) {
+    return '+$gain / -$loss';
+  }
+
+  @override
+  String seasonValuePurchase(int count, String gold) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count purchases',
+      one: '1 purchase',
+    );
+    return '$_temp0 · spent ${gold}g';
+  }
+
+  @override
+  String seasonValueSale(int count, String gold) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sales',
+      one: '1 sale',
+    );
+    return '$_temp0 · earned ${gold}g';
+  }
+
+  @override
+  String seasonValueNetIncome(String gold) {
+    return 'net income +${gold}g';
+  }
+
+  @override
+  String seasonValueNetExpense(String gold) {
+    return 'net expense ${gold}g';
+  }
+
+  @override
+  String get seasonValueBalanced => 'balanced';
+
+  @override
+  String seasonGoldAmount(String amount) {
+    return '${amount}g';
+  }
+
+  @override
+  String seasonValueFishingCaught(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'caught $count fish',
+      one: 'caught 1 fish',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonValueFishingAttempts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'tried $count times',
+      one: 'tried 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonValueMuseum(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonValueDigClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'dug $count times',
+      one: 'dug 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonValueTrashClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'searched $count trash cans',
+      one: 'searched 1 trash can',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonValueQuests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count quests',
+      one: '1 quest',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonValueMilestones(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count milestones',
+      one: '1 milestone',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonClauseHarvest(int count, int quantity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'harvested $count times',
+      one: 'harvested 1 time',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      quantity,
+      locale: localeName,
+      other: '$quantity items',
+      one: '1 item',
+    );
+    return '$_temp0 for $_temp1';
+  }
+
+  @override
+  String seasonClauseAnimals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'tended to animals $count times',
+      one: 'tended to 1 animal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonClauseFarmingGeneral(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'did $count farm tasks',
+      one: 'did 1 farm task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonClauseOreMined(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'mined $count times',
+      one: 'mined 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonClauseMonsters(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'defeated $count monsters',
+      one: 'defeated 1 monster',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonClauseMineDepth(int floor) {
+    return 'reached mine floor $floor';
+  }
+
+  @override
+  String seasonClauseBombs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'used $count bombs',
+      one: 'used 1 bomb',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonClauseMiningGeneral(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'had $count mining trips',
+      one: 'had 1 mining trip',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonClauseSocial(int npcCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      npcCount,
+      locale: localeName,
+      other: 'interacted with $npcCount villagers',
+      one: 'interacted with 1 villager',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonClauseSocialWithGifts(int npcCount, int gifts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      npcCount,
+      locale: localeName,
+      other: 'interacted with $npcCount villagers',
+      one: 'interacted with 1 villager',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      gifts,
+      locale: localeName,
+      other: '$gifts gifts',
+      one: '1 gift',
+    );
+    return '$_temp0 and gave $_temp1';
+  }
+
+  @override
+  String seasonClauseSocialFallback(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'had $count village interactions',
+      one: 'had 1 village interaction',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonClausePurchases(int count, String gold) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'bought items $count times',
+      one: 'bought items 1 time',
+    );
+    return '$_temp0 for ${gold}g';
+  }
+
+  @override
+  String seasonClauseSales(int count, String gold) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'sold items $count times',
+      one: 'sold items 1 time',
+    );
+    return '$_temp0 for ${gold}g';
+  }
+
+  @override
+  String seasonClauseNetIncome(String gold) {
+    return 'net gold income +${gold}g';
+  }
+
+  @override
+  String seasonClauseNetExpense(String gold) {
+    return 'net gold expense ${gold}g';
+  }
+
+  @override
+  String get seasonClauseNetBalanced => 'gold income and spending balanced';
+
+  @override
+  String seasonClauseFishing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'caught $count fish',
+      one: 'caught 1 fish',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonClauseFishingAttempts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'tried fishing $count times',
+      one: 'tried fishing 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonClauseForaging(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'gathered forage $count times',
+      one: 'gathered forage 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonClauseMuseum(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'donated $count items',
+      one: 'donated 1 item',
+    );
+    return '$_temp0 to the museum';
+  }
+
+  @override
+  String seasonClauseExplorationGeneral(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'explored and gathered $count times',
+      one: 'explored and gathered 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonClauseSkillUps(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'gained $count skill levels',
+      one: 'gained 1 skill level',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonClauseQuests(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'completed $count quests',
+      one: 'completed 1 quest',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonClauseMilestones(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'reached $count milestones',
+      one: 'reached 1 milestone',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonClauseGrowthGeneral(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'made $count steps forward',
+      one: 'made 1 step forward',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get seasonHighlightFirstHarvest => 'First crop harvest';
+
+  @override
+  String seasonHighlightFirstHarvestItem(String item) {
+    return 'First crop harvest: $item';
+  }
+
+  @override
+  String get seasonHighlightFirstMine => 'First trip into the mines';
+
+  @override
+  String get seasonHighlightFirstFish => 'First fish caught';
+
+  @override
+  String seasonHighlightFirstFishItem(String item) {
+    return 'First fish caught: $item';
+  }
+
+  @override
+  String get seasonHighlightFirstMuseum => 'First museum donation';
+
+  @override
+  String seasonHighlightFirstMuseumItem(String item) {
+    return 'First museum donation: $item';
+  }
+
+  @override
+  String get seasonHighlightFirstQuest => 'Completed your first quest';
+
+  @override
+  String seasonHighlightSkill(String skill, int level) {
+    return '$skill reached level $level';
+  }
+
+  @override
+  String seasonHighlightSkillWithProfession(
+    String skill,
+    int level,
+    String profession,
+  ) {
+    return '$skill reached level $level, unlocking the $profession profession';
+  }
+
+  @override
+  String get seasonHighlightSkillFallback => 'A skill leveled up';
+
+  @override
+  String seasonHighlightMilestoneBundle(String name) {
+    return 'Completed the bundle $name';
+  }
+
+  @override
+  String seasonHighlightMilestoneArea(String name) {
+    return 'Restored the Community Center area $name';
+  }
+
+  @override
+  String seasonHighlightMilestoneProject(String name) {
+    return 'Reached the Joja milestone $name';
+  }
+
+  @override
+  String get seasonHighlightMilestone => 'Reached an important milestone';
+
+  @override
+  String seasonHighlightSpecialOrder(String name) {
+    return 'Completed the special order $name';
+  }
+
+  @override
+  String get seasonHighlightSpecialOrderFallback => 'Completed a special order';
+
+  @override
+  String seasonNpcSummary(int npcCount, int giftCount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      npcCount,
+      locale: localeName,
+      other: '$npcCount villagers',
+      one: '1 villager',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      giftCount,
+      locale: localeName,
+      other: '$giftCount gifts',
+      one: '1 gift',
+    );
+    return 'You interacted with $_temp0 and gave $_temp1 this season.';
+  }
+
+  @override
+  String seasonNpcSummaryFallback(int interactions, int gifts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      interactions,
+      locale: localeName,
+      other: '$interactions village interactions',
+      one: '1 village interaction',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      gifts,
+      locale: localeName,
+      other: '$gifts gifts',
+      one: '1 gift',
+    );
+    return 'You logged $_temp0 and gave $_temp1 this season.';
+  }
+
+  @override
+  String get seasonNpcSummaryEmpty =>
+      'No villager interactions this season yet.';
+
+  @override
+  String get seasonNpcGrowthTitle => 'Most Friendship Gained';
+
+  @override
+  String get seasonNpcDeclineTitle => 'Relationships That Declined';
+
+  @override
+  String get seasonNpcGrowthEmpty =>
+      'No villagers gained friendship this season.';
+
+  @override
+  String get seasonNpcDeclineEmpty => 'No relationships declined this season.';
+
+  @override
+  String seasonNpcPositiveChange(int points) {
+    return '+$points friendship';
+  }
+
+  @override
+  String seasonNpcNegativeChange(int points) {
+    return '-$points friendship';
+  }
 }

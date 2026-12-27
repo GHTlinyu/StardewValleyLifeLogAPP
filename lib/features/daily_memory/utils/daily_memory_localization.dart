@@ -1,3 +1,4 @@
+import 'package:stardew_valley_life_log_app/core/utils/stardew_calendar.dart';
 import 'package:stardew_valley_life_log_app/features/daily_memory/domain/errors/daily_memory_exception.dart';
 import 'package:stardew_valley_life_log_app/l10n/app_localizations.dart';
 
@@ -15,17 +16,15 @@ String dailyMemoryErrorMessage(AppLocalizations l10n, Object? error) {
 
 /// 将游戏日期文本格式化为本地化日期；格式无法识别时原样返回。
 String formatDailyMemoryGameDay(AppLocalizations l10n, String raw) {
-  final RegExpMatch? match = _gameDayPattern.firstMatch(raw);
-  if (match == null) {
+  final StardewDate? date = parseStardewDate(raw);
+  if (date == null) {
     return raw;
   }
-  final int day = int.parse(match.group(1)!);
-  final String? season = _seasonLabel(l10n, match.group(2)!);
-  final int year = int.parse(match.group(3)!);
-  if (season == null) {
-    return raw;
-  }
-  return l10n.dailyMemoryGameDay(year, season, day);
+  return l10n.dailyMemoryGameDay(
+    date.year,
+    _seasonLabel(l10n, date.season),
+    date.day,
+  );
 }
 
 /// 天气代码对应的本地化文案；未知或为空时返回 null。
@@ -41,17 +40,11 @@ String? dailyMemoryWeatherLabel(AppLocalizations l10n, String? weather) {
   };
 }
 
-final RegExp _gameDayPattern = RegExp(
-  r'^\s*(\d{1,2})\s+(Spring|Summer|Fall|Autumn|Winter)\s*,\s*Year\s+(\d+)\s*$',
-  caseSensitive: false,
-);
-
-String? _seasonLabel(AppLocalizations l10n, String season) {
-  return switch (season.toLowerCase()) {
-    'spring' => l10n.seasonSpring,
-    'summer' => l10n.seasonSummer,
-    'fall' || 'autumn' => l10n.seasonFall,
-    'winter' => l10n.seasonWinter,
-    _ => null,
+String _seasonLabel(AppLocalizations l10n, StardewSeason season) {
+  return switch (season) {
+    StardewSeason.spring => l10n.seasonSpring,
+    StardewSeason.summer => l10n.seasonSummer,
+    StardewSeason.fall => l10n.seasonFall,
+    StardewSeason.winter => l10n.seasonWinter,
   };
 }

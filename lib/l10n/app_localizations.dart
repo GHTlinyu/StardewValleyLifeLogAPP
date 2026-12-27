@@ -2369,6 +2369,898 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Fainted today'**
   String get dailyMemoryHighlightFainted;
+
+  /// No description provided for @seasonMemoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Season Memories'**
+  String get seasonMemoryTitle;
+
+  /// No description provided for @seasonYearLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{season}, Year {year}'**
+  String seasonYearLabel(int year, String season);
+
+  /// No description provided for @seasonDayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{season} {day}'**
+  String seasonDayLabel(String season, int day);
+
+  /// No description provided for @seasonPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous season'**
+  String get seasonPrevious;
+
+  /// No description provided for @seasonNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next season'**
+  String get seasonNext;
+
+  /// No description provided for @seasonSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Select season'**
+  String get seasonSelect;
+
+  /// No description provided for @seasonMemoryLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load season memories'**
+  String get seasonMemoryLoadErrorTitle;
+
+  /// No description provided for @seasonMemoryErrorDatabaseUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The imported life_log.db could not be found. Please import it again from the home page.'**
+  String get seasonMemoryErrorDatabaseUnavailable;
+
+  /// No description provided for @seasonMemoryErrorReadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to read season memory data.'**
+  String get seasonMemoryErrorReadFailed;
+
+  /// No description provided for @seasonMemoryRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get seasonMemoryRetry;
+
+  /// No description provided for @seasonMemoryEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No season records'**
+  String get seasonMemoryEmptyTitle;
+
+  /// No description provided for @seasonMemoryEmptyDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This save has no season records to look back on yet.'**
+  String get seasonMemoryEmptyDescription;
+
+  /// No description provided for @seasonClauseSeparator.
+  ///
+  /// In en, this message translates to:
+  /// **', '**
+  String get seasonClauseSeparator;
+
+  /// No description provided for @seasonClauseTerminator.
+  ///
+  /// In en, this message translates to:
+  /// **'.'**
+  String get seasonClauseTerminator;
+
+  /// No description provided for @seasonValueSeparator.
+  ///
+  /// In en, this message translates to:
+  /// **' · '**
+  String get seasonValueSeparator;
+
+  /// No description provided for @homeMemorySheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a memory'**
+  String get homeMemorySheetTitle;
+
+  /// No description provided for @homeDailyMemorySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Look back on each day'**
+  String get homeDailyMemorySubtitle;
+
+  /// No description provided for @homeSeasonMemorySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'See how you grew this season'**
+  String get homeSeasonMemorySubtitle;
+
+  /// No description provided for @seasonOverviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Season Overview'**
+  String get seasonOverviewTitle;
+
+  /// No description provided for @seasonOverviewActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Season Summary'**
+  String get seasonOverviewActivity;
+
+  /// No description provided for @seasonOverviewChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Growth & Changes'**
+  String get seasonOverviewChanges;
+
+  /// No description provided for @seasonOverviewImpression.
+  ///
+  /// In en, this message translates to:
+  /// **'Season Impression'**
+  String get seasonOverviewImpression;
+
+  /// No description provided for @seasonOverviewSingleFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Over the past 28 days, your days centered on {primary}.'**
+  String seasonOverviewSingleFull(String primary);
+
+  /// No description provided for @seasonOverviewDualFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Over the past 28 days, your days centered on {primary} and {secondary}.'**
+  String seasonOverviewDualFull(String primary, String secondary);
+
+  /// No description provided for @seasonOverviewSinglePartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Across {days} recorded days this season, your days centered on {primary}.'**
+  String seasonOverviewSinglePartial(int days, String primary);
+
+  /// No description provided for @seasonOverviewDualPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Across {days} recorded days this season, your days centered on {primary} and {secondary}.'**
+  String seasonOverviewDualPartial(int days, String primary, String secondary);
+
+  /// No description provided for @seasonOverviewQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'No clear activities logged this season — a calm and steady time.'**
+  String get seasonOverviewQuiet;
+
+  /// No description provided for @seasonNoChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'No further changes to summarize this season.'**
+  String get seasonNoChanges;
+
+  /// No description provided for @seasonImpressionWithHighlights.
+  ///
+  /// In en, this message translates to:
+  /// **'This season left {count, plural, =1{1 moment} other{{count} moments}} worth treasuring.'**
+  String seasonImpressionWithHighlights(int count);
+
+  /// No description provided for @seasonImpressionWithoutHighlights.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentle season without big milestones — every step still counted.'**
+  String get seasonImpressionWithoutHighlights;
+
+  /// No description provided for @seasonDomainFarming.
+  ///
+  /// In en, this message translates to:
+  /// **'Farming'**
+  String get seasonDomainFarming;
+
+  /// No description provided for @seasonDomainMining.
+  ///
+  /// In en, this message translates to:
+  /// **'Mining'**
+  String get seasonDomainMining;
+
+  /// No description provided for @seasonDomainSocial.
+  ///
+  /// In en, this message translates to:
+  /// **'Social Life'**
+  String get seasonDomainSocial;
+
+  /// No description provided for @seasonDomainEconomy.
+  ///
+  /// In en, this message translates to:
+  /// **'Economy'**
+  String get seasonDomainEconomy;
+
+  /// No description provided for @seasonDomainExploration.
+  ///
+  /// In en, this message translates to:
+  /// **'Exploration & Collection'**
+  String get seasonDomainExploration;
+
+  /// No description provided for @seasonDomainGrowth.
+  ///
+  /// In en, this message translates to:
+  /// **'Growth & Progress'**
+  String get seasonDomainGrowth;
+
+  /// No description provided for @seasonDomainSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What You Did This Season'**
+  String get seasonDomainSectionTitle;
+
+  /// No description provided for @seasonHighlightsSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Season Highlights'**
+  String get seasonHighlightsSectionTitle;
+
+  /// No description provided for @seasonHighlightsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No memorable highlights yet this season.'**
+  String get seasonHighlightsEmpty;
+
+  /// No description provided for @seasonNpcSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Villager Relationships'**
+  String get seasonNpcSectionTitle;
+
+  /// No description provided for @seasonDomainEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No records this season'**
+  String get seasonDomainEmpty;
+
+  /// No description provided for @seasonMetricPlanting.
+  ///
+  /// In en, this message translates to:
+  /// **'Planting'**
+  String get seasonMetricPlanting;
+
+  /// No description provided for @seasonMetricHarvest.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvest'**
+  String get seasonMetricHarvest;
+
+  /// No description provided for @seasonMetricTrees.
+  ///
+  /// In en, this message translates to:
+  /// **'Trees'**
+  String get seasonMetricTrees;
+
+  /// No description provided for @seasonMetricAnimals.
+  ///
+  /// In en, this message translates to:
+  /// **'Animals'**
+  String get seasonMetricAnimals;
+
+  /// No description provided for @seasonMetricFieldCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Field Care'**
+  String get seasonMetricFieldCare;
+
+  /// No description provided for @seasonMetricHandmade.
+  ///
+  /// In en, this message translates to:
+  /// **'Crafting & Cooking'**
+  String get seasonMetricHandmade;
+
+  /// No description provided for @seasonMetricOreMined.
+  ///
+  /// In en, this message translates to:
+  /// **'Ore Mined'**
+  String get seasonMetricOreMined;
+
+  /// No description provided for @seasonMetricMonstersDefeated.
+  ///
+  /// In en, this message translates to:
+  /// **'Monsters Defeated'**
+  String get seasonMetricMonstersDefeated;
+
+  /// No description provided for @seasonMetricMineDepth.
+  ///
+  /// In en, this message translates to:
+  /// **'Deepest Mine Floor'**
+  String get seasonMetricMineDepth;
+
+  /// No description provided for @seasonMetricBombs.
+  ///
+  /// In en, this message translates to:
+  /// **'Bombs Used'**
+  String get seasonMetricBombs;
+
+  /// No description provided for @seasonMetricDialogue.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversations'**
+  String get seasonMetricDialogue;
+
+  /// No description provided for @seasonMetricGifts.
+  ///
+  /// In en, this message translates to:
+  /// **'Gifts Given'**
+  String get seasonMetricGifts;
+
+  /// No description provided for @seasonMetricFriendship.
+  ///
+  /// In en, this message translates to:
+  /// **'Friendship Change'**
+  String get seasonMetricFriendship;
+
+  /// No description provided for @seasonMetricPurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases'**
+  String get seasonMetricPurchases;
+
+  /// No description provided for @seasonMetricSales.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales'**
+  String get seasonMetricSales;
+
+  /// No description provided for @seasonMetricGoldBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold Balance'**
+  String get seasonMetricGoldBalance;
+
+  /// No description provided for @seasonMetricQuestRewards.
+  ///
+  /// In en, this message translates to:
+  /// **'Quest Gold Rewards'**
+  String get seasonMetricQuestRewards;
+
+  /// No description provided for @seasonMetricFishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Fishing'**
+  String get seasonMetricFishing;
+
+  /// No description provided for @seasonMetricForaging.
+  ///
+  /// In en, this message translates to:
+  /// **'Foraging'**
+  String get seasonMetricForaging;
+
+  /// No description provided for @seasonMetricMuseum.
+  ///
+  /// In en, this message translates to:
+  /// **'Museum Donations'**
+  String get seasonMetricMuseum;
+
+  /// No description provided for @seasonMetricDiggingTrash.
+  ///
+  /// In en, this message translates to:
+  /// **'Digging & Trash'**
+  String get seasonMetricDiggingTrash;
+
+  /// No description provided for @seasonMetricSkillUps.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill Level Ups'**
+  String get seasonMetricSkillUps;
+
+  /// No description provided for @seasonMetricQuestsCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Quests Completed'**
+  String get seasonMetricQuestsCompleted;
+
+  /// No description provided for @seasonMetricQuestsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Quests Failed'**
+  String get seasonMetricQuestsFailed;
+
+  /// No description provided for @seasonMetricMilestones.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get seasonMetricMilestones;
+
+  /// No description provided for @seasonValueTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 time} other{{count} times}}'**
+  String seasonValueTimes(int count);
+
+  /// No description provided for @seasonValueHarvest.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 time} other{{count} times}} · {quantity, plural, =1{1 item} other{{quantity} items}}'**
+  String seasonValueHarvest(int count, int quantity);
+
+  /// No description provided for @seasonValueTreePlantingClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{planted 1 time} other{planted {count} times}}'**
+  String seasonValueTreePlantingClause(int count);
+
+  /// No description provided for @seasonValueTreeChoppedClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{chopped 1 tree} other{chopped {count} trees}}'**
+  String seasonValueTreeChoppedClause(int count);
+
+  /// No description provided for @seasonValueAnimalPettedClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{petted 1 animal} other{petted animals {count} times}}'**
+  String seasonValueAnimalPettedClause(int count);
+
+  /// No description provided for @seasonValueAnimalProduceClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{collected produce 1 time} other{collected produce {count} times}}'**
+  String seasonValueAnimalProduceClause(int count);
+
+  /// No description provided for @seasonValueTillageClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{tilled 1 tile} other{tilled {count} tiles}}'**
+  String seasonValueTillageClause(int count);
+
+  /// No description provided for @seasonValueWateringClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{watered 1 tile} other{watered {count} tiles}}'**
+  String seasonValueWateringClause(int count);
+
+  /// No description provided for @seasonValueFertilizingClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{fertilized 1 time} other{fertilized {count} times}}'**
+  String seasonValueFertilizingClause(int count);
+
+  /// No description provided for @seasonValueArtisanClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{collected artisan goods 1 time} other{collected artisan goods {count} times}}'**
+  String seasonValueArtisanClause(int count);
+
+  /// No description provided for @seasonValueCraftClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{crafted 1 time} other{crafted {count} times}}'**
+  String seasonValueCraftClause(int count);
+
+  /// No description provided for @seasonValueCookClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{cooked 1 time} other{cooked {count} times}}'**
+  String seasonValueCookClause(int count);
+
+  /// No description provided for @seasonValueMonsters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 monster} other{{count} monsters}}'**
+  String seasonValueMonsters(int count);
+
+  /// No description provided for @seasonValueMineFloor.
+  ///
+  /// In en, this message translates to:
+  /// **'Floor {floor}'**
+  String seasonValueMineFloor(int floor);
+
+  /// No description provided for @seasonValueGifts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 gift} other{{count} gifts}}'**
+  String seasonValueGifts(int count);
+
+  /// No description provided for @seasonValueFriendshipGain.
+  ///
+  /// In en, this message translates to:
+  /// **'+{points}'**
+  String seasonValueFriendshipGain(int points);
+
+  /// No description provided for @seasonValueFriendshipLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'-{points}'**
+  String seasonValueFriendshipLoss(int points);
+
+  /// No description provided for @seasonValueFriendshipMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'+{gain} / -{loss}'**
+  String seasonValueFriendshipMixed(int gain, int loss);
+
+  /// No description provided for @seasonValuePurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 purchase} other{{count} purchases}} · spent {gold}g'**
+  String seasonValuePurchase(int count, String gold);
+
+  /// No description provided for @seasonValueSale.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 sale} other{{count} sales}} · earned {gold}g'**
+  String seasonValueSale(int count, String gold);
+
+  /// No description provided for @seasonValueNetIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'net income +{gold}g'**
+  String seasonValueNetIncome(String gold);
+
+  /// No description provided for @seasonValueNetExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'net expense {gold}g'**
+  String seasonValueNetExpense(String gold);
+
+  /// No description provided for @seasonValueBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'balanced'**
+  String get seasonValueBalanced;
+
+  /// No description provided for @seasonGoldAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}g'**
+  String seasonGoldAmount(String amount);
+
+  /// No description provided for @seasonValueFishingCaught.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{caught 1 fish} other{caught {count} fish}}'**
+  String seasonValueFishingCaught(int count);
+
+  /// No description provided for @seasonValueFishingAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{tried 1 time} other{tried {count} times}}'**
+  String seasonValueFishingAttempts(int count);
+
+  /// No description provided for @seasonValueMuseum.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item} other{{count} items}}'**
+  String seasonValueMuseum(int count);
+
+  /// No description provided for @seasonValueDigClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{dug 1 time} other{dug {count} times}}'**
+  String seasonValueDigClause(int count);
+
+  /// No description provided for @seasonValueTrashClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{searched 1 trash can} other{searched {count} trash cans}}'**
+  String seasonValueTrashClause(int count);
+
+  /// No description provided for @seasonValueQuests.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 quest} other{{count} quests}}'**
+  String seasonValueQuests(int count);
+
+  /// No description provided for @seasonValueMilestones.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 milestone} other{{count} milestones}}'**
+  String seasonValueMilestones(int count);
+
+  /// No description provided for @seasonClauseHarvest.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{harvested 1 time} other{harvested {count} times}} for {quantity, plural, =1{1 item} other{{quantity} items}}'**
+  String seasonClauseHarvest(int count, int quantity);
+
+  /// No description provided for @seasonClauseAnimals.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{tended to 1 animal} other{tended to animals {count} times}}'**
+  String seasonClauseAnimals(int count);
+
+  /// No description provided for @seasonClauseFarmingGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{did 1 farm task} other{did {count} farm tasks}}'**
+  String seasonClauseFarmingGeneral(int count);
+
+  /// No description provided for @seasonClauseOreMined.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{mined 1 time} other{mined {count} times}}'**
+  String seasonClauseOreMined(int count);
+
+  /// No description provided for @seasonClauseMonsters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{defeated 1 monster} other{defeated {count} monsters}}'**
+  String seasonClauseMonsters(int count);
+
+  /// No description provided for @seasonClauseMineDepth.
+  ///
+  /// In en, this message translates to:
+  /// **'reached mine floor {floor}'**
+  String seasonClauseMineDepth(int floor);
+
+  /// No description provided for @seasonClauseBombs.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{used 1 bomb} other{used {count} bombs}}'**
+  String seasonClauseBombs(int count);
+
+  /// No description provided for @seasonClauseMiningGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{had 1 mining trip} other{had {count} mining trips}}'**
+  String seasonClauseMiningGeneral(int count);
+
+  /// No description provided for @seasonClauseSocial.
+  ///
+  /// In en, this message translates to:
+  /// **'{npcCount, plural, =1{interacted with 1 villager} other{interacted with {npcCount} villagers}}'**
+  String seasonClauseSocial(int npcCount);
+
+  /// No description provided for @seasonClauseSocialWithGifts.
+  ///
+  /// In en, this message translates to:
+  /// **'{npcCount, plural, =1{interacted with 1 villager} other{interacted with {npcCount} villagers}} and gave {gifts, plural, =1{1 gift} other{{gifts} gifts}}'**
+  String seasonClauseSocialWithGifts(int npcCount, int gifts);
+
+  /// No description provided for @seasonClauseSocialFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{had 1 village interaction} other{had {count} village interactions}}'**
+  String seasonClauseSocialFallback(int count);
+
+  /// No description provided for @seasonClausePurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{bought items 1 time} other{bought items {count} times}} for {gold}g'**
+  String seasonClausePurchases(int count, String gold);
+
+  /// No description provided for @seasonClauseSales.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{sold items 1 time} other{sold items {count} times}} for {gold}g'**
+  String seasonClauseSales(int count, String gold);
+
+  /// No description provided for @seasonClauseNetIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'net gold income +{gold}g'**
+  String seasonClauseNetIncome(String gold);
+
+  /// No description provided for @seasonClauseNetExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'net gold expense {gold}g'**
+  String seasonClauseNetExpense(String gold);
+
+  /// No description provided for @seasonClauseNetBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'gold income and spending balanced'**
+  String get seasonClauseNetBalanced;
+
+  /// No description provided for @seasonClauseFishing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{caught 1 fish} other{caught {count} fish}}'**
+  String seasonClauseFishing(int count);
+
+  /// No description provided for @seasonClauseFishingAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{tried fishing 1 time} other{tried fishing {count} times}}'**
+  String seasonClauseFishingAttempts(int count);
+
+  /// No description provided for @seasonClauseForaging.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{gathered forage 1 time} other{gathered forage {count} times}}'**
+  String seasonClauseForaging(int count);
+
+  /// No description provided for @seasonClauseMuseum.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{donated 1 item} other{donated {count} items}} to the museum'**
+  String seasonClauseMuseum(int count);
+
+  /// No description provided for @seasonClauseExplorationGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{explored and gathered 1 time} other{explored and gathered {count} times}}'**
+  String seasonClauseExplorationGeneral(int count);
+
+  /// No description provided for @seasonClauseSkillUps.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{gained 1 skill level} other{gained {count} skill levels}}'**
+  String seasonClauseSkillUps(int count);
+
+  /// No description provided for @seasonClauseQuests.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{completed 1 quest} other{completed {count} quests}}'**
+  String seasonClauseQuests(int count);
+
+  /// No description provided for @seasonClauseMilestones.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{reached 1 milestone} other{reached {count} milestones}}'**
+  String seasonClauseMilestones(int count);
+
+  /// No description provided for @seasonClauseGrowthGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{made 1 step forward} other{made {count} steps forward}}'**
+  String seasonClauseGrowthGeneral(int count);
+
+  /// No description provided for @seasonHighlightFirstHarvest.
+  ///
+  /// In en, this message translates to:
+  /// **'First crop harvest'**
+  String get seasonHighlightFirstHarvest;
+
+  /// No description provided for @seasonHighlightFirstHarvestItem.
+  ///
+  /// In en, this message translates to:
+  /// **'First crop harvest: {item}'**
+  String seasonHighlightFirstHarvestItem(String item);
+
+  /// No description provided for @seasonHighlightFirstMine.
+  ///
+  /// In en, this message translates to:
+  /// **'First trip into the mines'**
+  String get seasonHighlightFirstMine;
+
+  /// No description provided for @seasonHighlightFirstFish.
+  ///
+  /// In en, this message translates to:
+  /// **'First fish caught'**
+  String get seasonHighlightFirstFish;
+
+  /// No description provided for @seasonHighlightFirstFishItem.
+  ///
+  /// In en, this message translates to:
+  /// **'First fish caught: {item}'**
+  String seasonHighlightFirstFishItem(String item);
+
+  /// No description provided for @seasonHighlightFirstMuseum.
+  ///
+  /// In en, this message translates to:
+  /// **'First museum donation'**
+  String get seasonHighlightFirstMuseum;
+
+  /// No description provided for @seasonHighlightFirstMuseumItem.
+  ///
+  /// In en, this message translates to:
+  /// **'First museum donation: {item}'**
+  String seasonHighlightFirstMuseumItem(String item);
+
+  /// No description provided for @seasonHighlightFirstQuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed your first quest'**
+  String get seasonHighlightFirstQuest;
+
+  /// No description provided for @seasonHighlightSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'{skill} reached level {level}'**
+  String seasonHighlightSkill(String skill, int level);
+
+  /// No description provided for @seasonHighlightSkillWithProfession.
+  ///
+  /// In en, this message translates to:
+  /// **'{skill} reached level {level}, unlocking the {profession} profession'**
+  String seasonHighlightSkillWithProfession(
+    String skill,
+    int level,
+    String profession,
+  );
+
+  /// No description provided for @seasonHighlightSkillFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'A skill leveled up'**
+  String get seasonHighlightSkillFallback;
+
+  /// No description provided for @seasonHighlightMilestoneBundle.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed the bundle {name}'**
+  String seasonHighlightMilestoneBundle(String name);
+
+  /// No description provided for @seasonHighlightMilestoneArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored the Community Center area {name}'**
+  String seasonHighlightMilestoneArea(String name);
+
+  /// No description provided for @seasonHighlightMilestoneProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reached the Joja milestone {name}'**
+  String seasonHighlightMilestoneProject(String name);
+
+  /// No description provided for @seasonHighlightMilestone.
+  ///
+  /// In en, this message translates to:
+  /// **'Reached an important milestone'**
+  String get seasonHighlightMilestone;
+
+  /// No description provided for @seasonHighlightSpecialOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed the special order {name}'**
+  String seasonHighlightSpecialOrder(String name);
+
+  /// No description provided for @seasonHighlightSpecialOrderFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed a special order'**
+  String get seasonHighlightSpecialOrderFallback;
+
+  /// No description provided for @seasonNpcSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'You interacted with {npcCount, plural, =1{1 villager} other{{npcCount} villagers}} and gave {giftCount, plural, =1{1 gift} other{{giftCount} gifts}} this season.'**
+  String seasonNpcSummary(int npcCount, int giftCount);
+
+  /// No description provided for @seasonNpcSummaryFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'You logged {interactions, plural, =1{1 village interaction} other{{interactions} village interactions}} and gave {gifts, plural, =1{1 gift} other{{gifts} gifts}} this season.'**
+  String seasonNpcSummaryFallback(int interactions, int gifts);
+
+  /// No description provided for @seasonNpcSummaryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No villager interactions this season yet.'**
+  String get seasonNpcSummaryEmpty;
+
+  /// No description provided for @seasonNpcGrowthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Most Friendship Gained'**
+  String get seasonNpcGrowthTitle;
+
+  /// No description provided for @seasonNpcDeclineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationships That Declined'**
+  String get seasonNpcDeclineTitle;
+
+  /// No description provided for @seasonNpcGrowthEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No villagers gained friendship this season.'**
+  String get seasonNpcGrowthEmpty;
+
+  /// No description provided for @seasonNpcDeclineEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No relationships declined this season.'**
+  String get seasonNpcDeclineEmpty;
+
+  /// No description provided for @seasonNpcPositiveChange.
+  ///
+  /// In en, this message translates to:
+  /// **'+{points} friendship'**
+  String seasonNpcPositiveChange(int points);
+
+  /// No description provided for @seasonNpcNegativeChange.
+  ///
+  /// In en, this message translates to:
+  /// **'-{points} friendship'**
+  String seasonNpcNegativeChange(int points);
 }
 
 class _AppLocalizationsDelegate

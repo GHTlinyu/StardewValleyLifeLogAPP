@@ -95,4 +95,5 @@
 - [docs/architecture.md](docs/architecture.md)：项目架构、路由、状态管理、目录结构与分层说明。
 - [docs/state-management.md](docs/state-management.md)：状态管理约定与当前实现说明。
 - [docs/daily-memory.md](docs/daily-memory.md)：每日记忆模块的分层设计、活动分类、时间轴聚合、概览与收获统计口径。
+- [docs/season-memory.md](docs/season-memory.md)：季节回忆模块的分层设计、季节划分、生活领域统计、重要时刻与 NPC 关系回顾口径。
 - [docs/troubleshooting.md](docs/troubleshooting.md)：开发故障现象与原因记录。

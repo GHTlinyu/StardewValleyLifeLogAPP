@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-/// 每日记忆页面的空状态 / 错误状态提示视图。
-class DailyMessageView extends StatelessWidget {
-  const DailyMessageView({
+/// 通用的空状态 / 错误状态提示视图。
+class MessageView extends StatelessWidget {
+  const MessageView({
     super.key,
     required this.icon,
     required this.title,

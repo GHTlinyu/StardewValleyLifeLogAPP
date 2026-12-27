@@ -51,3 +51,22 @@
       - `report`：`DailyMemoryReport`，规则引擎生成的结构化每日报告；无记录时为 `DailyMemoryReport.empty()`
   - 交互方法：
     - `selectDay(String gameDay)`：切换到指定游戏日期并重新生成报告
+
+## 季节回忆
+
+- **主要功能**：按存档加载季节列表与单季事件，运行季节回忆规则引擎，生成季节数据总览、生活领域统计、季节重要时刻与 NPC 关系回顾；负责只读打开/关闭 `life_log.db` 与切换季节。
+- **文件位置**：`lib/features/season_memory/presentation/providers/season_memory_controller_provider.dart`
+- **包含的状态以及值**：
+  - Provider：`seasonMemoryControllerProvider`（`AsyncNotifierProvider.autoDispose.family<SeasonMemoryController, SeasonMemoryState, String>`，参数为 `saveId`，离开页面后自动释放）
+  - 状态值：`AsyncValue<SeasonMemoryState>`
+    - `AsyncLoading`：打开数据库或切换季节加载中
+    - `AsyncError`：打开或读取失败，错误类型为 `SeasonMemoryException`
+      - `databaseUnavailable`：本地不存在已导入的 `life_log.db`
+      - `readFailed`：读取数据库内容失败
+    - `AsyncData<SeasonMemoryState>`：加载完成
+      - `saveId`：`String`，当前存档 ID
+      - `seasons`：`List<StardewSeasonId>`，存档下有事件记录的季节列表（最近季节在前）；无记录时为 `[]`
+      - `selectedSeason`：`StardewSeasonId?`，当前查看的季节；无记录时为 `null`
+      - `report`：`SeasonMemoryReport?`，规则引擎生成的结构化季节报告；无记录时为 `null`
+  - 交互方法：
+    - `selectSeason(StardewSeasonId season)`：切换到指定季节并重新生成报告

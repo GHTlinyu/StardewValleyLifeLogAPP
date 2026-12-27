@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:stardew_valley_life_log_app/features/daily_memory/domain/models/daily_gains.dart';
-import 'package:stardew_valley_life_log_app/features/daily_memory/presentation/widgets/daily_section_header.dart';
+import 'package:stardew_valley_life_log_app/shared/widgets/section_header.dart';
 import 'package:stardew_valley_life_log_app/features/daily_memory/utils/daily_memory_copy.dart';
 import 'package:stardew_valley_life_log_app/l10n/app_localizations.dart';
 
@@ -20,7 +20,7 @@ class DailyHarvestCard extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        DailySectionHeader(
+        SectionHeader(
           icon: Icons.inventory_2_outlined,
           title: l10n.dailyMemoryHarvestTitle,
         ),
