@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:stardew_valley_life_log_app/features/home/presentation/providers/life_log_controller_provider.dart';
 import 'package:stardew_valley_life_log_app/features/home/presentation/widgets/life_log_save_card.dart';
 import 'package:stardew_valley_life_log_app/features/home/utils/life_log_localization.dart';
@@ -85,8 +86,16 @@ class HomePage extends ConsumerWidget {
         mainAxisSpacing: 16,
       ),
       itemCount: saveIds.length,
-      itemBuilder: (BuildContext context, int index) =>
-          LifeLogSaveCard(saveId: saveIds[index]),
+      itemBuilder: (BuildContext context, int index) {
+        final String saveId = saveIds[index];
+        return LifeLogSaveCard(
+          saveId: saveId,
+          onTap: () => context.pushNamed(
+            'dailyMemory',
+            pathParameters: <String, String>{'saveId': saveId},
+          ),
+        );
+      },
     );
   }
 }

@@ -32,3 +32,22 @@
     - `AsyncData<LifeLogHomeState>`：加载完成
       - `hasFile`：`bool`，是否已导入 `life_log.db`；未导入时为 `false`，加载成功后为 `true`
       - `saveIds`：`List<String>`，归类后的存档 ID 列表；无文件或无数据时为 `[]`
+
+## 每日记忆
+
+- **主要功能**：按存档与游戏日期加载单日事件，运行每日记忆规则引擎，生成每日概览、生活时间轴与当日收获；负责只读打开/关闭 `life_log.db` 与切换游戏日期。
+- **文件位置**：`lib/features/daily_memory/presentation/providers/daily_memory_controller_provider.dart`
+- **包含的状态以及值**：
+  - Provider：`dailyMemoryControllerProvider`（`AsyncNotifierProvider.autoDispose.family<DailyMemoryController, DailyMemoryState, String>`，参数为 `saveId`，离开页面后自动释放）
+  - 状态值：`AsyncValue<DailyMemoryState>`
+    - `AsyncLoading`：打开数据库或切换日期加载中
+    - `AsyncError`：打开或读取失败，错误类型为 `DailyMemoryException`
+      - `databaseUnavailable`：本地不存在已导入的 `life_log.db`
+      - `readFailed`：读取数据库内容失败
+    - `AsyncData<DailyMemoryState>`：加载完成
+      - `saveId`：`String`，当前存档 ID
+      - `gameDays`：`List<String>`，存档下有事件记录的游戏日期列表（最近日期在前）；无记录时为 `[]`
+      - `selectedGameDay`：`String`，当前查看的游戏日期；无记录时为 `''`
+      - `report`：`DailyMemoryReport`，规则引擎生成的结构化每日报告；无记录时为 `DailyMemoryReport.empty()`
+  - 交互方法：
+    - `selectDay(String gameDay)`：切换到指定游戏日期并重新生成报告

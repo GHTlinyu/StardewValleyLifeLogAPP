@@ -5,12 +5,14 @@
 - 路由方案：`go_router`。
 - 路由表位于 `lib/app/router/app_router.dart`，使用 `StatefulShellRoute.indexedStack` 承载底部导航，路径常量见 `AppRoutePaths`：
 
-| 页面   | 路径    | 常量                 | 页面文件                                        | 底部导航 |
-| ------ | ------- | -------------------- | ----------------------------------------------- | -------- |
-| 首页   | `/`     | `AppRoutePaths.home` | `lib/features/home/presentation/home_page.dart` | 日记     |
-| 用户页 | `/user` | `AppRoutePaths.user` | `lib/features/user/presentation/user_page.dart` | 老乡     |
+| 页面     | 路径               | 常量                         | 页面文件                                                          | 底部导航 |
+| -------- | ------------------ | ---------------------------- | ----------------------------------------------------------------- | -------- |
+| 首页     | `/`                | `AppRoutePaths.home`         | `lib/features/home/presentation/home_page.dart`                   | 日记     |
+| 用户页   | `/user`            | `AppRoutePaths.user`         | `lib/features/user/presentation/user_page.dart`                   | 老乡     |
+| 每日记忆 | `/memory/:saveId`  | `AppRoutePaths.dailyMemory`  | `lib/features/daily_memory/presentation/daily_memory_page.dart`   | 无（全屏页面） |
 
 - 底部导航壳位于 `lib/app/router/app_shell.dart`（`AppShell`），使用 Material `NavigationBar` 在「日记」与「老乡」两个 Tab 间切换，并保留各分支页面状态。
+- 每日记忆路由位于底部导航壳之外（全屏页面，带返回按钮），由首页点击存档卡片进入，路由名 `dailyMemory`，路径参数为 `saveId`。
 - 页面统一放在 `lib/features/<feature>/presentation/` 下；新增页面时同步在 `app_router.dart` 注册路由。
 
 ## 状态管理（Riverpod）
@@ -20,6 +22,7 @@
 - 主题模式：`themeModeProvider`（`lib/app/theme/theme_mode_provider.dart`）
 - 语言状态：`localeProvider`（`lib/app/localization/locale_provider.dart`）
 - 首页日志：`lifeLogControllerProvider`（`lib/features/home/presentation/providers/life_log_controller_provider.dart`）
+- 每日记忆：`dailyMemoryControllerProvider`（`lib/features/daily_memory/presentation/providers/daily_memory_controller_provider.dart`）
 
 ## 本地化
 
@@ -40,7 +43,7 @@
 项目数据库基础设施位于 `lib/core/storage/`，使用 `drift` 访问 SQLite，按用途拆分为两个相互独立的数据库管理模块。目录、入口方法和命名约定详见 [lib/core/storage/README.md](../lib/core/storage/README.md)。
 
 - **本地数据库（`local_database/`）**：负责应用自身业务数据的本地持久化，与上传的 `life_log.db` 完全分离；通过独立的 Drift 入口与关闭方法管理连接生命周期。
-- **上传的 `life_log.db` 数据库（`life_log_database/`）**：对应外部 `StardewValleyLifeLog` Mod 生成的数据文件，仅用于只读强类型查询，不执行写入或 Drift 迁移；表定义与外部文件结构保持一致，结构说明见 [event-database-schema.md](event-database-schema.md)。
+- **上传的 `life_log.db` 数据库（`life_log_database/`）**：对应外部 `StardewValleyLifeLog` Mod 生成的数据文件，仅用于只读强类型查询，不执行写入或 Drift 迁移；表定义与外部文件结构保持一致，结构说明见 [event-database-schema.md](event-database-schema.md)。应用私有目录中已导入文件的位置统一由 `life_log_database_file.dart` 提供。
 
 ## 目录结构
 
@@ -70,6 +73,18 @@
 │       │   │   ├── providers/           # Riverpod 状态管理
 │       │   │   └── widgets/             # 页面组件
 │       │   └── utils/                   # 模块内工具：文件选择、错误提示本地化等
+│       ├── daily_memory/                # 每日记忆：每日概览、生活时间轴、当日收获（详见 docs/daily-memory.md）
+│       │   ├── data/
+│       │   │   └── repositories/        # 单日事件与详情只读查询
+│       │   ├── domain/
+│       │   │   ├── errors/              # 业务异常
+│       │   │   ├── models/              # 事件、详情、特征、亮点、时间轴、收获、报告
+│       │   │   ├── rules/               # 活动分类与时间轴分组规则
+│       │   │   └── services/            # 规则引擎：特征提取、时间轴聚合、收获与亮点识别
+│       │   ├── presentation/
+│       │   │   ├── providers/           # Riverpod 状态管理
+│       │   │   └── widgets/             # 日期条、概览卡片、时间轴、收获卡片等
+│       │   └── utils/                   # 文案模板渲染、本地化辅助
 │       └── user/                        # 老乡（用户）模块
 │           ├── data/                    # 数据层（按需建立）
 │           ├── domain/                  # 领域层（按需建立）

@@ -1513,6 +1513,862 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other'**
   String get changeReasonOther;
+
+  /// No description provided for @dailyMemoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Memory'**
+  String get dailyMemoryTitle;
+
+  /// No description provided for @dailyMemoryOverviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Overview'**
+  String get dailyMemoryOverviewTitle;
+
+  /// No description provided for @dailyMemoryOverviewActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity Overview'**
+  String get dailyMemoryOverviewActivity;
+
+  /// No description provided for @dailyMemoryOverviewDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity Details'**
+  String get dailyMemoryOverviewDetails;
+
+  /// No description provided for @dailyMemoryOverviewHighlights.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlights'**
+  String get dailyMemoryOverviewHighlights;
+
+  /// No description provided for @dailyMemoryTimelineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Life Timeline'**
+  String get dailyMemoryTimelineTitle;
+
+  /// No description provided for @dailyMemoryTimelineEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No life events recorded today.'**
+  String get dailyMemoryTimelineEmpty;
+
+  /// No description provided for @dailyMemoryHarvestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Harvest'**
+  String get dailyMemoryHarvestTitle;
+
+  /// No description provided for @dailyMemoryDirectItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Directly Obtained Items'**
+  String get dailyMemoryDirectItems;
+
+  /// No description provided for @dailyMemoryItemTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item total} other{{count} items total}}'**
+  String dailyMemoryItemTotal(int count);
+
+  /// No description provided for @dailyMemoryNoItems.
+  ///
+  /// In en, this message translates to:
+  /// **'No items directly obtained today.'**
+  String get dailyMemoryNoItems;
+
+  /// No description provided for @dailyMemorySaleGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold from Sales'**
+  String get dailyMemorySaleGold;
+
+  /// No description provided for @dailyMemorySoldItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Sold 1 item} other{Sold {count} items}}'**
+  String dailyMemorySoldItems(int count);
+
+  /// No description provided for @dailyMemoryNoSale.
+  ///
+  /// In en, this message translates to:
+  /// **'No sales today'**
+  String get dailyMemoryNoSale;
+
+  /// No description provided for @dailyMemoryOtherGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Other Gold Income'**
+  String get dailyMemoryOtherGold;
+
+  /// No description provided for @dailyMemoryOtherGoldNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Quest rewards and similar'**
+  String get dailyMemoryOtherGoldNote;
+
+  /// No description provided for @dailyMemorySpentGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s Spending (not counted as harvest)'**
+  String get dailyMemorySpentGold;
+
+  /// No description provided for @dailyMemorySpentItems.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Purchased 1 item} other{Purchased {count} items}}'**
+  String dailyMemorySpentItems(int count);
+
+  /// No description provided for @dailyMemoryGoldAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}g'**
+  String dailyMemoryGoldAmount(String amount);
+
+  /// No description provided for @dailyMemoryRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get dailyMemoryRetry;
+
+  /// No description provided for @dailyMemoryLoadErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load daily memory'**
+  String get dailyMemoryLoadErrorTitle;
+
+  /// No description provided for @dailyMemoryErrorDatabaseUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The imported life_log.db could not be found. Please import it again from the home page.'**
+  String get dailyMemoryErrorDatabaseUnavailable;
+
+  /// No description provided for @dailyMemoryErrorReadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to read daily memory data.'**
+  String get dailyMemoryErrorReadFailed;
+
+  /// No description provided for @dailyMemoryEmptySaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No log records'**
+  String get dailyMemoryEmptySaveTitle;
+
+  /// No description provided for @dailyMemoryEmptySaveDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This save has no life records to look back on yet.'**
+  String get dailyMemoryEmptySaveDescription;
+
+  /// No description provided for @dailyMemoryPreviousDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous day'**
+  String get dailyMemoryPreviousDay;
+
+  /// No description provided for @dailyMemoryNextDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Next day'**
+  String get dailyMemoryNextDay;
+
+  /// No description provided for @dailyMemorySelectDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Select day'**
+  String get dailyMemorySelectDay;
+
+  /// No description provided for @dailyMemoryQuietDayOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'No clear activities logged today, just a quiet day.'**
+  String get dailyMemoryQuietDayOverview;
+
+  /// No description provided for @dailyMemoryRoughDayOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'A bit of a rough day — time for some rest.'**
+  String get dailyMemoryRoughDayOverview;
+
+  /// No description provided for @dailyMemoryNoDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'No further activity details today.'**
+  String get dailyMemoryNoDetails;
+
+  /// No description provided for @dailyMemoryNoHighlights.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing especially memorable today.'**
+  String get dailyMemoryNoHighlights;
+
+  /// No description provided for @dailyMemoryClauseSeparator.
+  ///
+  /// In en, this message translates to:
+  /// **', '**
+  String get dailyMemoryClauseSeparator;
+
+  /// No description provided for @dailyMemoryClauseTerminator.
+  ///
+  /// In en, this message translates to:
+  /// **'.'**
+  String get dailyMemoryClauseTerminator;
+
+  /// No description provided for @dailyMemoryGameDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{season} {day}, Year {year}'**
+  String dailyMemoryGameDay(int year, String season, int day);
+
+  /// No description provided for @seasonSpring.
+  ///
+  /// In en, this message translates to:
+  /// **'Spring'**
+  String get seasonSpring;
+
+  /// No description provided for @seasonSummer.
+  ///
+  /// In en, this message translates to:
+  /// **'Summer'**
+  String get seasonSummer;
+
+  /// No description provided for @seasonFall.
+  ///
+  /// In en, this message translates to:
+  /// **'Fall'**
+  String get seasonFall;
+
+  /// No description provided for @seasonWinter.
+  ///
+  /// In en, this message translates to:
+  /// **'Winter'**
+  String get seasonWinter;
+
+  /// No description provided for @activityOverviewFarming.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent the day busy with farm work'**
+  String get activityOverviewFarming;
+
+  /// No description provided for @activityOverviewMining.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent the day exploring the mines'**
+  String get activityOverviewMining;
+
+  /// No description provided for @activityOverviewSocial.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent the day among the villagers'**
+  String get activityOverviewSocial;
+
+  /// No description provided for @activityOverviewCommerce.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent the day trading and doing business'**
+  String get activityOverviewCommerce;
+
+  /// No description provided for @activityOverviewExploration.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent the day exploring and gathering'**
+  String get activityOverviewExploration;
+
+  /// No description provided for @activityOverviewGrowth.
+  ///
+  /// In en, this message translates to:
+  /// **'Focused on growing and making progress'**
+  String get activityOverviewGrowth;
+
+  /// No description provided for @activityOverviewCrafting.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent the day crafting and cooking'**
+  String get activityOverviewCrafting;
+
+  /// No description provided for @activitySecondaryFarming.
+  ///
+  /// In en, this message translates to:
+  /// **'farm work'**
+  String get activitySecondaryFarming;
+
+  /// No description provided for @activitySecondaryMining.
+  ///
+  /// In en, this message translates to:
+  /// **'exploring the mines'**
+  String get activitySecondaryMining;
+
+  /// No description provided for @activitySecondarySocial.
+  ///
+  /// In en, this message translates to:
+  /// **'socializing'**
+  String get activitySecondarySocial;
+
+  /// No description provided for @activitySecondaryCommerce.
+  ///
+  /// In en, this message translates to:
+  /// **'trading'**
+  String get activitySecondaryCommerce;
+
+  /// No description provided for @activitySecondaryExploration.
+  ///
+  /// In en, this message translates to:
+  /// **'exploring and gathering'**
+  String get activitySecondaryExploration;
+
+  /// No description provided for @activitySecondaryGrowth.
+  ///
+  /// In en, this message translates to:
+  /// **'making progress'**
+  String get activitySecondaryGrowth;
+
+  /// No description provided for @activitySecondaryCrafting.
+  ///
+  /// In en, this message translates to:
+  /// **'crafting and cooking'**
+  String get activitySecondaryCrafting;
+
+  /// No description provided for @dailyMemoryOverviewSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'{phrase}.'**
+  String dailyMemoryOverviewSingle(String phrase);
+
+  /// No description provided for @dailyMemoryOverviewDual.
+  ///
+  /// In en, this message translates to:
+  /// **'{primary}, and still made plenty of time for {secondary}.'**
+  String dailyMemoryOverviewDual(String primary, String secondary);
+
+  /// No description provided for @dailyMemoryFarmingPlantingClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{planted 1 time} other{planted {count} times}}'**
+  String dailyMemoryFarmingPlantingClause(int count);
+
+  /// No description provided for @dailyMemoryFarmingTillageClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{tilled 1 tile} other{tilled {count} tiles}}'**
+  String dailyMemoryFarmingTillageClause(int count);
+
+  /// No description provided for @dailyMemoryFarmingWateringClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{watered 1 tile} other{watered {count} tiles}}'**
+  String dailyMemoryFarmingWateringClause(int count);
+
+  /// No description provided for @dailyMemoryFarmingFertilizingClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{fertilized 1 time} other{fertilized {count} times}}'**
+  String dailyMemoryFarmingFertilizingClause(int count);
+
+  /// No description provided for @dailyMemoryFarmingHarvestClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{harvested 1 time} other{harvested {count} times}}'**
+  String dailyMemoryFarmingHarvestClause(int count);
+
+  /// No description provided for @dailyMemoryFarmingAnimalClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{tended to 1 animal} other{tended to animals {count} times}}'**
+  String dailyMemoryFarmingAnimalClause(int count);
+
+  /// No description provided for @dailyMemoryFarmingTreeClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{chopped 1 tree} other{chopped trees {count} times}}'**
+  String dailyMemoryFarmingTreeClause(int count);
+
+  /// No description provided for @dailyMemoryFarmingArtisanClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{collected artisan goods 1 time} other{collected artisan goods {count} times}}'**
+  String dailyMemoryFarmingArtisanClause(int count);
+
+  /// No description provided for @dailyMemoryDetailSocial.
+  ///
+  /// In en, this message translates to:
+  /// **'Interacted with {count, plural, =1{1 villager} other{{count} villagers}}.'**
+  String dailyMemoryDetailSocial(int count);
+
+  /// No description provided for @dailyMemoryDetailSocialWithGifts.
+  ///
+  /// In en, this message translates to:
+  /// **'Interacted with {count, plural, =1{1 villager} other{{count} villagers}} and gave {gifts, plural, =1{1 gift} other{{gifts} gifts}}.'**
+  String dailyMemoryDetailSocialWithGifts(int count, int gifts);
+
+  /// No description provided for @dailyMemoryDetailSocialFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Had {count, plural, =1{1 village interaction} other{{count} village interactions}}.'**
+  String dailyMemoryDetailSocialFallback(int count);
+
+  /// No description provided for @dailyMemoryCommercePurchaseClause.
+  ///
+  /// In en, this message translates to:
+  /// **'bought items {count, plural, =1{1 time} other{{count} times}} for {gold}g'**
+  String dailyMemoryCommercePurchaseClause(int count, String gold);
+
+  /// No description provided for @dailyMemoryCommerceSaleClause.
+  ///
+  /// In en, this message translates to:
+  /// **'sold items {count, plural, =1{1 time} other{{count} times}} for {gold}g'**
+  String dailyMemoryCommerceSaleClause(int count, String gold);
+
+  /// No description provided for @dailyMemoryMiningOreClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{mined 1 time} other{mined {count} times}}'**
+  String dailyMemoryMiningOreClause(int count);
+
+  /// No description provided for @dailyMemoryMiningMonsterClause.
+  ///
+  /// In en, this message translates to:
+  /// **'defeated {count, plural, =1{1 monster} other{{count} monsters}}'**
+  String dailyMemoryMiningMonsterClause(int count);
+
+  /// No description provided for @dailyMemoryMiningBombClause.
+  ///
+  /// In en, this message translates to:
+  /// **'used {count, plural, =1{1 bomb} other{{count} bombs}}'**
+  String dailyMemoryMiningBombClause(int count);
+
+  /// No description provided for @dailyMemoryExplorationForageClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{gathered forage 1 time} other{gathered forage {count} times}}'**
+  String dailyMemoryExplorationForageClause(int count);
+
+  /// No description provided for @dailyMemoryExplorationFishingClause.
+  ///
+  /// In en, this message translates to:
+  /// **'caught {count, plural, =1{1 fish} other{{count} fish}}'**
+  String dailyMemoryExplorationFishingClause(int count);
+
+  /// No description provided for @dailyMemoryExplorationFishingAttemptClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{tried fishing 1 time} other{tried fishing {count} times}}'**
+  String dailyMemoryExplorationFishingAttemptClause(int count);
+
+  /// No description provided for @dailyMemoryExplorationDigClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{dug 1 time} other{dug {count} times}}'**
+  String dailyMemoryExplorationDigClause(int count);
+
+  /// No description provided for @dailyMemoryExplorationTrashClause.
+  ///
+  /// In en, this message translates to:
+  /// **'searched {count, plural, =1{1 trash can} other{{count} trash cans}}'**
+  String dailyMemoryExplorationTrashClause(int count);
+
+  /// No description provided for @dailyMemoryGrowthSkillClause.
+  ///
+  /// In en, this message translates to:
+  /// **'gained {count, plural, =1{1 skill level} other{{count} skill levels}}'**
+  String dailyMemoryGrowthSkillClause(int count);
+
+  /// No description provided for @dailyMemoryGrowthQuestClause.
+  ///
+  /// In en, this message translates to:
+  /// **'completed {count, plural, =1{1 quest} other{{count} quests}}'**
+  String dailyMemoryGrowthQuestClause(int count);
+
+  /// No description provided for @dailyMemoryGrowthQuestFailedClause.
+  ///
+  /// In en, this message translates to:
+  /// **'failed {count, plural, =1{1 quest} other{{count} quests}}'**
+  String dailyMemoryGrowthQuestFailedClause(int count);
+
+  /// No description provided for @dailyMemoryGrowthMuseumClause.
+  ///
+  /// In en, this message translates to:
+  /// **'donated {count, plural, =1{1 item} other{{count} items}} to the museum'**
+  String dailyMemoryGrowthMuseumClause(int count);
+
+  /// No description provided for @dailyMemoryGrowthMilestoneClause.
+  ///
+  /// In en, this message translates to:
+  /// **'reached {count, plural, =1{1 milestone} other{{count} milestones}}'**
+  String dailyMemoryGrowthMilestoneClause(int count);
+
+  /// No description provided for @dailyMemoryCraftingCraftClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{crafted 1 time} other{crafted {count} times}}'**
+  String dailyMemoryCraftingCraftClause(int count);
+
+  /// No description provided for @dailyMemoryCookingClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{cooked 1 time} other{cooked {count} times}}'**
+  String dailyMemoryCookingClause(int count);
+
+  /// No description provided for @timelineGroupFarmCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm Care'**
+  String get timelineGroupFarmCare;
+
+  /// No description provided for @timelineGroupPlanting.
+  ///
+  /// In en, this message translates to:
+  /// **'Planting'**
+  String get timelineGroupPlanting;
+
+  /// No description provided for @timelineGroupHarvesting.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvesting'**
+  String get timelineGroupHarvesting;
+
+  /// No description provided for @timelineGroupWoodcutting.
+  ///
+  /// In en, this message translates to:
+  /// **'Woodcutting'**
+  String get timelineGroupWoodcutting;
+
+  /// No description provided for @timelineGroupAnimalCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Animal Care'**
+  String get timelineGroupAnimalCare;
+
+  /// No description provided for @timelineGroupArtisanGoods.
+  ///
+  /// In en, this message translates to:
+  /// **'Artisan Goods'**
+  String get timelineGroupArtisanGoods;
+
+  /// No description provided for @timelineGroupMining.
+  ///
+  /// In en, this message translates to:
+  /// **'Mining'**
+  String get timelineGroupMining;
+
+  /// No description provided for @timelineGroupVillagerTalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Village Chats'**
+  String get timelineGroupVillagerTalk;
+
+  /// No description provided for @timelineGroupShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping'**
+  String get timelineGroupShopping;
+
+  /// No description provided for @timelineGroupSelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Selling'**
+  String get timelineGroupSelling;
+
+  /// No description provided for @timelineGroupExploration.
+  ///
+  /// In en, this message translates to:
+  /// **'Exploring'**
+  String get timelineGroupExploration;
+
+  /// No description provided for @timelineGroupCrafting.
+  ///
+  /// In en, this message translates to:
+  /// **'Crafting'**
+  String get timelineGroupCrafting;
+
+  /// No description provided for @timelineGroupCooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooking'**
+  String get timelineGroupCooking;
+
+  /// No description provided for @timelineGroupDonation.
+  ///
+  /// In en, this message translates to:
+  /// **'Museum Donation'**
+  String get timelineGroupDonation;
+
+  /// No description provided for @timelineGroupQuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Quests'**
+  String get timelineGroupQuest;
+
+  /// No description provided for @timelineGroupMilestone.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestone'**
+  String get timelineGroupMilestone;
+
+  /// No description provided for @timelineGroupSkillLevelUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill Level Up'**
+  String get timelineGroupSkillLevelUp;
+
+  /// No description provided for @timelineGroupFainted.
+  ///
+  /// In en, this message translates to:
+  /// **'Fainted'**
+  String get timelineGroupFainted;
+
+  /// No description provided for @timelineGroupOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Life Log'**
+  String get timelineGroupOther;
+
+  /// No description provided for @dailyMemoryTimelineSocial.
+  ///
+  /// In en, this message translates to:
+  /// **'Chatted with {count, plural, =1{1 villager} other{{count} villagers}}.'**
+  String dailyMemoryTimelineSocial(int count);
+
+  /// No description provided for @dailyMemoryTimelineSocialWithGifts.
+  ///
+  /// In en, this message translates to:
+  /// **'Chatted with {count, plural, =1{1 villager} other{{count} villagers}} and gave {gifts, plural, =1{1 gift} other{{gifts} gifts}}.'**
+  String dailyMemoryTimelineSocialWithGifts(int count, int gifts);
+
+  /// No description provided for @dailyMemoryTimelineSocialFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Had {count, plural, =1{1 village interaction} other{{count} village interactions}}.'**
+  String dailyMemoryTimelineSocialFallback(int count);
+
+  /// No description provided for @dailyMemoryTimelineShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Made {count, plural, =1{1 purchase} other{{count} purchases}} totaling {gold}g.'**
+  String dailyMemoryTimelineShopping(int count, String gold);
+
+  /// No description provided for @dailyMemoryTimelineSelling.
+  ///
+  /// In en, this message translates to:
+  /// **'Made {count, plural, =1{1 sale} other{{count} sales}} worth {gold}g.'**
+  String dailyMemoryTimelineSelling(int count, String gold);
+
+  /// No description provided for @dailyMemoryTimelineHarvestingWithQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Harvested {count, plural, =1{1 time} other{{count} times}} for {quantity, plural, =1{1 item} other{{quantity} items}}.'**
+  String dailyMemoryTimelineHarvestingWithQuantity(int count, int quantity);
+
+  /// No description provided for @dailyMemoryTimelineWoodcutting.
+  ///
+  /// In en, this message translates to:
+  /// **'Chopped {count, plural, =1{1 tree} other{{count} trees}} and got {quantity, plural, =1{1 drop} other{{quantity} drops}}.'**
+  String dailyMemoryTimelineWoodcutting(int count, int quantity);
+
+  /// No description provided for @dailyMemoryTimelineAnimalPettedClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{petted 1 animal} other{petted animals {count} times}}'**
+  String dailyMemoryTimelineAnimalPettedClause(int count);
+
+  /// No description provided for @dailyMemoryTimelineAnimalProduceClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{collected animal produce 1 time} other{collected animal produce {count} times}}'**
+  String dailyMemoryTimelineAnimalProduceClause(int count);
+
+  /// No description provided for @dailyMemoryTimelineArtisanGoods.
+  ///
+  /// In en, this message translates to:
+  /// **'Collected artisan goods {count, plural, =1{1 time} other{{count} times}} for {quantity, plural, =1{1 item} other{{quantity} items}}.'**
+  String dailyMemoryTimelineArtisanGoods(int count, int quantity);
+
+  /// No description provided for @dailyMemoryTimelineCrafting.
+  ///
+  /// In en, this message translates to:
+  /// **'Crafted {count, plural, =1{1 time} other{{count} times}} for {quantity, plural, =1{1 item} other{{quantity} items}}.'**
+  String dailyMemoryTimelineCrafting(int count, int quantity);
+
+  /// No description provided for @dailyMemoryTimelineCooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Cooked {count, plural, =1{1 time} other{{count} times}} for {quantity, plural, =1{1 dish} other{{quantity} dishes}}.'**
+  String dailyMemoryTimelineCooking(int count, int quantity);
+
+  /// No description provided for @dailyMemoryTimelineDonationWithItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Donated {items}.'**
+  String dailyMemoryTimelineDonationWithItems(String items);
+
+  /// No description provided for @dailyMemoryTimelineDonation.
+  ///
+  /// In en, this message translates to:
+  /// **'Donated {count, plural, =1{1 item} other{{count} items}} to the museum.'**
+  String dailyMemoryTimelineDonation(int count);
+
+  /// No description provided for @dailyMemoryTimelineQuestFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged {count, plural, =1{1 quest event} other{{count} quest events}}.'**
+  String dailyMemoryTimelineQuestFallback(int count);
+
+  /// No description provided for @dailyMemoryTimelineMilestoneWithNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Reached milestones: {names}.'**
+  String dailyMemoryTimelineMilestoneWithNames(String names);
+
+  /// No description provided for @dailyMemoryTimelineMilestone.
+  ///
+  /// In en, this message translates to:
+  /// **'Reached {count, plural, =1{1 important milestone} other{{count} important milestones}}.'**
+  String dailyMemoryTimelineMilestone(int count);
+
+  /// No description provided for @dailyMemoryTimelineSkillUp.
+  ///
+  /// In en, this message translates to:
+  /// **'{skill} reached level {level}'**
+  String dailyMemoryTimelineSkillUp(String skill, int level);
+
+  /// No description provided for @dailyMemoryTimelineSkillUpFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Gained {count, plural, =1{1 skill level} other{{count} skill levels}}.'**
+  String dailyMemoryTimelineSkillUpFallback(int count);
+
+  /// No description provided for @dailyMemoryTimelineOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged {count, plural, =1{1 life event} other{{count} life events}}.'**
+  String dailyMemoryTimelineOther(int count);
+
+  /// No description provided for @dailyMemoryHighlightMilestoneBundle.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed the bundle {name}'**
+  String dailyMemoryHighlightMilestoneBundle(String name);
+
+  /// No description provided for @dailyMemoryHighlightMilestoneArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored the Community Center area {name}'**
+  String dailyMemoryHighlightMilestoneArea(String name);
+
+  /// No description provided for @dailyMemoryHighlightMilestoneProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reached the Joja milestone {name}'**
+  String dailyMemoryHighlightMilestoneProject(String name);
+
+  /// No description provided for @dailyMemoryHighlightMilestone.
+  ///
+  /// In en, this message translates to:
+  /// **'Reached an important milestone'**
+  String get dailyMemoryHighlightMilestone;
+
+  /// No description provided for @dailyMemoryHighlightSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill up: {skill} reached level {level}'**
+  String dailyMemoryHighlightSkill(String skill, int level);
+
+  /// No description provided for @dailyMemoryHighlightSkillWithProfession.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill up: {skill} reached level {level}, unlocking the {profession} profession'**
+  String dailyMemoryHighlightSkillWithProfession(
+    String skill,
+    int level,
+    String profession,
+  );
+
+  /// No description provided for @dailyMemoryHighlightSkillFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'A skill leveled up'**
+  String get dailyMemoryHighlightSkillFallback;
+
+  /// No description provided for @dailyMemoryHighlightQuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed the quest {name}'**
+  String dailyMemoryHighlightQuest(String name);
+
+  /// No description provided for @dailyMemoryHighlightSpecialOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed the special order {name}'**
+  String dailyMemoryHighlightSpecialOrder(String name);
+
+  /// No description provided for @dailyMemoryHighlightQuestFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed a quest'**
+  String get dailyMemoryHighlightQuestFallback;
+
+  /// No description provided for @dailyMemoryHighlightMuseum.
+  ///
+  /// In en, this message translates to:
+  /// **'Donated {item} to the museum'**
+  String dailyMemoryHighlightMuseum(String item);
+
+  /// No description provided for @dailyMemoryHighlightMuseumFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Donated an item to the museum'**
+  String get dailyMemoryHighlightMuseumFallback;
+
+  /// No description provided for @dailyMemoryHighlightPerfectFish.
+  ///
+  /// In en, this message translates to:
+  /// **'Caught {item} with a perfect catch'**
+  String dailyMemoryHighlightPerfectFish(String item);
+
+  /// No description provided for @dailyMemoryHighlightPerfectFishFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Made a perfect catch'**
+  String get dailyMemoryHighlightPerfectFishFallback;
+
+  /// No description provided for @dailyMemoryHighlightFriendship.
+  ///
+  /// In en, this message translates to:
+  /// **'Friendship with {npc} reached {hearts, plural, =1{1 heart} other{{hearts} hearts}}'**
+  String dailyMemoryHighlightFriendship(String npc, int hearts);
+
+  /// No description provided for @dailyMemoryHighlightFaintedMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Was knocked out on mine floor {floor} by {monster}'**
+  String dailyMemoryHighlightFaintedMine(int floor, String monster);
+
+  /// No description provided for @dailyMemoryHighlightFaintedMonster.
+  ///
+  /// In en, this message translates to:
+  /// **'Was knocked out by {monster}'**
+  String dailyMemoryHighlightFaintedMonster(String monster);
+
+  /// No description provided for @dailyMemoryHighlightFaintedExhausted.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapsed from exhaustion today'**
+  String get dailyMemoryHighlightFaintedExhausted;
+
+  /// No description provided for @dailyMemoryHighlightFaintedLateNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapsed from staying up too late today'**
+  String get dailyMemoryHighlightFaintedLateNight;
+
+  /// No description provided for @dailyMemoryHighlightFainted.
+  ///
+  /// In en, this message translates to:
+  /// **'Fainted today'**
+  String get dailyMemoryHighlightFainted;
 }
 
 class _AppLocalizationsDelegate

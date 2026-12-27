@@ -14,6 +14,7 @@ lib/core/storage/
 │   ├── life_log_database.dart           # LifeLogDatabase 定义（@DriftDatabase）
 │   ├── life_log_database.g.dart         # Drift 生成代码（提交，不手改）
 │   ├── life_log_database_connection.dart # 入口 openLifeLogDatabase / 关闭 closeLifeLogDatabase
+│   ├── life_log_database_file.dart      # 应用私有目录中已导入 life_log.db 的路径
 │   └── tables/                          # 每个事件类型一个表定义文件
 └── README.md
 ```
@@ -39,6 +40,8 @@ lib/core/storage/
 - Drift 入口：
   - `openLifeLogDatabase(String path)`：只读打开上传的 `life_log.db`。
   - `closeLifeLogDatabase(LifeLogDatabase database)`：关闭数据库。
+- 文件位置：
+  - `importedLifeLogDatabaseFile({directoryProvider})`：返回应用私有目录中已导入的 `life_log.db` 文件（不保证已存在）；首页导入服务与每日记忆模块共用。
 - 职责边界：
   - 本模块只负责上传的 `life_log.db` 的数据库定义与 Drift 打开/关闭；
 

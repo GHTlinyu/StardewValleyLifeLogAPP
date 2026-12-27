@@ -235,5 +235,676 @@
   "changeReasonBreakup": "Breakup",
   "changeReasonDivorce": "Divorce",
   "changeReasonHouseUpgrade": "House upgrade reward",
-  "changeReasonOther": "Other"
+  "changeReasonOther": "Other",
+  "dailyMemoryTitle": "Daily Memory",
+  "dailyMemoryOverviewTitle": "Daily Overview",
+  "dailyMemoryOverviewActivity": "Activity Overview",
+  "dailyMemoryOverviewDetails": "Activity Details",
+  "dailyMemoryOverviewHighlights": "Highlights",
+  "dailyMemoryTimelineTitle": "Life Timeline",
+  "dailyMemoryTimelineEmpty": "No life events recorded today.",
+  "dailyMemoryHarvestTitle": "Today's Harvest",
+  "dailyMemoryDirectItems": "Directly Obtained Items",
+  "dailyMemoryItemTotal": "{count, plural, =1{1 item total} other{{count} items total}}",
+  "@dailyMemoryItemTotal": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryNoItems": "No items directly obtained today.",
+  "dailyMemorySaleGold": "Gold from Sales",
+  "dailyMemorySoldItems": "{count, plural, =1{Sold 1 item} other{Sold {count} items}}",
+  "@dailyMemorySoldItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryNoSale": "No sales today",
+  "dailyMemoryOtherGold": "Other Gold Income",
+  "dailyMemoryOtherGoldNote": "Quest rewards and similar",
+  "dailyMemorySpentGold": "Today's Spending (not counted as harvest)",
+  "dailyMemorySpentItems": "{count, plural, =1{Purchased 1 item} other{Purchased {count} items}}",
+  "@dailyMemorySpentItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryGoldAmount": "{amount}g",
+  "@dailyMemoryGoldAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyMemoryRetry": "Retry",
+  "dailyMemoryLoadErrorTitle": "Failed to load daily memory",
+  "dailyMemoryErrorDatabaseUnavailable": "The imported life_log.db could not be found. Please import it again from the home page.",
+  "dailyMemoryErrorReadFailed": "Failed to read daily memory data.",
+  "dailyMemoryEmptySaveTitle": "No log records",
+  "dailyMemoryEmptySaveDescription": "This save has no life records to look back on yet.",
+  "dailyMemoryPreviousDay": "Previous day",
+  "dailyMemoryNextDay": "Next day",
+  "dailyMemorySelectDay": "Select day",
+  "dailyMemoryQuietDayOverview": "No clear activities logged today, just a quiet day.",
+  "dailyMemoryRoughDayOverview": "A bit of a rough day — time for some rest.",
+  "dailyMemoryNoDetails": "No further activity details today.",
+  "dailyMemoryNoHighlights": "Nothing especially memorable today.",
+  "dailyMemoryClauseSeparator": ", ",
+  "dailyMemoryClauseTerminator": ".",
+  "dailyMemoryGameDay": "{season} {day}, Year {year}",
+  "@dailyMemoryGameDay": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      },
+      "season": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonSpring": "Spring",
+  "seasonSummer": "Summer",
+  "seasonFall": "Fall",
+  "seasonWinter": "Winter",
+  "activityOverviewFarming": "Spent the day busy with farm work",
+  "activityOverviewMining": "Spent the day exploring the mines",
+  "activityOverviewSocial": "Spent the day among the villagers",
+  "activityOverviewCommerce": "Spent the day trading and doing business",
+  "activityOverviewExploration": "Spent the day exploring and gathering",
+  "activityOverviewGrowth": "Focused on growing and making progress",
+  "activityOverviewCrafting": "Spent the day crafting and cooking",
+  "activitySecondaryFarming": "farm work",
+  "activitySecondaryMining": "exploring the mines",
+  "activitySecondarySocial": "socializing",
+  "activitySecondaryCommerce": "trading",
+  "activitySecondaryExploration": "exploring and gathering",
+  "activitySecondaryGrowth": "making progress",
+  "activitySecondaryCrafting": "crafting and cooking",
+  "dailyMemoryOverviewSingle": "{phrase}.",
+  "@dailyMemoryOverviewSingle": {
+    "placeholders": {
+      "phrase": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyMemoryOverviewDual": "{primary}, and still made plenty of time for {secondary}.",
+  "@dailyMemoryOverviewDual": {
+    "placeholders": {
+      "primary": {
+        "type": "String"
+      },
+      "secondary": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyMemoryFarmingPlantingClause": "{count, plural, =1{planted 1 time} other{planted {count} times}}",
+  "@dailyMemoryFarmingPlantingClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryFarmingTillageClause": "{count, plural, =1{tilled 1 tile} other{tilled {count} tiles}}",
+  "@dailyMemoryFarmingTillageClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryFarmingWateringClause": "{count, plural, =1{watered 1 tile} other{watered {count} tiles}}",
+  "@dailyMemoryFarmingWateringClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryFarmingFertilizingClause": "{count, plural, =1{fertilized 1 time} other{fertilized {count} times}}",
+  "@dailyMemoryFarmingFertilizingClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryFarmingHarvestClause": "{count, plural, =1{harvested 1 time} other{harvested {count} times}}",
+  "@dailyMemoryFarmingHarvestClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryFarmingAnimalClause": "{count, plural, =1{tended to 1 animal} other{tended to animals {count} times}}",
+  "@dailyMemoryFarmingAnimalClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryFarmingTreeClause": "{count, plural, =1{chopped 1 tree} other{chopped trees {count} times}}",
+  "@dailyMemoryFarmingTreeClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryFarmingArtisanClause": "{count, plural, =1{collected artisan goods 1 time} other{collected artisan goods {count} times}}",
+  "@dailyMemoryFarmingArtisanClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryDetailSocial": "Interacted with {count, plural, =1{1 villager} other{{count} villagers}}.",
+  "@dailyMemoryDetailSocial": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryDetailSocialWithGifts": "Interacted with {count, plural, =1{1 villager} other{{count} villagers}} and gave {gifts, plural, =1{1 gift} other{{gifts} gifts}}.",
+  "@dailyMemoryDetailSocialWithGifts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "gifts": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryDetailSocialFallback": "Had {count, plural, =1{1 village interaction} other{{count} village interactions}}.",
+  "@dailyMemoryDetailSocialFallback": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryCommercePurchaseClause": "bought items {count, plural, =1{1 time} other{{count} times}} for {gold}g",
+  "@dailyMemoryCommercePurchaseClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "gold": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyMemoryCommerceSaleClause": "sold items {count, plural, =1{1 time} other{{count} times}} for {gold}g",
+  "@dailyMemoryCommerceSaleClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "gold": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyMemoryMiningOreClause": "{count, plural, =1{mined 1 time} other{mined {count} times}}",
+  "@dailyMemoryMiningOreClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryMiningMonsterClause": "defeated {count, plural, =1{1 monster} other{{count} monsters}}",
+  "@dailyMemoryMiningMonsterClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryMiningBombClause": "used {count, plural, =1{1 bomb} other{{count} bombs}}",
+  "@dailyMemoryMiningBombClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryExplorationForageClause": "{count, plural, =1{gathered forage 1 time} other{gathered forage {count} times}}",
+  "@dailyMemoryExplorationForageClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryExplorationFishingClause": "caught {count, plural, =1{1 fish} other{{count} fish}}",
+  "@dailyMemoryExplorationFishingClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryExplorationFishingAttemptClause": "{count, plural, =1{tried fishing 1 time} other{tried fishing {count} times}}",
+  "@dailyMemoryExplorationFishingAttemptClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryExplorationDigClause": "{count, plural, =1{dug 1 time} other{dug {count} times}}",
+  "@dailyMemoryExplorationDigClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryExplorationTrashClause": "searched {count, plural, =1{1 trash can} other{{count} trash cans}}",
+  "@dailyMemoryExplorationTrashClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryGrowthSkillClause": "gained {count, plural, =1{1 skill level} other{{count} skill levels}}",
+  "@dailyMemoryGrowthSkillClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryGrowthQuestClause": "completed {count, plural, =1{1 quest} other{{count} quests}}",
+  "@dailyMemoryGrowthQuestClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryGrowthQuestFailedClause": "failed {count, plural, =1{1 quest} other{{count} quests}}",
+  "@dailyMemoryGrowthQuestFailedClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryGrowthMuseumClause": "donated {count, plural, =1{1 item} other{{count} items}} to the museum",
+  "@dailyMemoryGrowthMuseumClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryGrowthMilestoneClause": "reached {count, plural, =1{1 milestone} other{{count} milestones}}",
+  "@dailyMemoryGrowthMilestoneClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryCraftingCraftClause": "{count, plural, =1{crafted 1 time} other{crafted {count} times}}",
+  "@dailyMemoryCraftingCraftClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryCookingClause": "{count, plural, =1{cooked 1 time} other{cooked {count} times}}",
+  "@dailyMemoryCookingClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timelineGroupFarmCare": "Farm Care",
+  "timelineGroupPlanting": "Planting",
+  "timelineGroupHarvesting": "Harvesting",
+  "timelineGroupWoodcutting": "Woodcutting",
+  "timelineGroupAnimalCare": "Animal Care",
+  "timelineGroupArtisanGoods": "Artisan Goods",
+  "timelineGroupMining": "Mining",
+  "timelineGroupVillagerTalk": "Village Chats",
+  "timelineGroupShopping": "Shopping",
+  "timelineGroupSelling": "Selling",
+  "timelineGroupExploration": "Exploring",
+  "timelineGroupCrafting": "Crafting",
+  "timelineGroupCooking": "Cooking",
+  "timelineGroupDonation": "Museum Donation",
+  "timelineGroupQuest": "Quests",
+  "timelineGroupMilestone": "Milestone",
+  "timelineGroupSkillLevelUp": "Skill Level Up",
+  "timelineGroupFainted": "Fainted",
+  "timelineGroupOther": "Life Log",
+  "dailyMemoryTimelineSocial": "Chatted with {count, plural, =1{1 villager} other{{count} villagers}}.",
+  "@dailyMemoryTimelineSocial": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryTimelineSocialWithGifts": "Chatted with {count, plural, =1{1 villager} other{{count} villagers}} and gave {gifts, plural, =1{1 gift} other{{gifts} gifts}}.",
+  "@dailyMemoryTimelineSocialWithGifts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "gifts": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryTimelineSocialFallback": "Had {count, plural, =1{1 village interaction} other{{count} village interactions}}.",
+  "@dailyMemoryTimelineSocialFallback": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryTimelineShopping": "Made {count, plural, =1{1 purchase} other{{count} purchases}} totaling {gold}g.",
+  "@dailyMemoryTimelineShopping": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "gold": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyMemoryTimelineSelling": "Made {count, plural, =1{1 sale} other{{count} sales}} worth {gold}g.",
+  "@dailyMemoryTimelineSelling": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "gold": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyMemoryTimelineHarvestingWithQuantity": "Harvested {count, plural, =1{1 time} other{{count} times}} for {quantity, plural, =1{1 item} other{{quantity} items}}.",
+  "@dailyMemoryTimelineHarvestingWithQuantity": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryTimelineWoodcutting": "Chopped {count, plural, =1{1 tree} other{{count} trees}} and got {quantity, plural, =1{1 drop} other{{quantity} drops}}.",
+  "@dailyMemoryTimelineWoodcutting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryTimelineAnimalPettedClause": "{count, plural, =1{petted 1 animal} other{petted animals {count} times}}",
+  "@dailyMemoryTimelineAnimalPettedClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryTimelineAnimalProduceClause": "{count, plural, =1{collected animal produce 1 time} other{collected animal produce {count} times}}",
+  "@dailyMemoryTimelineAnimalProduceClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryTimelineArtisanGoods": "Collected artisan goods {count, plural, =1{1 time} other{{count} times}} for {quantity, plural, =1{1 item} other{{quantity} items}}.",
+  "@dailyMemoryTimelineArtisanGoods": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryTimelineCrafting": "Crafted {count, plural, =1{1 time} other{{count} times}} for {quantity, plural, =1{1 item} other{{quantity} items}}.",
+  "@dailyMemoryTimelineCrafting": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryTimelineCooking": "Cooked {count, plural, =1{1 time} other{{count} times}} for {quantity, plural, =1{1 dish} other{{quantity} dishes}}.",
+  "@dailyMemoryTimelineCooking": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryTimelineDonationWithItems": "Donated {items}.",
+  "@dailyMemoryTimelineDonationWithItems": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyMemoryTimelineDonation": "Donated {count, plural, =1{1 item} other{{count} items}} to the museum.",
+  "@dailyMemoryTimelineDonation": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryTimelineQuestFallback": "Logged {count, plural, =1{1 quest event} other{{count} quest events}}.",
+  "@dailyMemoryTimelineQuestFallback": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryTimelineMilestoneWithNames": "Reached milestones: {names}.",
+  "@dailyMemoryTimelineMilestoneWithNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyMemoryTimelineMilestone": "Reached {count, plural, =1{1 important milestone} other{{count} important milestones}}.",
+  "@dailyMemoryTimelineMilestone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryTimelineSkillUp": "{skill} reached level {level}",
+  "@dailyMemoryTimelineSkillUp": {
+    "placeholders": {
+      "skill": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryTimelineSkillUpFallback": "Gained {count, plural, =1{1 skill level} other{{count} skill levels}}.",
+  "@dailyMemoryTimelineSkillUpFallback": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryTimelineOther": "Logged {count, plural, =1{1 life event} other{{count} life events}}.",
+  "@dailyMemoryTimelineOther": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryHighlightMilestoneBundle": "Completed the bundle {name}",
+  "@dailyMemoryHighlightMilestoneBundle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyMemoryHighlightMilestoneArea": "Restored the Community Center area {name}",
+  "@dailyMemoryHighlightMilestoneArea": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyMemoryHighlightMilestoneProject": "Reached the Joja milestone {name}",
+  "@dailyMemoryHighlightMilestoneProject": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyMemoryHighlightMilestone": "Reached an important milestone",
+  "dailyMemoryHighlightSkill": "Skill up: {skill} reached level {level}",
+  "@dailyMemoryHighlightSkill": {
+    "placeholders": {
+      "skill": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryHighlightSkillWithProfession": "Skill up: {skill} reached level {level}, unlocking the {profession} profession",
+  "@dailyMemoryHighlightSkillWithProfession": {
+    "placeholders": {
+      "skill": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      },
+      "profession": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyMemoryHighlightSkillFallback": "A skill leveled up",
+  "dailyMemoryHighlightQuest": "Completed the quest {name}",
+  "@dailyMemoryHighlightQuest": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyMemoryHighlightSpecialOrder": "Completed the special order {name}",
+  "@dailyMemoryHighlightSpecialOrder": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyMemoryHighlightQuestFallback": "Completed a quest",
+  "dailyMemoryHighlightMuseum": "Donated {item} to the museum",
+  "@dailyMemoryHighlightMuseum": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyMemoryHighlightMuseumFallback": "Donated an item to the museum",
+  "dailyMemoryHighlightPerfectFish": "Caught {item} with a perfect catch",
+  "@dailyMemoryHighlightPerfectFish": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyMemoryHighlightPerfectFishFallback": "Made a perfect catch",
+  "dailyMemoryHighlightFriendship": "Friendship with {npc} reached {hearts, plural, =1{1 heart} other{{hearts} hearts}}",
+  "@dailyMemoryHighlightFriendship": {
+    "placeholders": {
+      "npc": {
+        "type": "String"
+      },
+      "hearts": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryHighlightFaintedMine": "Was knocked out on mine floor {floor} by {monster}",
+  "@dailyMemoryHighlightFaintedMine": {
+    "placeholders": {
+      "floor": {
+        "type": "int"
+      },
+      "monster": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyMemoryHighlightFaintedMonster": "Was knocked out by {monster}",
+  "@dailyMemoryHighlightFaintedMonster": {
+    "placeholders": {
+      "monster": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyMemoryHighlightFaintedExhausted": "Collapsed from exhaustion today",
+  "dailyMemoryHighlightFaintedLateNight": "Collapsed from staying up too late today",
+  "dailyMemoryHighlightFainted": "Fainted today"
 }

@@ -720,4 +720,914 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get changeReasonOther => 'Other';
+
+  @override
+  String get dailyMemoryTitle => 'Daily Memory';
+
+  @override
+  String get dailyMemoryOverviewTitle => 'Daily Overview';
+
+  @override
+  String get dailyMemoryOverviewActivity => 'Activity Overview';
+
+  @override
+  String get dailyMemoryOverviewDetails => 'Activity Details';
+
+  @override
+  String get dailyMemoryOverviewHighlights => 'Highlights';
+
+  @override
+  String get dailyMemoryTimelineTitle => 'Life Timeline';
+
+  @override
+  String get dailyMemoryTimelineEmpty => 'No life events recorded today.';
+
+  @override
+  String get dailyMemoryHarvestTitle => 'Today\'s Harvest';
+
+  @override
+  String get dailyMemoryDirectItems => 'Directly Obtained Items';
+
+  @override
+  String dailyMemoryItemTotal(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items total',
+      one: '1 item total',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dailyMemoryNoItems => 'No items directly obtained today.';
+
+  @override
+  String get dailyMemorySaleGold => 'Gold from Sales';
+
+  @override
+  String dailyMemorySoldItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sold $count items',
+      one: 'Sold 1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dailyMemoryNoSale => 'No sales today';
+
+  @override
+  String get dailyMemoryOtherGold => 'Other Gold Income';
+
+  @override
+  String get dailyMemoryOtherGoldNote => 'Quest rewards and similar';
+
+  @override
+  String get dailyMemorySpentGold =>
+      'Today\'s Spending (not counted as harvest)';
+
+  @override
+  String dailyMemorySpentItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Purchased $count items',
+      one: 'Purchased 1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dailyMemoryGoldAmount(String amount) {
+    return '${amount}g';
+  }
+
+  @override
+  String get dailyMemoryRetry => 'Retry';
+
+  @override
+  String get dailyMemoryLoadErrorTitle => 'Failed to load daily memory';
+
+  @override
+  String get dailyMemoryErrorDatabaseUnavailable =>
+      'The imported life_log.db could not be found. Please import it again from the home page.';
+
+  @override
+  String get dailyMemoryErrorReadFailed => 'Failed to read daily memory data.';
+
+  @override
+  String get dailyMemoryEmptySaveTitle => 'No log records';
+
+  @override
+  String get dailyMemoryEmptySaveDescription =>
+      'This save has no life records to look back on yet.';
+
+  @override
+  String get dailyMemoryPreviousDay => 'Previous day';
+
+  @override
+  String get dailyMemoryNextDay => 'Next day';
+
+  @override
+  String get dailyMemorySelectDay => 'Select day';
+
+  @override
+  String get dailyMemoryQuietDayOverview =>
+      'No clear activities logged today, just a quiet day.';
+
+  @override
+  String get dailyMemoryRoughDayOverview =>
+      'A bit of a rough day — time for some rest.';
+
+  @override
+  String get dailyMemoryNoDetails => 'No further activity details today.';
+
+  @override
+  String get dailyMemoryNoHighlights => 'Nothing especially memorable today.';
+
+  @override
+  String get dailyMemoryClauseSeparator => ', ';
+
+  @override
+  String get dailyMemoryClauseTerminator => '.';
+
+  @override
+  String dailyMemoryGameDay(int year, String season, int day) {
+    return '$season $day, Year $year';
+  }
+
+  @override
+  String get seasonSpring => 'Spring';
+
+  @override
+  String get seasonSummer => 'Summer';
+
+  @override
+  String get seasonFall => 'Fall';
+
+  @override
+  String get seasonWinter => 'Winter';
+
+  @override
+  String get activityOverviewFarming => 'Spent the day busy with farm work';
+
+  @override
+  String get activityOverviewMining => 'Spent the day exploring the mines';
+
+  @override
+  String get activityOverviewSocial => 'Spent the day among the villagers';
+
+  @override
+  String get activityOverviewCommerce =>
+      'Spent the day trading and doing business';
+
+  @override
+  String get activityOverviewExploration =>
+      'Spent the day exploring and gathering';
+
+  @override
+  String get activityOverviewGrowth => 'Focused on growing and making progress';
+
+  @override
+  String get activityOverviewCrafting => 'Spent the day crafting and cooking';
+
+  @override
+  String get activitySecondaryFarming => 'farm work';
+
+  @override
+  String get activitySecondaryMining => 'exploring the mines';
+
+  @override
+  String get activitySecondarySocial => 'socializing';
+
+  @override
+  String get activitySecondaryCommerce => 'trading';
+
+  @override
+  String get activitySecondaryExploration => 'exploring and gathering';
+
+  @override
+  String get activitySecondaryGrowth => 'making progress';
+
+  @override
+  String get activitySecondaryCrafting => 'crafting and cooking';
+
+  @override
+  String dailyMemoryOverviewSingle(String phrase) {
+    return '$phrase.';
+  }
+
+  @override
+  String dailyMemoryOverviewDual(String primary, String secondary) {
+    return '$primary, and still made plenty of time for $secondary.';
+  }
+
+  @override
+  String dailyMemoryFarmingPlantingClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'planted $count times',
+      one: 'planted 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dailyMemoryFarmingTillageClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'tilled $count tiles',
+      one: 'tilled 1 tile',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dailyMemoryFarmingWateringClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'watered $count tiles',
+      one: 'watered 1 tile',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dailyMemoryFarmingFertilizingClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'fertilized $count times',
+      one: 'fertilized 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dailyMemoryFarmingHarvestClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'harvested $count times',
+      one: 'harvested 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dailyMemoryFarmingAnimalClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'tended to animals $count times',
+      one: 'tended to 1 animal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dailyMemoryFarmingTreeClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'chopped trees $count times',
+      one: 'chopped 1 tree',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dailyMemoryFarmingArtisanClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'collected artisan goods $count times',
+      one: 'collected artisan goods 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dailyMemoryDetailSocial(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count villagers',
+      one: '1 villager',
+    );
+    return 'Interacted with $_temp0.';
+  }
+
+  @override
+  String dailyMemoryDetailSocialWithGifts(int count, int gifts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count villagers',
+      one: '1 villager',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      gifts,
+      locale: localeName,
+      other: '$gifts gifts',
+      one: '1 gift',
+    );
+    return 'Interacted with $_temp0 and gave $_temp1.';
+  }
+
+  @override
+  String dailyMemoryDetailSocialFallback(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count village interactions',
+      one: '1 village interaction',
+    );
+    return 'Had $_temp0.';
+  }
+
+  @override
+  String dailyMemoryCommercePurchaseClause(int count, String gold) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: '1 time',
+    );
+    return 'bought items $_temp0 for ${gold}g';
+  }
+
+  @override
+  String dailyMemoryCommerceSaleClause(int count, String gold) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: '1 time',
+    );
+    return 'sold items $_temp0 for ${gold}g';
+  }
+
+  @override
+  String dailyMemoryMiningOreClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'mined $count times',
+      one: 'mined 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dailyMemoryMiningMonsterClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count monsters',
+      one: '1 monster',
+    );
+    return 'defeated $_temp0';
+  }
+
+  @override
+  String dailyMemoryMiningBombClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bombs',
+      one: '1 bomb',
+    );
+    return 'used $_temp0';
+  }
+
+  @override
+  String dailyMemoryExplorationForageClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'gathered forage $count times',
+      one: 'gathered forage 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dailyMemoryExplorationFishingClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fish',
+      one: '1 fish',
+    );
+    return 'caught $_temp0';
+  }
+
+  @override
+  String dailyMemoryExplorationFishingAttemptClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'tried fishing $count times',
+      one: 'tried fishing 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dailyMemoryExplorationDigClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'dug $count times',
+      one: 'dug 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dailyMemoryExplorationTrashClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count trash cans',
+      one: '1 trash can',
+    );
+    return 'searched $_temp0';
+  }
+
+  @override
+  String dailyMemoryGrowthSkillClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count skill levels',
+      one: '1 skill level',
+    );
+    return 'gained $_temp0';
+  }
+
+  @override
+  String dailyMemoryGrowthQuestClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count quests',
+      one: '1 quest',
+    );
+    return 'completed $_temp0';
+  }
+
+  @override
+  String dailyMemoryGrowthQuestFailedClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count quests',
+      one: '1 quest',
+    );
+    return 'failed $_temp0';
+  }
+
+  @override
+  String dailyMemoryGrowthMuseumClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return 'donated $_temp0 to the museum';
+  }
+
+  @override
+  String dailyMemoryGrowthMilestoneClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count milestones',
+      one: '1 milestone',
+    );
+    return 'reached $_temp0';
+  }
+
+  @override
+  String dailyMemoryCraftingCraftClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'crafted $count times',
+      one: 'crafted 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dailyMemoryCookingClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'cooked $count times',
+      one: 'cooked 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get timelineGroupFarmCare => 'Farm Care';
+
+  @override
+  String get timelineGroupPlanting => 'Planting';
+
+  @override
+  String get timelineGroupHarvesting => 'Harvesting';
+
+  @override
+  String get timelineGroupWoodcutting => 'Woodcutting';
+
+  @override
+  String get timelineGroupAnimalCare => 'Animal Care';
+
+  @override
+  String get timelineGroupArtisanGoods => 'Artisan Goods';
+
+  @override
+  String get timelineGroupMining => 'Mining';
+
+  @override
+  String get timelineGroupVillagerTalk => 'Village Chats';
+
+  @override
+  String get timelineGroupShopping => 'Shopping';
+
+  @override
+  String get timelineGroupSelling => 'Selling';
+
+  @override
+  String get timelineGroupExploration => 'Exploring';
+
+  @override
+  String get timelineGroupCrafting => 'Crafting';
+
+  @override
+  String get timelineGroupCooking => 'Cooking';
+
+  @override
+  String get timelineGroupDonation => 'Museum Donation';
+
+  @override
+  String get timelineGroupQuest => 'Quests';
+
+  @override
+  String get timelineGroupMilestone => 'Milestone';
+
+  @override
+  String get timelineGroupSkillLevelUp => 'Skill Level Up';
+
+  @override
+  String get timelineGroupFainted => 'Fainted';
+
+  @override
+  String get timelineGroupOther => 'Life Log';
+
+  @override
+  String dailyMemoryTimelineSocial(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count villagers',
+      one: '1 villager',
+    );
+    return 'Chatted with $_temp0.';
+  }
+
+  @override
+  String dailyMemoryTimelineSocialWithGifts(int count, int gifts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count villagers',
+      one: '1 villager',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      gifts,
+      locale: localeName,
+      other: '$gifts gifts',
+      one: '1 gift',
+    );
+    return 'Chatted with $_temp0 and gave $_temp1.';
+  }
+
+  @override
+  String dailyMemoryTimelineSocialFallback(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count village interactions',
+      one: '1 village interaction',
+    );
+    return 'Had $_temp0.';
+  }
+
+  @override
+  String dailyMemoryTimelineShopping(int count, String gold) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count purchases',
+      one: '1 purchase',
+    );
+    return 'Made $_temp0 totaling ${gold}g.';
+  }
+
+  @override
+  String dailyMemoryTimelineSelling(int count, String gold) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sales',
+      one: '1 sale',
+    );
+    return 'Made $_temp0 worth ${gold}g.';
+  }
+
+  @override
+  String dailyMemoryTimelineHarvestingWithQuantity(int count, int quantity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: '1 time',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      quantity,
+      locale: localeName,
+      other: '$quantity items',
+      one: '1 item',
+    );
+    return 'Harvested $_temp0 for $_temp1.';
+  }
+
+  @override
+  String dailyMemoryTimelineWoodcutting(int count, int quantity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count trees',
+      one: '1 tree',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      quantity,
+      locale: localeName,
+      other: '$quantity drops',
+      one: '1 drop',
+    );
+    return 'Chopped $_temp0 and got $_temp1.';
+  }
+
+  @override
+  String dailyMemoryTimelineAnimalPettedClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'petted animals $count times',
+      one: 'petted 1 animal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dailyMemoryTimelineAnimalProduceClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'collected animal produce $count times',
+      one: 'collected animal produce 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dailyMemoryTimelineArtisanGoods(int count, int quantity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: '1 time',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      quantity,
+      locale: localeName,
+      other: '$quantity items',
+      one: '1 item',
+    );
+    return 'Collected artisan goods $_temp0 for $_temp1.';
+  }
+
+  @override
+  String dailyMemoryTimelineCrafting(int count, int quantity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: '1 time',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      quantity,
+      locale: localeName,
+      other: '$quantity items',
+      one: '1 item',
+    );
+    return 'Crafted $_temp0 for $_temp1.';
+  }
+
+  @override
+  String dailyMemoryTimelineCooking(int count, int quantity) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: '1 time',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      quantity,
+      locale: localeName,
+      other: '$quantity dishes',
+      one: '1 dish',
+    );
+    return 'Cooked $_temp0 for $_temp1.';
+  }
+
+  @override
+  String dailyMemoryTimelineDonationWithItems(String items) {
+    return 'Donated $items.';
+  }
+
+  @override
+  String dailyMemoryTimelineDonation(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return 'Donated $_temp0 to the museum.';
+  }
+
+  @override
+  String dailyMemoryTimelineQuestFallback(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count quest events',
+      one: '1 quest event',
+    );
+    return 'Logged $_temp0.';
+  }
+
+  @override
+  String dailyMemoryTimelineMilestoneWithNames(String names) {
+    return 'Reached milestones: $names.';
+  }
+
+  @override
+  String dailyMemoryTimelineMilestone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count important milestones',
+      one: '1 important milestone',
+    );
+    return 'Reached $_temp0.';
+  }
+
+  @override
+  String dailyMemoryTimelineSkillUp(String skill, int level) {
+    return '$skill reached level $level';
+  }
+
+  @override
+  String dailyMemoryTimelineSkillUpFallback(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count skill levels',
+      one: '1 skill level',
+    );
+    return 'Gained $_temp0.';
+  }
+
+  @override
+  String dailyMemoryTimelineOther(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count life events',
+      one: '1 life event',
+    );
+    return 'Logged $_temp0.';
+  }
+
+  @override
+  String dailyMemoryHighlightMilestoneBundle(String name) {
+    return 'Completed the bundle $name';
+  }
+
+  @override
+  String dailyMemoryHighlightMilestoneArea(String name) {
+    return 'Restored the Community Center area $name';
+  }
+
+  @override
+  String dailyMemoryHighlightMilestoneProject(String name) {
+    return 'Reached the Joja milestone $name';
+  }
+
+  @override
+  String get dailyMemoryHighlightMilestone => 'Reached an important milestone';
+
+  @override
+  String dailyMemoryHighlightSkill(String skill, int level) {
+    return 'Skill up: $skill reached level $level';
+  }
+
+  @override
+  String dailyMemoryHighlightSkillWithProfession(
+    String skill,
+    int level,
+    String profession,
+  ) {
+    return 'Skill up: $skill reached level $level, unlocking the $profession profession';
+  }
+
+  @override
+  String get dailyMemoryHighlightSkillFallback => 'A skill leveled up';
+
+  @override
+  String dailyMemoryHighlightQuest(String name) {
+    return 'Completed the quest $name';
+  }
+
+  @override
+  String dailyMemoryHighlightSpecialOrder(String name) {
+    return 'Completed the special order $name';
+  }
+
+  @override
+  String get dailyMemoryHighlightQuestFallback => 'Completed a quest';
+
+  @override
+  String dailyMemoryHighlightMuseum(String item) {
+    return 'Donated $item to the museum';
+  }
+
+  @override
+  String get dailyMemoryHighlightMuseumFallback =>
+      'Donated an item to the museum';
+
+  @override
+  String dailyMemoryHighlightPerfectFish(String item) {
+    return 'Caught $item with a perfect catch';
+  }
+
+  @override
+  String get dailyMemoryHighlightPerfectFishFallback => 'Made a perfect catch';
+
+  @override
+  String dailyMemoryHighlightFriendship(String npc, int hearts) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hearts,
+      locale: localeName,
+      other: '$hearts hearts',
+      one: '1 heart',
+    );
+    return 'Friendship with $npc reached $_temp0';
+  }
+
+  @override
+  String dailyMemoryHighlightFaintedMine(int floor, String monster) {
+    return 'Was knocked out on mine floor $floor by $monster';
+  }
+
+  @override
+  String dailyMemoryHighlightFaintedMonster(String monster) {
+    return 'Was knocked out by $monster';
+  }
+
+  @override
+  String get dailyMemoryHighlightFaintedExhausted =>
+      'Collapsed from exhaustion today';
+
+  @override
+  String get dailyMemoryHighlightFaintedLateNight =>
+      'Collapsed from staying up too late today';
+
+  @override
+  String get dailyMemoryHighlightFainted => 'Fainted today';
 }

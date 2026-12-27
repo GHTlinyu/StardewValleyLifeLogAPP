@@ -1,14 +1,10 @@
 import 'dart:io';
 
 import 'package:path_provider/path_provider.dart';
+import 'package:stardew_valley_life_log_app/core/storage/life_log_database/life_log_database_file.dart';
 import 'package:stardew_valley_life_log_app/features/home/data/services/life_log_file_validator.dart';
 import 'package:stardew_valley_life_log_app/features/home/domain/errors/life_log_exception.dart';
 import 'package:stardew_valley_life_log_app/features/home/utils/life_log_file_picker.dart';
-
-const String _lifeLogFileName = 'life_log.db';
-
-/// 获取应用私有目录的函数，测试时可注入临时目录。
-typedef LifeLogDirectoryProvider = Future<Directory> Function();
 
 /// `life_log.db` 文件导入服务：负责选择文件、校验、复制覆盖、查询与删除。
 class LifeLogImportService {
@@ -29,10 +25,8 @@ class LifeLogImportService {
   Future<String?> pickFile() => _picker.pickFile();
 
   /// 导入后的目标文件路径（应用私有目录下 `life_log.db`）。
-  Future<File> targetFile() async {
-    final Directory directory = await _directoryProvider();
-    return File('${directory.path}${Platform.pathSeparator}$_lifeLogFileName');
-  }
+  Future<File> targetFile() =>
+      importedLifeLogDatabaseFile(directoryProvider: _directoryProvider);
 
   /// 已导入的数据库文件，不存在时返回 null。
   Future<File?> findCurrentFile() async {

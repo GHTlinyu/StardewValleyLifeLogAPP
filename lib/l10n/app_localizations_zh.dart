@@ -717,4 +717,569 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get changeReasonOther => '其他';
+
+  @override
+  String get dailyMemoryTitle => '每日记忆';
+
+  @override
+  String get dailyMemoryOverviewTitle => '每日概览';
+
+  @override
+  String get dailyMemoryOverviewActivity => '活动概述';
+
+  @override
+  String get dailyMemoryOverviewDetails => '活动细节';
+
+  @override
+  String get dailyMemoryOverviewHighlights => '重要时刻';
+
+  @override
+  String get dailyMemoryTimelineTitle => '生活时间轴';
+
+  @override
+  String get dailyMemoryTimelineEmpty => '今天还没有生活记录。';
+
+  @override
+  String get dailyMemoryHarvestTitle => '当日收获';
+
+  @override
+  String get dailyMemoryDirectItems => '直接获得物品';
+
+  @override
+  String dailyMemoryItemTotal(int count) {
+    return '共 $count 件';
+  }
+
+  @override
+  String get dailyMemoryNoItems => '今天没有直接获得物品。';
+
+  @override
+  String get dailyMemorySaleGold => '出售获得金币';
+
+  @override
+  String dailyMemorySoldItems(int count) {
+    return '出售 $count 件物品';
+  }
+
+  @override
+  String get dailyMemoryNoSale => '暂无出售收入';
+
+  @override
+  String get dailyMemoryOtherGold => '其他金币收入';
+
+  @override
+  String get dailyMemoryOtherGoldNote => '任务奖励等';
+
+  @override
+  String get dailyMemorySpentGold => '今日支出（不计入收获）';
+
+  @override
+  String dailyMemorySpentItems(int count) {
+    return '购买 $count 件物品';
+  }
+
+  @override
+  String dailyMemoryGoldAmount(String amount) {
+    return '$amount 金';
+  }
+
+  @override
+  String get dailyMemoryRetry => '重试';
+
+  @override
+  String get dailyMemoryLoadErrorTitle => '加载每日记忆失败';
+
+  @override
+  String get dailyMemoryErrorDatabaseUnavailable =>
+      '找不到已导入的 life_log.db，请先在首页重新导入日志。';
+
+  @override
+  String get dailyMemoryErrorReadFailed => '读取每日记忆数据失败。';
+
+  @override
+  String get dailyMemoryEmptySaveTitle => '暂无日志记录';
+
+  @override
+  String get dailyMemoryEmptySaveDescription => '这个存档目前还没有可回顾的生活记录。';
+
+  @override
+  String get dailyMemoryPreviousDay => '前一天';
+
+  @override
+  String get dailyMemoryNextDay => '后一天';
+
+  @override
+  String get dailyMemorySelectDay => '选择日期';
+
+  @override
+  String get dailyMemoryQuietDayOverview => '今天没有记录到明确的活动，过得比较平静。';
+
+  @override
+  String get dailyMemoryRoughDayOverview => '今天过得有些波折，好好休息一下吧。';
+
+  @override
+  String get dailyMemoryNoDetails => '今天没有更多活动细节。';
+
+  @override
+  String get dailyMemoryNoHighlights => '今天没有特别值得纪念的时刻。';
+
+  @override
+  String get dailyMemoryClauseSeparator => '、';
+
+  @override
+  String get dailyMemoryClauseTerminator => '。';
+
+  @override
+  String dailyMemoryGameDay(int year, String season, int day) {
+    return '第 $year 年 · $season $day 日';
+  }
+
+  @override
+  String get seasonSpring => '春季';
+
+  @override
+  String get seasonSummer => '夏季';
+
+  @override
+  String get seasonFall => '秋季';
+
+  @override
+  String get seasonWinter => '冬季';
+
+  @override
+  String get activityOverviewFarming => '今天忙于农场经营';
+
+  @override
+  String get activityOverviewMining => '今天在矿洞探险';
+
+  @override
+  String get activityOverviewSocial => '今天忙着和村民打交道';
+
+  @override
+  String get activityOverviewCommerce => '今天忙着买卖交易';
+
+  @override
+  String get activityOverviewExploration => '今天四处探索收集';
+
+  @override
+  String get activityOverviewGrowth => '今天专注于成长进步';
+
+  @override
+  String get activityOverviewCrafting => '今天沉浸在手作与烹饪';
+
+  @override
+  String get activitySecondaryFarming => '农场经营';
+
+  @override
+  String get activitySecondaryMining => '矿洞探险';
+
+  @override
+  String get activitySecondarySocial => '社交生活';
+
+  @override
+  String get activitySecondaryCommerce => '商业活动';
+
+  @override
+  String get activitySecondaryExploration => '探索收集';
+
+  @override
+  String get activitySecondaryGrowth => '成长进步';
+
+  @override
+  String get activitySecondaryCrafting => '生活制作';
+
+  @override
+  String dailyMemoryOverviewSingle(String phrase) {
+    return '$phrase。';
+  }
+
+  @override
+  String dailyMemoryOverviewDual(String primary, String secondary) {
+    return '$primary，也没少在$secondary上花时间。';
+  }
+
+  @override
+  String dailyMemoryFarmingPlantingClause(int count) {
+    return '播种栽种 $count 次';
+  }
+
+  @override
+  String dailyMemoryFarmingTillageClause(int count) {
+    return '耕地 $count 次';
+  }
+
+  @override
+  String dailyMemoryFarmingWateringClause(int count) {
+    return '为 $count 块农田浇水';
+  }
+
+  @override
+  String dailyMemoryFarmingFertilizingClause(int count) {
+    return '施肥 $count 次';
+  }
+
+  @override
+  String dailyMemoryFarmingHarvestClause(int count) {
+    return '收获作物 $count 次';
+  }
+
+  @override
+  String dailyMemoryFarmingAnimalClause(int count) {
+    return '照顾动物 $count 次';
+  }
+
+  @override
+  String dailyMemoryFarmingTreeClause(int count) {
+    return '砍伐树木 $count 次';
+  }
+
+  @override
+  String dailyMemoryFarmingArtisanClause(int count) {
+    return '收取手工制品 $count 次';
+  }
+
+  @override
+  String dailyMemoryDetailSocial(int count) {
+    return '与 $count 位村民进行了互动。';
+  }
+
+  @override
+  String dailyMemoryDetailSocialWithGifts(int count, int gifts) {
+    return '与 $count 位村民进行了互动，送出了 $gifts 份礼物。';
+  }
+
+  @override
+  String dailyMemoryDetailSocialFallback(int count) {
+    return '进行了 $count 次村民交流。';
+  }
+
+  @override
+  String dailyMemoryCommercePurchaseClause(int count, String gold) {
+    return '购买 $count 次共支出 $gold 金币';
+  }
+
+  @override
+  String dailyMemoryCommerceSaleClause(int count, String gold) {
+    return '出售 $count 次共获得 $gold 金币';
+  }
+
+  @override
+  String dailyMemoryMiningOreClause(int count) {
+    return '挖矿 $count 次';
+  }
+
+  @override
+  String dailyMemoryMiningMonsterClause(int count) {
+    return '击败怪物 $count 只';
+  }
+
+  @override
+  String dailyMemoryMiningBombClause(int count) {
+    return '使用炸弹 $count 次';
+  }
+
+  @override
+  String dailyMemoryExplorationForageClause(int count) {
+    return '采集 $count 次';
+  }
+
+  @override
+  String dailyMemoryExplorationFishingClause(int count) {
+    return '钓到 $count 条鱼';
+  }
+
+  @override
+  String dailyMemoryExplorationFishingAttemptClause(int count) {
+    return '尝试钓鱼 $count 次';
+  }
+
+  @override
+  String dailyMemoryExplorationDigClause(int count) {
+    return '挖掘 $count 次';
+  }
+
+  @override
+  String dailyMemoryExplorationTrashClause(int count) {
+    return '翻找垃圾桶 $count 次';
+  }
+
+  @override
+  String dailyMemoryGrowthSkillClause(int count) {
+    return '技能升级 $count 次';
+  }
+
+  @override
+  String dailyMemoryGrowthQuestClause(int count) {
+    return '完成任务 $count 个';
+  }
+
+  @override
+  String dailyMemoryGrowthQuestFailedClause(int count) {
+    return '任务失败 $count 个';
+  }
+
+  @override
+  String dailyMemoryGrowthMuseumClause(int count) {
+    return '向博物馆捐赠 $count 件物品';
+  }
+
+  @override
+  String dailyMemoryGrowthMilestoneClause(int count) {
+    return '达成里程碑 $count 个';
+  }
+
+  @override
+  String dailyMemoryCraftingCraftClause(int count) {
+    return '制作物品 $count 次';
+  }
+
+  @override
+  String dailyMemoryCookingClause(int count) {
+    return '烹饪料理 $count 次';
+  }
+
+  @override
+  String get timelineGroupFarmCare => '照料农田';
+
+  @override
+  String get timelineGroupPlanting => '播种栽种';
+
+  @override
+  String get timelineGroupHarvesting => '收获作物';
+
+  @override
+  String get timelineGroupWoodcutting => '砍伐树木';
+
+  @override
+  String get timelineGroupAnimalCare => '照顾动物';
+
+  @override
+  String get timelineGroupArtisanGoods => '收取手工制品';
+
+  @override
+  String get timelineGroupMining => '矿洞探险';
+
+  @override
+  String get timelineGroupVillagerTalk => '村民交流';
+
+  @override
+  String get timelineGroupShopping => '商店采购';
+
+  @override
+  String get timelineGroupSelling => '出售物品';
+
+  @override
+  String get timelineGroupExploration => '探索收集';
+
+  @override
+  String get timelineGroupCrafting => '手工制作';
+
+  @override
+  String get timelineGroupCooking => '烹饪料理';
+
+  @override
+  String get timelineGroupDonation => '博物馆捐赠';
+
+  @override
+  String get timelineGroupQuest => '任务进展';
+
+  @override
+  String get timelineGroupMilestone => '社区里程碑';
+
+  @override
+  String get timelineGroupSkillLevelUp => '技能升级';
+
+  @override
+  String get timelineGroupFainted => '意外晕倒';
+
+  @override
+  String get timelineGroupOther => '生活记录';
+
+  @override
+  String dailyMemoryTimelineSocial(int count) {
+    return '与 $count 位村民进行了交流。';
+  }
+
+  @override
+  String dailyMemoryTimelineSocialWithGifts(int count, int gifts) {
+    return '与 $count 位村民交流，送出了 $gifts 份礼物。';
+  }
+
+  @override
+  String dailyMemoryTimelineSocialFallback(int count) {
+    return '进行了 $count 次村民交流。';
+  }
+
+  @override
+  String dailyMemoryTimelineShopping(int count, String gold) {
+    return '购买物品 $count 次，支出 $gold 金币。';
+  }
+
+  @override
+  String dailyMemoryTimelineSelling(int count, String gold) {
+    return '出售物品 $count 次，获得 $gold 金币。';
+  }
+
+  @override
+  String dailyMemoryTimelineHarvestingWithQuantity(int count, int quantity) {
+    return '收获作物 $count 次，共 $quantity 件。';
+  }
+
+  @override
+  String dailyMemoryTimelineWoodcutting(int count, int quantity) {
+    return '砍伐树木 $count 次，获得 $quantity 件掉落物。';
+  }
+
+  @override
+  String dailyMemoryTimelineAnimalPettedClause(int count) {
+    return '抚摸动物 $count 次';
+  }
+
+  @override
+  String dailyMemoryTimelineAnimalProduceClause(int count) {
+    return '收集畜产品 $count 次';
+  }
+
+  @override
+  String dailyMemoryTimelineArtisanGoods(int count, int quantity) {
+    return '收取手工制品 $count 次，共 $quantity 件。';
+  }
+
+  @override
+  String dailyMemoryTimelineCrafting(int count, int quantity) {
+    return '制作物品 $count 次，共 $quantity 件。';
+  }
+
+  @override
+  String dailyMemoryTimelineCooking(int count, int quantity) {
+    return '烹饪料理 $count 次，共 $quantity 份。';
+  }
+
+  @override
+  String dailyMemoryTimelineDonationWithItems(String items) {
+    return '捐赠了 $items。';
+  }
+
+  @override
+  String dailyMemoryTimelineDonation(int count) {
+    return '向博物馆捐赠了 $count 件物品。';
+  }
+
+  @override
+  String dailyMemoryTimelineQuestFallback(int count) {
+    return '记录了 $count 个任务事件。';
+  }
+
+  @override
+  String dailyMemoryTimelineMilestoneWithNames(String names) {
+    return '达成里程碑：$names。';
+  }
+
+  @override
+  String dailyMemoryTimelineMilestone(int count) {
+    return '达成了 $count 个重要里程碑。';
+  }
+
+  @override
+  String dailyMemoryTimelineSkillUp(String skill, int level) {
+    return '「$skill」达到 $level 级';
+  }
+
+  @override
+  String dailyMemoryTimelineSkillUpFallback(int count) {
+    return '有 $count 项技能升级。';
+  }
+
+  @override
+  String dailyMemoryTimelineOther(int count) {
+    return '记录了 $count 件生活事件。';
+  }
+
+  @override
+  String dailyMemoryHighlightMilestoneBundle(String name) {
+    return '完成了贡献包「$name」';
+  }
+
+  @override
+  String dailyMemoryHighlightMilestoneArea(String name) {
+    return '修复了社区中心区域「$name」';
+  }
+
+  @override
+  String dailyMemoryHighlightMilestoneProject(String name) {
+    return '达成了 Joja 里程碑「$name」';
+  }
+
+  @override
+  String get dailyMemoryHighlightMilestone => '达成了一个重要里程碑';
+
+  @override
+  String dailyMemoryHighlightSkill(String skill, int level) {
+    return '技能升级：$skill 达到 $level 级';
+  }
+
+  @override
+  String dailyMemoryHighlightSkillWithProfession(
+    String skill,
+    int level,
+    String profession,
+  ) {
+    return '技能升级：$skill 达到 $level 级，解锁职业「$profession」';
+  }
+
+  @override
+  String get dailyMemoryHighlightSkillFallback => '有一项技能升级了';
+
+  @override
+  String dailyMemoryHighlightQuest(String name) {
+    return '完成任务「$name」';
+  }
+
+  @override
+  String dailyMemoryHighlightSpecialOrder(String name) {
+    return '完成特别订单「$name」';
+  }
+
+  @override
+  String get dailyMemoryHighlightQuestFallback => '完成了一个任务';
+
+  @override
+  String dailyMemoryHighlightMuseum(String item) {
+    return '向博物馆捐赠了 $item';
+  }
+
+  @override
+  String get dailyMemoryHighlightMuseumFallback => '向博物馆捐赠了藏品';
+
+  @override
+  String dailyMemoryHighlightPerfectFish(String item) {
+    return '完美钓起 $item';
+  }
+
+  @override
+  String get dailyMemoryHighlightPerfectFishFallback => '完成了一次完美钓鱼';
+
+  @override
+  String dailyMemoryHighlightFriendship(String npc, int hearts) {
+    return '与 $npc 的好感度提升到了 $hearts 颗心';
+  }
+
+  @override
+  String dailyMemoryHighlightFaintedMine(int floor, String monster) {
+    return '在矿洞第 $floor 层被 $monster 击倒';
+  }
+
+  @override
+  String dailyMemoryHighlightFaintedMonster(String monster) {
+    return '被 $monster 击倒了一次';
+  }
+
+  @override
+  String get dailyMemoryHighlightFaintedExhausted => '今天体力耗尽晕倒了';
+
+  @override
+  String get dailyMemoryHighlightFaintedLateNight => '今天熬夜太晚晕倒了';
+
+  @override
+  String get dailyMemoryHighlightFainted => '今天不小心晕倒了';
 }
