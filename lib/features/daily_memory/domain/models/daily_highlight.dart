@@ -1,3 +1,5 @@
+import 'package:stardew_valley_life_log_app/features/daily_memory/domain/models/daily_event_details.dart';
+
 /// 当天值得纪念的重要时刻（结构化数据，由文案层渲染为文本）。
 sealed class DailyHighlight {
   const DailyHighlight();
@@ -63,6 +65,13 @@ class FriendshipHeartHighlight extends DailyHighlight {
 
   final String npcName;
   final int heartsAfter;
+}
+
+/// NPC 红心事件（多 NPC 合并为一条；仅包含心级 >= 1 的 NPC）。
+class HeartEventHighlight extends DailyHighlight {
+  const HeartEventHighlight({required this.npcs});
+
+  final List<NpcHeartEventNpc> npcs;
 }
 
 /// 玩家晕倒/击倒。

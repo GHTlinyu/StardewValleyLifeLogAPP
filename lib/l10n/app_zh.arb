@@ -525,5 +525,16 @@
   "seasonNpcGrowthEmpty": "这个季节没有村民的好感度增长。",
   "seasonNpcDeclineEmpty": "这个季节没有村民的关系出现下降。",
   "seasonNpcPositiveChange": "+{points} 好感度",
-  "seasonNpcNegativeChange": "-{points} 好感度"
+  "seasonNpcNegativeChange": "-{points} 好感度",
+  "eventTypeNpcHeartEvent": "NPC 红心事件",
+  "timelineGroupHeartEvent": "红心事件",
+  "heartEventNpcLabel": "{name}（{level} 心）",
+  "heartEventSingle": "与{name}经历了 {level} 心事件",
+  "heartEventMulti": "红心事件：{names}",
+  "heartEventFallback": "记录了 {count} 次红心事件",
+  "dailyMemoryDetailHeartEvent": "经历了 {count} 次红心事件。",
+  "seasonMetricHeartEvents": "红心事件",
+  "seasonClauseHeartEvents": "经历了 {count} 次红心事件",
+  "seasonHighlightFirstHeartEvent": "第一次触发红心事件：与{name}经历了 {level} 心事件",
+  "seasonHighlightFirstHeartEventMulti": "第一次触发红心事件：{names}"
 }

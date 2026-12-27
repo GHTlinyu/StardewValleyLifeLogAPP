@@ -183,3 +183,18 @@ class MilestoneDetails extends DailyEventDetails {
   final String? projectName;
   final List<ItemStack> itemRewards;
 }
+
+/// NPC 红心事件中的单个 NPC 信息。
+class NpcHeartEventNpc {
+  const NpcHeartEventNpc({required this.npcName, required this.heartLevel});
+
+  final String npcName;
+  final int heartLevel;
+}
+
+/// NPC 红心事件详情（1:N，多 NPC 事件合并为一个详情对象）。
+class NpcHeartEventDetails extends DailyEventDetails {
+  const NpcHeartEventDetails({required this.npcs});
+
+  final List<NpcHeartEventNpc> npcs;
+}

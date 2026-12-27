@@ -1,6 +1,7 @@
 import 'package:intl/intl.dart';
 import 'package:stardew_valley_life_log_app/core/utils/stardew_calendar.dart';
 import 'package:stardew_valley_life_log_app/features/season_memory/domain/models/season_domain_stats.dart';
+import 'package:stardew_valley_life_log_app/features/season_memory/domain/models/season_event_details.dart';
 import 'package:stardew_valley_life_log_app/features/season_memory/domain/models/season_highlight.dart';
 import 'package:stardew_valley_life_log_app/features/season_memory/domain/models/season_memory_report.dart';
 import 'package:stardew_valley_life_log_app/features/season_memory/domain/models/season_npc_review.dart';
@@ -245,20 +246,28 @@ class SeasonMemoryCopy {
       case SeasonLifeDomain.social:
         final SeasonSocialStats s = report.social;
         final SeasonNpcReview review = report.npcReview;
-        final String clause;
+        final List<String> clauses = <String>[];
         if (review.interactedNpcCount > 0) {
-          clause = s.giftCount > 0
-              ? l10n.seasonClauseSocialWithGifts(
-                  review.interactedNpcCount,
-                  s.giftCount,
-                )
-              : l10n.seasonClauseSocial(review.interactedNpcCount);
-        } else {
-          clause = l10n.seasonClauseSocialFallback(
-            s.dialogueCount + s.giftCount,
+          clauses.add(
+            s.giftCount > 0
+                ? l10n.seasonClauseSocialWithGifts(
+                    review.interactedNpcCount,
+                    s.giftCount,
+                  )
+                : l10n.seasonClauseSocial(review.interactedNpcCount),
+          );
+        } else if (s.dialogueCount + s.giftCount > 0) {
+          clauses.add(
+            l10n.seasonClauseSocialFallback(s.dialogueCount + s.giftCount),
           );
         }
-        return _sentence(<String>[clause]);
+        if (s.heartEventCount > 0) {
+          clauses.add(l10n.seasonClauseHeartEvents(s.heartEventCount));
+        }
+        if (clauses.isEmpty) {
+          return null;
+        }
+        return _sentence(clauses);
 
       case SeasonLifeDomain.economy:
         final SeasonEconomyStats e = report.economy;
@@ -477,6 +486,14 @@ class SeasonMemoryCopy {
         ),
       );
     }
+    if (s.heartEventCount > 0) {
+      metrics.add(
+        SeasonMetricCopy(
+          label: l10n.seasonMetricHeartEvents,
+          value: l10n.seasonValueTimes(s.heartEventCount),
+        ),
+      );
+    }
     if (s.friendshipGainTotal > 0 || s.friendshipLossTotal > 0) {
       final String value;
       if (s.friendshipGainTotal > 0 && s.friendshipLossTotal > 0) {
@@ -650,10 +667,63 @@ class SeasonMemoryCopy {
         l10n.seasonHighlightFirstMuseum,
       ),
       FirstQuestCompletedHighlight() => l10n.seasonHighlightFirstQuest,
+      FirstHeartEventHighlight() => _firstHeartEventText(highlight.npcs),
+      SeasonHeartEventHighlight() => _heartEventText(highlight.npcs),
       SeasonSkillLevelUpHighlight() => _skillText(highlight),
       SeasonMilestoneHighlight() => _milestoneText(highlight),
       SeasonSpecialOrderHighlight() => _specialOrderText(highlight),
     };
+  }
+
+  String _firstHeartEventText(List<SeasonHeartEventNpc> npcs) {
+    final List<SeasonHeartEventNpc> valid = _validHeartEventNpcs(npcs);
+    if (valid.isEmpty) {
+      return l10n.heartEventFallback(1);
+    }
+    if (valid.length == 1) {
+      return l10n.seasonHighlightFirstHeartEvent(
+        valid.first.npcName,
+        valid.first.heartLevel,
+      );
+    }
+    return l10n.seasonHighlightFirstHeartEventMulti(_heartEventNames(valid));
+  }
+
+  String _heartEventText(List<SeasonHeartEventNpc> npcs) {
+    final List<SeasonHeartEventNpc> valid = _validHeartEventNpcs(npcs);
+    if (valid.isEmpty) {
+      return l10n.heartEventFallback(1);
+    }
+    if (valid.length == 1) {
+      return l10n.heartEventSingle(valid.first.npcName, valid.first.heartLevel);
+    }
+    return l10n.heartEventMulti(_heartEventNames(valid));
+  }
+
+  List<SeasonHeartEventNpc> _validHeartEventNpcs(
+    List<SeasonHeartEventNpc> npcs,
+  ) {
+    return npcs
+        .map(
+          (SeasonHeartEventNpc npc) => SeasonHeartEventNpc(
+            npcName: npc.npcName.trim(),
+            heartLevel: npc.heartLevel,
+          ),
+        )
+        .where(
+          (SeasonHeartEventNpc npc) =>
+              npc.npcName.isNotEmpty && npc.heartLevel >= 1,
+        )
+        .toList(growable: false);
+  }
+
+  String _heartEventNames(List<SeasonHeartEventNpc> npcs) {
+    return npcs
+        .map(
+          (SeasonHeartEventNpc npc) =>
+              l10n.heartEventNpcLabel(npc.npcName, npc.heartLevel),
+        )
+        .join(l10n.seasonClauseSeparator);
   }
 
   String _itemHighlightText(

@@ -5,4 +5,5 @@ enum SeasonFirstMilestone {
   fishCatch,
   museumDonation,
   questCompleted,
+  heartEvent,
 }

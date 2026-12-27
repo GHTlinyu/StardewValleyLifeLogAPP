@@ -11,7 +11,7 @@ const Set<String> _mineEventTypes = <String>{
 };
 
 /// 识别季节重要时刻：全存档首次事件（发生在当季时展示）、技能升级、
-/// 里程碑与特别订单完成，按日期先后排列。
+/// 里程碑、特别订单完成与 NPC 红心事件，按日期先后排列。
 List<SeasonHighlight> detectSeasonHighlights({
   required StardewSeasonId season,
   required List<SeasonEvent> events,
@@ -59,7 +59,7 @@ List<SeasonHighlight> detectSeasonHighlights({
     );
   }
 
-  // 第一次收获农作物（仅 harvest_type = crop）
+  // 第一次收获农作物（game_events.category = crop，含巨型作物）
   final String? firstHarvestDay = firstDayInSeason(
     SeasonFirstMilestone.cropHarvest,
   );
@@ -67,8 +67,8 @@ List<SeasonHighlight> detectSeasonHighlights({
     int index = indexOfFirst(
       (SeasonEvent event) =>
           event.eventType == 'crop_harvest' &&
-          event.gameDay == firstHarvestDay &&
-          _isCropHarvest(event),
+          event.category == 'crop' &&
+          event.gameDay == firstHarvestDay,
     );
     if (index < 0) {
       index = indexOfFirst(
@@ -190,7 +190,31 @@ List<SeasonHighlight> detectSeasonHighlights({
     );
   }
 
-  // 当季事件型亮点：技能升级、里程碑、特别订单完成
+  // 第一次触发红心事件（仅统计 heart_level_event >= 1 的事件）
+  final String? firstHeartEventDay = firstDayInSeason(
+    SeasonFirstMilestone.heartEvent,
+  );
+  if (firstHeartEventDay != null) {
+    final int index = indexOfFirst(
+      (SeasonEvent event) =>
+          event.eventType == 'npc_heart_event' &&
+          event.gameDay == firstHeartEventDay &&
+          _highlightHeartEventNpcs(event).isNotEmpty,
+    );
+    if (index >= 0) {
+      addFirstHighlight(
+        gameDay: firstHeartEventDay,
+        eventIndex: index,
+        highlight: FirstHeartEventHighlight(
+          gameDay: firstHeartEventDay,
+          dayOfSeason: parseStardewDate(firstHeartEventDay)!.day,
+          npcs: _highlightHeartEventNpcs(events[index]),
+        ),
+      );
+    }
+  }
+
+  // 当季事件型亮点：技能升级、里程碑、特别订单完成、红心事件
   for (int index = 0; index < events.length; index++) {
     if (usedEventIndices.contains(index)) {
       continue;
@@ -249,6 +273,21 @@ List<SeasonHighlight> detectSeasonHighlights({
             ),
           );
         }
+      case 'npc_heart_event':
+        final List<SeasonHeartEventNpc> npcs = _highlightHeartEventNpcs(event);
+        if (npcs.isNotEmpty) {
+          entries.add(
+            _SeasonHighlightEntry(
+              dayOfSeason: dayOfSeason,
+              orderIndex: index,
+              highlight: SeasonHeartEventHighlight(
+                gameDay: event.gameDay,
+                dayOfSeason: dayOfSeason,
+                npcs: npcs,
+              ),
+            ),
+          );
+        }
     }
   }
 
@@ -261,9 +300,23 @@ List<SeasonHighlight> detectSeasonHighlights({
       .toList(growable: false);
 }
 
-bool _isCropHarvest(SeasonEvent event) {
+List<SeasonHeartEventNpc> _highlightHeartEventNpcs(SeasonEvent event) {
   final Object? details = event.details;
-  return details is SeasonCropHarvestDetails && details.harvestType == 'crop';
+  if (details is! SeasonHeartEventDetails) {
+    return const <SeasonHeartEventNpc>[];
+  }
+  return details.npcs
+      .where(
+        (SeasonHeartEventNpc npc) =>
+            npc.heartLevel >= 1 && npc.npcName.trim().isNotEmpty,
+      )
+      .map(
+        (SeasonHeartEventNpc npc) => SeasonHeartEventNpc(
+          npcName: npc.npcName.trim(),
+          heartLevel: npc.heartLevel,
+        ),
+      )
+      .toList(growable: false);
 }
 
 String? _nonEmpty(String? value) {

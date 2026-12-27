@@ -22,6 +22,7 @@ import 'package:stardew_valley_life_log_app/core/storage/life_log_database/table
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/npc_dialogue.dart';
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/npc_friendship_changed.dart';
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/npc_gift.dart';
+import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/npc_heart_event.dart';
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/ore_mined.dart';
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/player_fainted.dart';
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/quest_event.dart';
@@ -79,6 +80,7 @@ part 'life_log_database.g.dart';
     BombExplosionEventDrops,
     NpcGiftEventDetails,
     NpcFriendshipChangedEventDetails,
+    NpcHeartEventDetails,
   ],
 )
 class LifeLogDatabase extends _$LifeLogDatabase {

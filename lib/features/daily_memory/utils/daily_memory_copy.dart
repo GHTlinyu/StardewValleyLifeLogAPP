@@ -170,16 +170,22 @@ class DailyMemoryCopy {
 
       case DailyActivityCategory.social:
         final int socialEvents = f.dialogueCount + f.giftCount;
+        String? base;
         if (f.interactedNpcNames.isNotEmpty) {
           final int npcCount = f.interactedNpcNames.length;
-          return f.giftCount > 0
+          base = f.giftCount > 0
               ? l10n.dailyMemoryDetailSocialWithGifts(npcCount, f.giftCount)
               : l10n.dailyMemoryDetailSocial(npcCount);
+        } else if (socialEvents > 0) {
+          base = l10n.dailyMemoryDetailSocialFallback(socialEvents);
         }
-        if (socialEvents > 0) {
-          return l10n.dailyMemoryDetailSocialFallback(socialEvents);
+        final String? heartText = f.heartEventCount > 0
+            ? l10n.dailyMemoryDetailHeartEvent(f.heartEventCount)
+            : null;
+        if (base == null) {
+          return heartText;
         }
-        return null;
+        return heartText == null ? base : '$base$heartText';
 
       case DailyActivityCategory.commerce:
         final List<String> clauses = <String>[
@@ -242,6 +248,7 @@ class DailyMemoryCopy {
       TimelineGroup.artisanGoods => l10n.timelineGroupArtisanGoods,
       TimelineGroup.mining => l10n.timelineGroupMining,
       TimelineGroup.villagerTalk => l10n.timelineGroupVillagerTalk,
+      TimelineGroup.heartEvent => l10n.timelineGroupHeartEvent,
       TimelineGroup.shopping => l10n.timelineGroupShopping,
       TimelineGroup.selling => l10n.timelineGroupSelling,
       TimelineGroup.exploration => l10n.timelineGroupExploration,
@@ -359,6 +366,20 @@ class DailyMemoryCopy {
         }
         return _capitalizeFirst(
           l10n.dailyMemoryTimelineSocialFallback(dialogueCount + giftCount),
+        );
+
+      case TimelineGroup.heartEvent:
+        final List<NpcHeartEventNpc> npcs = <NpcHeartEventNpc>[];
+        for (final DailyEvent event in events) {
+          final DailyEventDetails? details = event.details;
+          if (details is NpcHeartEventDetails) {
+            npcs.addAll(details.npcs);
+          }
+        }
+        return _heartEventText(
+          npcs,
+          fallbackCount: events.length,
+          sentence: true,
         );
 
       case TimelineGroup.shopping:
@@ -566,7 +587,46 @@ class DailyMemoryCopy {
           floorLevel: highlight.floorLevel,
         ),
       ),
+      HeartEventHighlight() => _heartEventText(
+        highlight.npcs,
+        fallbackCount: 1,
+      ),
     };
+  }
+
+  String _heartEventText(
+    List<NpcHeartEventNpc> npcs, {
+    required int fallbackCount,
+    bool sentence = false,
+  }) {
+    final List<NpcHeartEventNpc> valid = npcs
+        .map(
+          (NpcHeartEventNpc npc) => NpcHeartEventNpc(
+            npcName: npc.npcName.trim(),
+            heartLevel: npc.heartLevel,
+          ),
+        )
+        .where((NpcHeartEventNpc npc) => npc.npcName.isNotEmpty)
+        .toList(growable: false);
+    if (valid.isEmpty) {
+      final String fallback = l10n.heartEventFallback(fallbackCount);
+      return sentence ? _sentence(<String>[fallback]) : fallback;
+    }
+    final String text;
+    if (valid.length == 1 && valid.first.heartLevel >= 1) {
+      text = l10n.heartEventSingle(valid.first.npcName, valid.first.heartLevel);
+    } else {
+      final String names = valid
+          .map(
+            (NpcHeartEventNpc npc) =>
+                l10n.heartEventNpcLabel(npc.npcName, npc.heartLevel),
+          )
+          .join(l10n.dailyMemoryClauseSeparator);
+      text = l10n.heartEventMulti(names);
+    }
+    return sentence
+        ? _capitalizeFirst('$text${l10n.dailyMemoryClauseTerminator}')
+        : _capitalizeFirst(text);
   }
 
   String _milestoneText(MilestoneHighlight highlight) {

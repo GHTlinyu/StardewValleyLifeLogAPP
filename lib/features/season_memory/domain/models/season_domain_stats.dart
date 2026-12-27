@@ -84,12 +84,16 @@ class SeasonSocialStats {
   const SeasonSocialStats({
     this.dialogueCount = 0,
     this.giftCount = 0,
+    this.heartEventCount = 0,
     this.friendshipGainTotal = 0,
     this.friendshipLossTotal = 0,
   });
 
   final int dialogueCount;
   final int giftCount;
+
+  /// 当季 NPC 红心事件次数（按底层事件计，不按 NPC 条数重复计）。
+  final int heartEventCount;
 
   /// 正向好感度变化合计（点数）。
   final int friendshipGainTotal;
@@ -99,7 +103,7 @@ class SeasonSocialStats {
 
   int get friendshipNetChange => friendshipGainTotal - friendshipLossTotal;
 
-  int get activityCount => dialogueCount + giftCount;
+  int get activityCount => dialogueCount + giftCount + heartEventCount;
 }
 
 /// 经济生活领域统计。

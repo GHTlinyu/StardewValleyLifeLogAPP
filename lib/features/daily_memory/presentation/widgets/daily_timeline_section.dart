@@ -207,6 +207,7 @@ IconData _iconForGroup(TimelineGroup group) {
     TimelineGroup.artisanGoods => Icons.precision_manufacturing_outlined,
     TimelineGroup.mining => Icons.terrain_outlined,
     TimelineGroup.villagerTalk => Icons.forum_outlined,
+    TimelineGroup.heartEvent => Icons.favorite_border,
     TimelineGroup.shopping => Icons.shopping_cart_outlined,
     TimelineGroup.selling => Icons.sell_outlined,
     TimelineGroup.exploration => Icons.explore_outlined,

@@ -2546,4 +2546,77 @@ class AppLocalizationsEn extends AppLocalizations {
   String seasonNpcNegativeChange(int points) {
     return '-$points friendship';
   }
+
+  @override
+  String get eventTypeNpcHeartEvent => 'NPC Heart Event';
+
+  @override
+  String get timelineGroupHeartEvent => 'Heart Event';
+
+  @override
+  String heartEventNpcLabel(String name, int level) {
+    String _temp0 = intl.Intl.pluralLogic(
+      level,
+      locale: localeName,
+      other: '$level hearts',
+      one: '1 heart',
+    );
+    return '$name ($_temp0)';
+  }
+
+  @override
+  String heartEventSingle(String name, int level) {
+    return 'Shared a $level-heart event with $name';
+  }
+
+  @override
+  String heartEventMulti(String names) {
+    return 'Heart event: $names';
+  }
+
+  @override
+  String heartEventFallback(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count heart events',
+      one: '1 heart event',
+    );
+    return 'Logged $_temp0';
+  }
+
+  @override
+  String dailyMemoryDetailHeartEvent(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count heart events',
+      one: '1 heart event',
+    );
+    return 'Experienced $_temp0.';
+  }
+
+  @override
+  String get seasonMetricHeartEvents => 'Heart Events';
+
+  @override
+  String seasonClauseHeartEvents(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'experienced $count heart events',
+      one: 'experienced 1 heart event',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonHighlightFirstHeartEvent(String name, int level) {
+    return 'First heart event: shared a $level-heart event with $name';
+  }
+
+  @override
+  String seasonHighlightFirstHeartEventMulti(String names) {
+    return 'First heart event: $names';
+  }
 }

@@ -11,6 +11,7 @@ class DailyActivityFeatures {
     this.interactedNpcNames = const <String>{},
     this.dialogueCount = 0,
     this.giftCount = 0,
+    this.heartEventCount = 0,
     this.plantingCount = 0,
     this.tillageCount = 0,
     this.wateringCount = 0,
@@ -56,6 +57,7 @@ class DailyActivityFeatures {
   final Set<String> interactedNpcNames;
   final int dialogueCount;
   final int giftCount;
+  final int heartEventCount;
 
   final int plantingCount;
   final int tillageCount;

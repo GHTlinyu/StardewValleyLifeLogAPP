@@ -1,3 +1,5 @@
+import 'package:stardew_valley_life_log_app/features/season_memory/domain/models/season_event_details.dart';
+
 /// 季节重要时刻（结构化数据，由文案层渲染为文本）。
 sealed class SeasonHighlight {
   const SeasonHighlight({required this.gameDay, required this.dayOfSeason});
@@ -56,6 +58,28 @@ class FirstQuestCompletedHighlight extends SeasonHighlight {
     required super.gameDay,
     required super.dayOfSeason,
   });
+}
+
+/// 第一次触发红心事件（心级 >= 1）。
+class FirstHeartEventHighlight extends SeasonHighlight {
+  const FirstHeartEventHighlight({
+    required super.gameDay,
+    required super.dayOfSeason,
+    required this.npcs,
+  });
+
+  final List<SeasonHeartEventNpc> npcs;
+}
+
+/// NPC 红心事件（多 NPC 合并为一条；仅包含心级 >= 1 的 NPC）。
+class SeasonHeartEventHighlight extends SeasonHighlight {
+  const SeasonHeartEventHighlight({
+    required super.gameDay,
+    required super.dayOfSeason,
+    required this.npcs,
+  });
+
+  final List<SeasonHeartEventNpc> npcs;
 }
 
 /// 技能升级。

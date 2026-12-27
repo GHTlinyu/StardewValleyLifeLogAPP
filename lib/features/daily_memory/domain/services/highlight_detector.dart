@@ -12,6 +12,7 @@ const int _friendshipPointsPerHeart = 250;
 abstract final class _HighlightPriority {
   static const int milestone = 100;
   static const int skillLevelUp = 90;
+  static const int heartEvent = 88;
   static const int specialOrder = 85;
   static const int questCompleted = 80;
   static const int museumDonation = 70;
@@ -92,6 +93,32 @@ List<DailyHighlight> detectDailyHighlights(List<DailyEvent> events) {
             ),
           ),
         );
+      case 'npc_heart_event':
+        if (details is NpcHeartEventDetails) {
+          final List<NpcHeartEventNpc> highlighted = details.npcs
+              .where(
+                (NpcHeartEventNpc npc) =>
+                    npc.heartLevel >= 1 && npc.npcName.trim().isNotEmpty,
+              )
+              .map(
+                (NpcHeartEventNpc npc) => NpcHeartEventNpc(
+                  npcName: npc.npcName.trim(),
+                  heartLevel: npc.heartLevel,
+                ),
+              )
+              .toList(growable: false);
+          if (highlighted.isNotEmpty) {
+            ranked.add(
+              _RankedHighlight(
+                priority: _HighlightPriority.heartEvent,
+                order: order,
+                highlight: HeartEventHighlight(
+                  npcs: List.unmodifiable(highlighted),
+                ),
+              ),
+            );
+          }
+        }
       case 'npc_friendship_changed':
         if (details is NpcFriendshipDetails && details.friendshipChange > 0) {
           final int beforeHearts =

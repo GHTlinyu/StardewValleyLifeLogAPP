@@ -6,8 +6,6 @@ class CropHarvestEventDetails extends Table {
 
   IntColumn get gameEventId => integer()();
 
-  TextColumn get harvestType => text()();
-
   TextColumn get itemId => text()();
 
   TextColumn get itemName => text()();

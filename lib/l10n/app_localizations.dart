@@ -3261,6 +3261,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'-{points} friendship'**
   String seasonNpcNegativeChange(int points);
+
+  /// No description provided for @eventTypeNpcHeartEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'NPC Heart Event'**
+  String get eventTypeNpcHeartEvent;
+
+  /// No description provided for @timelineGroupHeartEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart Event'**
+  String get timelineGroupHeartEvent;
+
+  /// No description provided for @heartEventNpcLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ({level, plural, =1{1 heart} other{{level} hearts}})'**
+  String heartEventNpcLabel(String name, int level);
+
+  /// No description provided for @heartEventSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared a {level}-heart event with {name}'**
+  String heartEventSingle(String name, int level);
+
+  /// No description provided for @heartEventMulti.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart event: {names}'**
+  String heartEventMulti(String names);
+
+  /// No description provided for @heartEventFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged {count, plural, =1{1 heart event} other{{count} heart events}}'**
+  String heartEventFallback(int count);
+
+  /// No description provided for @dailyMemoryDetailHeartEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Experienced {count, plural, =1{1 heart event} other{{count} heart events}}.'**
+  String dailyMemoryDetailHeartEvent(int count);
+
+  /// No description provided for @seasonMetricHeartEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart Events'**
+  String get seasonMetricHeartEvents;
+
+  /// No description provided for @seasonClauseHeartEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{experienced 1 heart event} other{experienced {count} heart events}}'**
+  String seasonClauseHeartEvents(int count);
+
+  /// No description provided for @seasonHighlightFirstHeartEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'First heart event: shared a {level}-heart event with {name}'**
+  String seasonHighlightFirstHeartEvent(String name, int level);
+
+  /// No description provided for @seasonHighlightFirstHeartEventMulti.
+  ///
+  /// In en, this message translates to:
+  /// **'First heart event: {names}'**
+  String seasonHighlightFirstHeartEventMulti(String names);
 }
 
 class _AppLocalizationsDelegate

@@ -1629,5 +1629,81 @@
         "type": "int"
       }
     }
+  },
+  "eventTypeNpcHeartEvent": "NPC Heart Event",
+  "timelineGroupHeartEvent": "Heart Event",
+  "heartEventNpcLabel": "{name} ({level, plural, =1{1 heart} other{{level} hearts}})",
+  "@heartEventNpcLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "heartEventSingle": "Shared a {level}-heart event with {name}",
+  "@heartEventSingle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "heartEventMulti": "Heart event: {names}",
+  "@heartEventMulti": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "heartEventFallback": "Logged {count, plural, =1{1 heart event} other{{count} heart events}}",
+  "@heartEventFallback": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryDetailHeartEvent": "Experienced {count, plural, =1{1 heart event} other{{count} heart events}}.",
+  "@dailyMemoryDetailHeartEvent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonMetricHeartEvents": "Heart Events",
+  "seasonClauseHeartEvents": "{count, plural, =1{experienced 1 heart event} other{experienced {count} heart events}}",
+  "@seasonClauseHeartEvents": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonHighlightFirstHeartEvent": "First heart event: shared a {level}-heart event with {name}",
+  "@seasonHighlightFirstHeartEvent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonHighlightFirstHeartEventMulti": "First heart event: {names}",
+  "@seasonHighlightFirstHeartEventMulti": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
   }
 }

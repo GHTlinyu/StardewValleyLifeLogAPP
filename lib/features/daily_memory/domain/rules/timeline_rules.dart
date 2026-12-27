@@ -72,6 +72,10 @@ const List<EventTimelineRule> eventTimelineRules = <EventTimelineRule>[
     group: TimelineGroup.villagerTalk,
   ),
   EventTimelineRule(eventType: 'npc_gift', group: TimelineGroup.villagerTalk),
+  EventTimelineRule(
+    eventType: 'npc_heart_event',
+    group: TimelineGroup.heartEvent,
+  ),
   EventTimelineRule(eventType: 'npc_friendship_changed', group: null),
 
   // 商业活动

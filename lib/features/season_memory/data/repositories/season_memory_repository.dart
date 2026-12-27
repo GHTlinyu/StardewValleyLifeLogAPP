@@ -101,15 +101,9 @@ class SeasonMemoryRepository {
 
     await loadFirst(
       SeasonFirstMilestone.cropHarvest,
-      "SELECT ge.game_day AS game_day FROM game_events ge "
-      'INNER JOIN crop_harvest_event_details d ON d.game_event_id = ge.id '
-      "WHERE ge.save_id = ? AND ge.event_type = 'crop_harvest' "
-      "AND d.harvest_type = 'crop' "
-      'ORDER BY ge.occurred_at ASC, ge.id ASC LIMIT 1',
-      tables: <TableInfo<Table, dynamic>>{
-        _database.gameEvents,
-        _database.cropHarvestEventDetails,
-      },
+      "SELECT game_day FROM game_events "
+      "WHERE save_id = ? AND event_type = 'crop_harvest' AND category = 'crop' "
+      'ORDER BY occurred_at ASC, id ASC LIMIT 1',
     );
     await loadFirst(
       SeasonFirstMilestone.mineVisit,
@@ -141,6 +135,18 @@ class SeasonMemoryRepository {
         _database.questEventDetails,
       },
     );
+    await loadFirst(
+      SeasonFirstMilestone.heartEvent,
+      "SELECT ge.game_day AS game_day FROM game_events ge "
+      'INNER JOIN npc_heart_event_details d ON d.game_event_id = ge.id '
+      "WHERE ge.save_id = ? AND ge.event_type = 'npc_heart_event' "
+      'AND d.heart_level_event >= 1 '
+      'ORDER BY ge.occurred_at ASC, ge.id ASC LIMIT 1',
+      tables: <TableInfo<Table, dynamic>>{
+        _database.gameEvents,
+        _database.npcHeartEventDetails,
+      },
+    );
     return result;
   }
 
@@ -149,6 +155,7 @@ class SeasonMemoryRepository {
   ) async {
     final Map<int, SeasonEventDetails> details = <int, SeasonEventDetails>{};
     await _loadNpcDetails(idsByType, details);
+    await _loadHeartEventDetails(idsByType, details);
     await _loadItemFlowDetails(idsByType, details);
     await _loadCropHarvestDetails(idsByType, details);
     await _loadFishDetails(idsByType, details);
@@ -201,6 +208,48 @@ class SeasonMemoryRepository {
     }
   }
 
+  Future<void> _loadHeartEventDetails(
+    Map<String, List<int>> idsByType,
+    Map<int, SeasonEventDetails> details,
+  ) async {
+    final List<int>? ids = idsByType['npc_heart_event'];
+    if (ids == null) {
+      return;
+    }
+    final List<NpcHeartEventDetail> rows =
+        await (_database.select(
+            _database.npcHeartEventDetails,
+          )..where((t) => t.gameEventId.isIn(ids))).get()
+          ..sort((NpcHeartEventDetail a, NpcHeartEventDetail b) {
+            return a.id.compareTo(b.id);
+          });
+    final Map<int, List<SeasonHeartEventNpc>> grouped =
+        <int, List<SeasonHeartEventNpc>>{};
+    for (final NpcHeartEventDetail row in rows) {
+      final String displayName = row.npcName.trim();
+      final String npcName = displayName.isNotEmpty
+          ? displayName
+          : row.npcId.trim();
+      if (npcName.isEmpty) {
+        continue;
+      }
+      grouped
+          .putIfAbsent(row.gameEventId, () => <SeasonHeartEventNpc>[])
+          .add(
+            SeasonHeartEventNpc(
+              npcName: npcName,
+              heartLevel: row.heartLevelEvent,
+            ),
+          );
+    }
+    for (final MapEntry<int, List<SeasonHeartEventNpc>> entry
+        in grouped.entries) {
+      details[entry.key] = SeasonHeartEventDetails(
+        npcs: List.unmodifiable(entry.value),
+      );
+    }
+  }
+
   Future<void> _loadItemFlowDetails(
     Map<String, List<int>> idsByType,
     Map<int, SeasonEventDetails> details,
@@ -249,7 +298,6 @@ class SeasonMemoryRepository {
       details[row.gameEventId] = SeasonCropHarvestDetails(
         itemName: row.itemName,
         quantity: row.quantity,
-        harvestType: row.harvestType,
       );
     }
   }

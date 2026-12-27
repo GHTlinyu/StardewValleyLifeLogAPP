@@ -6039,17 +6039,6 @@ class $CropHarvestEventDetailsTable extends CropHarvestEventDetails
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _harvestTypeMeta = const VerificationMeta(
-    'harvestType',
-  );
-  @override
-  late final GeneratedColumn<String> harvestType = GeneratedColumn<String>(
-    'harvest_type',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: true,
-  );
   static const VerificationMeta _itemIdMeta = const VerificationMeta('itemId');
   @override
   late final GeneratedColumn<String> itemId = GeneratedColumn<String>(
@@ -6096,7 +6085,6 @@ class $CropHarvestEventDetailsTable extends CropHarvestEventDetails
   List<GeneratedColumn> get $columns => [
     id,
     gameEventId,
-    harvestType,
     itemId,
     itemName,
     quantity,
@@ -6127,17 +6115,6 @@ class $CropHarvestEventDetailsTable extends CropHarvestEventDetails
       );
     } else if (isInserting) {
       context.missing(_gameEventIdMeta);
-    }
-    if (data.containsKey('harvest_type')) {
-      context.handle(
-        _harvestTypeMeta,
-        harvestType.isAcceptableOrUnknown(
-          data['harvest_type']!,
-          _harvestTypeMeta,
-        ),
-      );
-    } else if (isInserting) {
-      context.missing(_harvestTypeMeta);
     }
     if (data.containsKey('item_id')) {
       context.handle(
@@ -6188,10 +6165,6 @@ class $CropHarvestEventDetailsTable extends CropHarvestEventDetails
         DriftSqlType.int,
         data['${effectivePrefix}game_event_id'],
       )!,
-      harvestType: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}harvest_type'],
-      )!,
       itemId: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}item_id'],
@@ -6221,7 +6194,6 @@ class CropHarvestEventDetail extends DataClass
     implements Insertable<CropHarvestEventDetail> {
   final int id;
   final int gameEventId;
-  final String harvestType;
   final String itemId;
   final String itemName;
   final int quantity;
@@ -6229,7 +6201,6 @@ class CropHarvestEventDetail extends DataClass
   const CropHarvestEventDetail({
     required this.id,
     required this.gameEventId,
-    required this.harvestType,
     required this.itemId,
     required this.itemName,
     required this.quantity,
@@ -6240,7 +6211,6 @@ class CropHarvestEventDetail extends DataClass
     final map = <String, Expression>{};
     map['id'] = Variable<int>(id);
     map['game_event_id'] = Variable<int>(gameEventId);
-    map['harvest_type'] = Variable<String>(harvestType);
     map['item_id'] = Variable<String>(itemId);
     map['item_name'] = Variable<String>(itemName);
     map['quantity'] = Variable<int>(quantity);
@@ -6252,7 +6222,6 @@ class CropHarvestEventDetail extends DataClass
     return CropHarvestEventDetailsCompanion(
       id: Value(id),
       gameEventId: Value(gameEventId),
-      harvestType: Value(harvestType),
       itemId: Value(itemId),
       itemName: Value(itemName),
       quantity: Value(quantity),
@@ -6268,7 +6237,6 @@ class CropHarvestEventDetail extends DataClass
     return CropHarvestEventDetail(
       id: serializer.fromJson<int>(json['id']),
       gameEventId: serializer.fromJson<int>(json['gameEventId']),
-      harvestType: serializer.fromJson<String>(json['harvestType']),
       itemId: serializer.fromJson<String>(json['itemId']),
       itemName: serializer.fromJson<String>(json['itemName']),
       quantity: serializer.fromJson<int>(json['quantity']),
@@ -6281,7 +6249,6 @@ class CropHarvestEventDetail extends DataClass
     return <String, dynamic>{
       'id': serializer.toJson<int>(id),
       'gameEventId': serializer.toJson<int>(gameEventId),
-      'harvestType': serializer.toJson<String>(harvestType),
       'itemId': serializer.toJson<String>(itemId),
       'itemName': serializer.toJson<String>(itemName),
       'quantity': serializer.toJson<int>(quantity),
@@ -6292,7 +6259,6 @@ class CropHarvestEventDetail extends DataClass
   CropHarvestEventDetail copyWith({
     int? id,
     int? gameEventId,
-    String? harvestType,
     String? itemId,
     String? itemName,
     int? quantity,
@@ -6300,7 +6266,6 @@ class CropHarvestEventDetail extends DataClass
   }) => CropHarvestEventDetail(
     id: id ?? this.id,
     gameEventId: gameEventId ?? this.gameEventId,
-    harvestType: harvestType ?? this.harvestType,
     itemId: itemId ?? this.itemId,
     itemName: itemName ?? this.itemName,
     quantity: quantity ?? this.quantity,
@@ -6314,9 +6279,6 @@ class CropHarvestEventDetail extends DataClass
       gameEventId: data.gameEventId.present
           ? data.gameEventId.value
           : this.gameEventId,
-      harvestType: data.harvestType.present
-          ? data.harvestType.value
-          : this.harvestType,
       itemId: data.itemId.present ? data.itemId.value : this.itemId,
       itemName: data.itemName.present ? data.itemName.value : this.itemName,
       quantity: data.quantity.present ? data.quantity.value : this.quantity,
@@ -6329,7 +6291,6 @@ class CropHarvestEventDetail extends DataClass
     return (StringBuffer('CropHarvestEventDetail(')
           ..write('id: $id, ')
           ..write('gameEventId: $gameEventId, ')
-          ..write('harvestType: $harvestType, ')
           ..write('itemId: $itemId, ')
           ..write('itemName: $itemName, ')
           ..write('quantity: $quantity, ')
@@ -6339,22 +6300,14 @@ class CropHarvestEventDetail extends DataClass
   }
 
   @override
-  int get hashCode => Object.hash(
-    id,
-    gameEventId,
-    harvestType,
-    itemId,
-    itemName,
-    quantity,
-    quality,
-  );
+  int get hashCode =>
+      Object.hash(id, gameEventId, itemId, itemName, quantity, quality);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is CropHarvestEventDetail &&
           other.id == this.id &&
           other.gameEventId == this.gameEventId &&
-          other.harvestType == this.harvestType &&
           other.itemId == this.itemId &&
           other.itemName == this.itemName &&
           other.quantity == this.quantity &&
@@ -6365,7 +6318,6 @@ class CropHarvestEventDetailsCompanion
     extends UpdateCompanion<CropHarvestEventDetail> {
   final Value<int> id;
   final Value<int> gameEventId;
-  final Value<String> harvestType;
   final Value<String> itemId;
   final Value<String> itemName;
   final Value<int> quantity;
@@ -6373,7 +6325,6 @@ class CropHarvestEventDetailsCompanion
   const CropHarvestEventDetailsCompanion({
     this.id = const Value.absent(),
     this.gameEventId = const Value.absent(),
-    this.harvestType = const Value.absent(),
     this.itemId = const Value.absent(),
     this.itemName = const Value.absent(),
     this.quantity = const Value.absent(),
@@ -6382,13 +6333,11 @@ class CropHarvestEventDetailsCompanion
   CropHarvestEventDetailsCompanion.insert({
     this.id = const Value.absent(),
     required int gameEventId,
-    required String harvestType,
     required String itemId,
     required String itemName,
     required int quantity,
     required int quality,
   }) : gameEventId = Value(gameEventId),
-       harvestType = Value(harvestType),
        itemId = Value(itemId),
        itemName = Value(itemName),
        quantity = Value(quantity),
@@ -6396,7 +6345,6 @@ class CropHarvestEventDetailsCompanion
   static Insertable<CropHarvestEventDetail> custom({
     Expression<int>? id,
     Expression<int>? gameEventId,
-    Expression<String>? harvestType,
     Expression<String>? itemId,
     Expression<String>? itemName,
     Expression<int>? quantity,
@@ -6405,7 +6353,6 @@ class CropHarvestEventDetailsCompanion
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (gameEventId != null) 'game_event_id': gameEventId,
-      if (harvestType != null) 'harvest_type': harvestType,
       if (itemId != null) 'item_id': itemId,
       if (itemName != null) 'item_name': itemName,
       if (quantity != null) 'quantity': quantity,
@@ -6416,7 +6363,6 @@ class CropHarvestEventDetailsCompanion
   CropHarvestEventDetailsCompanion copyWith({
     Value<int>? id,
     Value<int>? gameEventId,
-    Value<String>? harvestType,
     Value<String>? itemId,
     Value<String>? itemName,
     Value<int>? quantity,
@@ -6425,7 +6371,6 @@ class CropHarvestEventDetailsCompanion
     return CropHarvestEventDetailsCompanion(
       id: id ?? this.id,
       gameEventId: gameEventId ?? this.gameEventId,
-      harvestType: harvestType ?? this.harvestType,
       itemId: itemId ?? this.itemId,
       itemName: itemName ?? this.itemName,
       quantity: quantity ?? this.quantity,
@@ -6441,9 +6386,6 @@ class CropHarvestEventDetailsCompanion
     }
     if (gameEventId.present) {
       map['game_event_id'] = Variable<int>(gameEventId.value);
-    }
-    if (harvestType.present) {
-      map['harvest_type'] = Variable<String>(harvestType.value);
     }
     if (itemId.present) {
       map['item_id'] = Variable<String>(itemId.value);
@@ -6465,7 +6407,6 @@ class CropHarvestEventDetailsCompanion
     return (StringBuffer('CropHarvestEventDetailsCompanion(')
           ..write('id: $id, ')
           ..write('gameEventId: $gameEventId, ')
-          ..write('harvestType: $harvestType, ')
           ..write('itemId: $itemId, ')
           ..write('itemName: $itemName, ')
           ..write('quantity: $quantity, ')
@@ -19088,6 +19029,427 @@ class NpcFriendshipChangedEventDetailsCompanion
   }
 }
 
+class $NpcHeartEventDetailsTable extends NpcHeartEventDetails
+    with TableInfo<$NpcHeartEventDetailsTable, NpcHeartEventDetail> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $NpcHeartEventDetailsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _gameEventIdMeta = const VerificationMeta(
+    'gameEventId',
+  );
+  @override
+  late final GeneratedColumn<int> gameEventId = GeneratedColumn<int>(
+    'game_event_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _npcIdMeta = const VerificationMeta('npcId');
+  @override
+  late final GeneratedColumn<String> npcId = GeneratedColumn<String>(
+    'npc_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _npcNameMeta = const VerificationMeta(
+    'npcName',
+  );
+  @override
+  late final GeneratedColumn<String> npcName = GeneratedColumn<String>(
+    'npc_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _heartPointsMeta = const VerificationMeta(
+    'heartPoints',
+  );
+  @override
+  late final GeneratedColumn<int> heartPoints = GeneratedColumn<int>(
+    'heart_points',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _heartLevelEventMeta = const VerificationMeta(
+    'heartLevelEvent',
+  );
+  @override
+  late final GeneratedColumn<int> heartLevelEvent = GeneratedColumn<int>(
+    'heart_level_event',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    gameEventId,
+    npcId,
+    npcName,
+    heartPoints,
+    heartLevelEvent,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'npc_heart_event_details';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<NpcHeartEventDetail> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('game_event_id')) {
+      context.handle(
+        _gameEventIdMeta,
+        gameEventId.isAcceptableOrUnknown(
+          data['game_event_id']!,
+          _gameEventIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_gameEventIdMeta);
+    }
+    if (data.containsKey('npc_id')) {
+      context.handle(
+        _npcIdMeta,
+        npcId.isAcceptableOrUnknown(data['npc_id']!, _npcIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_npcIdMeta);
+    }
+    if (data.containsKey('npc_name')) {
+      context.handle(
+        _npcNameMeta,
+        npcName.isAcceptableOrUnknown(data['npc_name']!, _npcNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_npcNameMeta);
+    }
+    if (data.containsKey('heart_points')) {
+      context.handle(
+        _heartPointsMeta,
+        heartPoints.isAcceptableOrUnknown(
+          data['heart_points']!,
+          _heartPointsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_heartPointsMeta);
+    }
+    if (data.containsKey('heart_level_event')) {
+      context.handle(
+        _heartLevelEventMeta,
+        heartLevelEvent.isAcceptableOrUnknown(
+          data['heart_level_event']!,
+          _heartLevelEventMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_heartLevelEventMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  NpcHeartEventDetail map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return NpcHeartEventDetail(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      gameEventId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}game_event_id'],
+      )!,
+      npcId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}npc_id'],
+      )!,
+      npcName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}npc_name'],
+      )!,
+      heartPoints: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}heart_points'],
+      )!,
+      heartLevelEvent: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}heart_level_event'],
+      )!,
+    );
+  }
+
+  @override
+  $NpcHeartEventDetailsTable createAlias(String alias) {
+    return $NpcHeartEventDetailsTable(attachedDatabase, alias);
+  }
+}
+
+class NpcHeartEventDetail extends DataClass
+    implements Insertable<NpcHeartEventDetail> {
+  final int id;
+  final int gameEventId;
+  final String npcId;
+  final String npcName;
+  final int heartPoints;
+  final int heartLevelEvent;
+  const NpcHeartEventDetail({
+    required this.id,
+    required this.gameEventId,
+    required this.npcId,
+    required this.npcName,
+    required this.heartPoints,
+    required this.heartLevelEvent,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['game_event_id'] = Variable<int>(gameEventId);
+    map['npc_id'] = Variable<String>(npcId);
+    map['npc_name'] = Variable<String>(npcName);
+    map['heart_points'] = Variable<int>(heartPoints);
+    map['heart_level_event'] = Variable<int>(heartLevelEvent);
+    return map;
+  }
+
+  NpcHeartEventDetailsCompanion toCompanion(bool nullToAbsent) {
+    return NpcHeartEventDetailsCompanion(
+      id: Value(id),
+      gameEventId: Value(gameEventId),
+      npcId: Value(npcId),
+      npcName: Value(npcName),
+      heartPoints: Value(heartPoints),
+      heartLevelEvent: Value(heartLevelEvent),
+    );
+  }
+
+  factory NpcHeartEventDetail.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return NpcHeartEventDetail(
+      id: serializer.fromJson<int>(json['id']),
+      gameEventId: serializer.fromJson<int>(json['gameEventId']),
+      npcId: serializer.fromJson<String>(json['npcId']),
+      npcName: serializer.fromJson<String>(json['npcName']),
+      heartPoints: serializer.fromJson<int>(json['heartPoints']),
+      heartLevelEvent: serializer.fromJson<int>(json['heartLevelEvent']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'gameEventId': serializer.toJson<int>(gameEventId),
+      'npcId': serializer.toJson<String>(npcId),
+      'npcName': serializer.toJson<String>(npcName),
+      'heartPoints': serializer.toJson<int>(heartPoints),
+      'heartLevelEvent': serializer.toJson<int>(heartLevelEvent),
+    };
+  }
+
+  NpcHeartEventDetail copyWith({
+    int? id,
+    int? gameEventId,
+    String? npcId,
+    String? npcName,
+    int? heartPoints,
+    int? heartLevelEvent,
+  }) => NpcHeartEventDetail(
+    id: id ?? this.id,
+    gameEventId: gameEventId ?? this.gameEventId,
+    npcId: npcId ?? this.npcId,
+    npcName: npcName ?? this.npcName,
+    heartPoints: heartPoints ?? this.heartPoints,
+    heartLevelEvent: heartLevelEvent ?? this.heartLevelEvent,
+  );
+  NpcHeartEventDetail copyWithCompanion(NpcHeartEventDetailsCompanion data) {
+    return NpcHeartEventDetail(
+      id: data.id.present ? data.id.value : this.id,
+      gameEventId: data.gameEventId.present
+          ? data.gameEventId.value
+          : this.gameEventId,
+      npcId: data.npcId.present ? data.npcId.value : this.npcId,
+      npcName: data.npcName.present ? data.npcName.value : this.npcName,
+      heartPoints: data.heartPoints.present
+          ? data.heartPoints.value
+          : this.heartPoints,
+      heartLevelEvent: data.heartLevelEvent.present
+          ? data.heartLevelEvent.value
+          : this.heartLevelEvent,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('NpcHeartEventDetail(')
+          ..write('id: $id, ')
+          ..write('gameEventId: $gameEventId, ')
+          ..write('npcId: $npcId, ')
+          ..write('npcName: $npcName, ')
+          ..write('heartPoints: $heartPoints, ')
+          ..write('heartLevelEvent: $heartLevelEvent')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    gameEventId,
+    npcId,
+    npcName,
+    heartPoints,
+    heartLevelEvent,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is NpcHeartEventDetail &&
+          other.id == this.id &&
+          other.gameEventId == this.gameEventId &&
+          other.npcId == this.npcId &&
+          other.npcName == this.npcName &&
+          other.heartPoints == this.heartPoints &&
+          other.heartLevelEvent == this.heartLevelEvent);
+}
+
+class NpcHeartEventDetailsCompanion
+    extends UpdateCompanion<NpcHeartEventDetail> {
+  final Value<int> id;
+  final Value<int> gameEventId;
+  final Value<String> npcId;
+  final Value<String> npcName;
+  final Value<int> heartPoints;
+  final Value<int> heartLevelEvent;
+  const NpcHeartEventDetailsCompanion({
+    this.id = const Value.absent(),
+    this.gameEventId = const Value.absent(),
+    this.npcId = const Value.absent(),
+    this.npcName = const Value.absent(),
+    this.heartPoints = const Value.absent(),
+    this.heartLevelEvent = const Value.absent(),
+  });
+  NpcHeartEventDetailsCompanion.insert({
+    this.id = const Value.absent(),
+    required int gameEventId,
+    required String npcId,
+    required String npcName,
+    required int heartPoints,
+    required int heartLevelEvent,
+  }) : gameEventId = Value(gameEventId),
+       npcId = Value(npcId),
+       npcName = Value(npcName),
+       heartPoints = Value(heartPoints),
+       heartLevelEvent = Value(heartLevelEvent);
+  static Insertable<NpcHeartEventDetail> custom({
+    Expression<int>? id,
+    Expression<int>? gameEventId,
+    Expression<String>? npcId,
+    Expression<String>? npcName,
+    Expression<int>? heartPoints,
+    Expression<int>? heartLevelEvent,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (gameEventId != null) 'game_event_id': gameEventId,
+      if (npcId != null) 'npc_id': npcId,
+      if (npcName != null) 'npc_name': npcName,
+      if (heartPoints != null) 'heart_points': heartPoints,
+      if (heartLevelEvent != null) 'heart_level_event': heartLevelEvent,
+    });
+  }
+
+  NpcHeartEventDetailsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? gameEventId,
+    Value<String>? npcId,
+    Value<String>? npcName,
+    Value<int>? heartPoints,
+    Value<int>? heartLevelEvent,
+  }) {
+    return NpcHeartEventDetailsCompanion(
+      id: id ?? this.id,
+      gameEventId: gameEventId ?? this.gameEventId,
+      npcId: npcId ?? this.npcId,
+      npcName: npcName ?? this.npcName,
+      heartPoints: heartPoints ?? this.heartPoints,
+      heartLevelEvent: heartLevelEvent ?? this.heartLevelEvent,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (gameEventId.present) {
+      map['game_event_id'] = Variable<int>(gameEventId.value);
+    }
+    if (npcId.present) {
+      map['npc_id'] = Variable<String>(npcId.value);
+    }
+    if (npcName.present) {
+      map['npc_name'] = Variable<String>(npcName.value);
+    }
+    if (heartPoints.present) {
+      map['heart_points'] = Variable<int>(heartPoints.value);
+    }
+    if (heartLevelEvent.present) {
+      map['heart_level_event'] = Variable<int>(heartLevelEvent.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('NpcHeartEventDetailsCompanion(')
+          ..write('id: $id, ')
+          ..write('gameEventId: $gameEventId, ')
+          ..write('npcId: $npcId, ')
+          ..write('npcName: $npcName, ')
+          ..write('heartPoints: $heartPoints, ')
+          ..write('heartLevelEvent: $heartLevelEvent')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$LifeLogDatabase extends GeneratedDatabase {
   _$LifeLogDatabase(QueryExecutor e) : super(e);
   $LifeLogDatabaseManager get managers => $LifeLogDatabaseManager(this);
@@ -19178,6 +19540,8 @@ abstract class _$LifeLogDatabase extends GeneratedDatabase {
   npcFriendshipChangedEventDetails = $NpcFriendshipChangedEventDetailsTable(
     this,
   );
+  late final $NpcHeartEventDetailsTable npcHeartEventDetails =
+      $NpcHeartEventDetailsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -19224,6 +19588,7 @@ abstract class _$LifeLogDatabase extends GeneratedDatabase {
     bombExplosionEventDrops,
     npcGiftEventDetails,
     npcFriendshipChangedEventDetails,
+    npcHeartEventDetails,
   ];
 }
 
@@ -22558,7 +22923,6 @@ typedef $$CropHarvestEventDetailsTableCreateCompanionBuilder =
     CropHarvestEventDetailsCompanion Function({
       Value<int> id,
       required int gameEventId,
-      required String harvestType,
       required String itemId,
       required String itemName,
       required int quantity,
@@ -22568,7 +22932,6 @@ typedef $$CropHarvestEventDetailsTableUpdateCompanionBuilder =
     CropHarvestEventDetailsCompanion Function({
       Value<int> id,
       Value<int> gameEventId,
-      Value<String> harvestType,
       Value<String> itemId,
       Value<String> itemName,
       Value<int> quantity,
@@ -22591,11 +22954,6 @@ class $$CropHarvestEventDetailsTableFilterComposer
 
   ColumnFilters<int> get gameEventId => $composableBuilder(
     column: $table.gameEventId,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<String> get harvestType => $composableBuilder(
-    column: $table.harvestType,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -22639,11 +22997,6 @@ class $$CropHarvestEventDetailsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get harvestType => $composableBuilder(
-    column: $table.harvestType,
-    builder: (column) => ColumnOrderings(column),
-  );
-
   ColumnOrderings<String> get itemId => $composableBuilder(
     column: $table.itemId,
     builder: (column) => ColumnOrderings(column),
@@ -22679,11 +23032,6 @@ class $$CropHarvestEventDetailsTableAnnotationComposer
 
   GeneratedColumn<int> get gameEventId => $composableBuilder(
     column: $table.gameEventId,
-    builder: (column) => column,
-  );
-
-  GeneratedColumn<String> get harvestType => $composableBuilder(
-    column: $table.harvestType,
     builder: (column) => column,
   );
 
@@ -22748,7 +23096,6 @@ class $$CropHarvestEventDetailsTableTableManager
               ({
                 Value<int> id = const Value.absent(),
                 Value<int> gameEventId = const Value.absent(),
-                Value<String> harvestType = const Value.absent(),
                 Value<String> itemId = const Value.absent(),
                 Value<String> itemName = const Value.absent(),
                 Value<int> quantity = const Value.absent(),
@@ -22756,7 +23103,6 @@ class $$CropHarvestEventDetailsTableTableManager
               }) => CropHarvestEventDetailsCompanion(
                 id: id,
                 gameEventId: gameEventId,
-                harvestType: harvestType,
                 itemId: itemId,
                 itemName: itemName,
                 quantity: quantity,
@@ -22766,7 +23112,6 @@ class $$CropHarvestEventDetailsTableTableManager
               ({
                 Value<int> id = const Value.absent(),
                 required int gameEventId,
-                required String harvestType,
                 required String itemId,
                 required String itemName,
                 required int quantity,
@@ -22774,7 +23119,6 @@ class $$CropHarvestEventDetailsTableTableManager
               }) => CropHarvestEventDetailsCompanion.insert(
                 id: id,
                 gameEventId: gameEventId,
-                harvestType: harvestType,
                 itemId: itemId,
                 itemName: itemName,
                 quantity: quantity,
@@ -30107,6 +30451,252 @@ typedef $$NpcFriendshipChangedEventDetailsTableProcessedTableManager =
       NpcFriendshipChangedEventDetail,
       PrefetchHooks Function()
     >;
+typedef $$NpcHeartEventDetailsTableCreateCompanionBuilder =
+    NpcHeartEventDetailsCompanion Function({
+      Value<int> id,
+      required int gameEventId,
+      required String npcId,
+      required String npcName,
+      required int heartPoints,
+      required int heartLevelEvent,
+    });
+typedef $$NpcHeartEventDetailsTableUpdateCompanionBuilder =
+    NpcHeartEventDetailsCompanion Function({
+      Value<int> id,
+      Value<int> gameEventId,
+      Value<String> npcId,
+      Value<String> npcName,
+      Value<int> heartPoints,
+      Value<int> heartLevelEvent,
+    });
+
+class $$NpcHeartEventDetailsTableFilterComposer
+    extends Composer<_$LifeLogDatabase, $NpcHeartEventDetailsTable> {
+  $$NpcHeartEventDetailsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get gameEventId => $composableBuilder(
+    column: $table.gameEventId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get npcId => $composableBuilder(
+    column: $table.npcId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get npcName => $composableBuilder(
+    column: $table.npcName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get heartPoints => $composableBuilder(
+    column: $table.heartPoints,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get heartLevelEvent => $composableBuilder(
+    column: $table.heartLevelEvent,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$NpcHeartEventDetailsTableOrderingComposer
+    extends Composer<_$LifeLogDatabase, $NpcHeartEventDetailsTable> {
+  $$NpcHeartEventDetailsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get gameEventId => $composableBuilder(
+    column: $table.gameEventId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get npcId => $composableBuilder(
+    column: $table.npcId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get npcName => $composableBuilder(
+    column: $table.npcName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get heartPoints => $composableBuilder(
+    column: $table.heartPoints,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get heartLevelEvent => $composableBuilder(
+    column: $table.heartLevelEvent,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$NpcHeartEventDetailsTableAnnotationComposer
+    extends Composer<_$LifeLogDatabase, $NpcHeartEventDetailsTable> {
+  $$NpcHeartEventDetailsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get gameEventId => $composableBuilder(
+    column: $table.gameEventId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get npcId =>
+      $composableBuilder(column: $table.npcId, builder: (column) => column);
+
+  GeneratedColumn<String> get npcName =>
+      $composableBuilder(column: $table.npcName, builder: (column) => column);
+
+  GeneratedColumn<int> get heartPoints => $composableBuilder(
+    column: $table.heartPoints,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get heartLevelEvent => $composableBuilder(
+    column: $table.heartLevelEvent,
+    builder: (column) => column,
+  );
+}
+
+class $$NpcHeartEventDetailsTableTableManager
+    extends
+        RootTableManager<
+          _$LifeLogDatabase,
+          $NpcHeartEventDetailsTable,
+          NpcHeartEventDetail,
+          $$NpcHeartEventDetailsTableFilterComposer,
+          $$NpcHeartEventDetailsTableOrderingComposer,
+          $$NpcHeartEventDetailsTableAnnotationComposer,
+          $$NpcHeartEventDetailsTableCreateCompanionBuilder,
+          $$NpcHeartEventDetailsTableUpdateCompanionBuilder,
+          (
+            NpcHeartEventDetail,
+            BaseReferences<
+              _$LifeLogDatabase,
+              $NpcHeartEventDetailsTable,
+              NpcHeartEventDetail
+            >,
+          ),
+          NpcHeartEventDetail,
+          PrefetchHooks Function()
+        > {
+  $$NpcHeartEventDetailsTableTableManager(
+    _$LifeLogDatabase db,
+    $NpcHeartEventDetailsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$NpcHeartEventDetailsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$NpcHeartEventDetailsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$NpcHeartEventDetailsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> gameEventId = const Value.absent(),
+                Value<String> npcId = const Value.absent(),
+                Value<String> npcName = const Value.absent(),
+                Value<int> heartPoints = const Value.absent(),
+                Value<int> heartLevelEvent = const Value.absent(),
+              }) => NpcHeartEventDetailsCompanion(
+                id: id,
+                gameEventId: gameEventId,
+                npcId: npcId,
+                npcName: npcName,
+                heartPoints: heartPoints,
+                heartLevelEvent: heartLevelEvent,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int gameEventId,
+                required String npcId,
+                required String npcName,
+                required int heartPoints,
+                required int heartLevelEvent,
+              }) => NpcHeartEventDetailsCompanion.insert(
+                id: id,
+                gameEventId: gameEventId,
+                npcId: npcId,
+                npcName: npcName,
+                heartPoints: heartPoints,
+                heartLevelEvent: heartLevelEvent,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$NpcHeartEventDetailsTable, NpcHeartEventDetail>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$LifeLogDatabase,
+                    $NpcHeartEventDetailsTable,
+                    NpcHeartEventDetail
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$NpcHeartEventDetailsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LifeLogDatabase,
+      $NpcHeartEventDetailsTable,
+      NpcHeartEventDetail,
+      $$NpcHeartEventDetailsTableFilterComposer,
+      $$NpcHeartEventDetailsTableOrderingComposer,
+      $$NpcHeartEventDetailsTableAnnotationComposer,
+      $$NpcHeartEventDetailsTableCreateCompanionBuilder,
+      $$NpcHeartEventDetailsTableUpdateCompanionBuilder,
+      (
+        NpcHeartEventDetail,
+        BaseReferences<
+          _$LifeLogDatabase,
+          $NpcHeartEventDetailsTable,
+          NpcHeartEventDetail
+        >,
+      ),
+      NpcHeartEventDetail,
+      PrefetchHooks Function()
+    >;
 
 class $LifeLogDatabaseManager {
   final _$LifeLogDatabase _db;
@@ -30293,4 +30883,6 @@ class $LifeLogDatabaseManager {
         _db,
         _db.npcFriendshipChangedEventDetails,
       );
+  $$NpcHeartEventDetailsTableTableManager get npcHeartEventDetails =>
+      $$NpcHeartEventDetailsTableTableManager(_db, _db.npcHeartEventDetails);
 }

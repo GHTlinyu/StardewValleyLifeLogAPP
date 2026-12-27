@@ -39,12 +39,25 @@ class SeasonCropHarvestDetails extends SeasonEventDetails {
   const SeasonCropHarvestDetails({
     required this.itemName,
     required this.quantity,
-    required this.harvestType,
   });
 
   final String itemName;
   final int quantity;
-  final String harvestType;
+}
+
+/// NPC 红心事件中的单个 NPC 信息。
+class SeasonHeartEventNpc {
+  const SeasonHeartEventNpc({required this.npcName, required this.heartLevel});
+
+  final String npcName;
+  final int heartLevel;
+}
+
+/// NPC 红心事件详情（1:N，多 NPC 事件合并为一个详情对象）。
+class SeasonHeartEventDetails extends SeasonEventDetails {
+  const SeasonHeartEventDetails({required this.npcs});
+
+  final List<SeasonHeartEventNpc> npcs;
 }
 
 /// 钓鱼成功详情。

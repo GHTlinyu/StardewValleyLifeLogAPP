@@ -18,6 +18,7 @@ DailyActivityFeatures extractDailyActivityFeatures(List<DailyEvent> events) {
 
   int dialogueCount = 0;
   int giftCount = 0;
+  int heartEventCount = 0;
   int plantingCount = 0;
   int tillageCount = 0;
   int wateringCount = 0;
@@ -72,6 +73,8 @@ DailyActivityFeatures extractDailyActivityFeatures(List<DailyEvent> events) {
         if (details is NpcGiftDetails) {
           _addNpcName(interactedNpcNames, details.npcName);
         }
+      case 'npc_heart_event':
+        heartEventCount++;
       case 'crop_planting':
       case 'tree_planting':
       case 'grass_planting':
@@ -187,6 +190,7 @@ DailyActivityFeatures extractDailyActivityFeatures(List<DailyEvent> events) {
     interactedNpcNames: Set.unmodifiable(interactedNpcNames),
     dialogueCount: dialogueCount,
     giftCount: giftCount,
+    heartEventCount: heartEventCount,
     plantingCount: plantingCount,
     tillageCount: tillageCount,
     wateringCount: wateringCount,

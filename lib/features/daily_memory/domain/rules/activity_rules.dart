@@ -108,6 +108,10 @@ const List<EventActivityRule> eventActivityRules = <EventActivityRule>[
     category: DailyActivityCategory.social,
   ),
   EventActivityRule(
+    eventType: 'npc_heart_event',
+    category: DailyActivityCategory.social,
+  ),
+  EventActivityRule(
     eventType: 'npc_friendship_changed',
     category: DailyActivityCategory.social,
     countsAsActivity: false,

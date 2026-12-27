@@ -10,6 +10,7 @@ enum TimelineGroup {
   artisanGoods,
   mining,
   villagerTalk,
+  heartEvent,
   shopping,
   selling,
   exploration,

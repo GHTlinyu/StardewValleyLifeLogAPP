@@ -1879,4 +1879,53 @@ class AppLocalizationsZh extends AppLocalizations {
   String seasonNpcNegativeChange(int points) {
     return '-$points 好感度';
   }
+
+  @override
+  String get eventTypeNpcHeartEvent => 'NPC 红心事件';
+
+  @override
+  String get timelineGroupHeartEvent => '红心事件';
+
+  @override
+  String heartEventNpcLabel(String name, int level) {
+    return '$name（$level 心）';
+  }
+
+  @override
+  String heartEventSingle(String name, int level) {
+    return '与$name经历了 $level 心事件';
+  }
+
+  @override
+  String heartEventMulti(String names) {
+    return '红心事件：$names';
+  }
+
+  @override
+  String heartEventFallback(int count) {
+    return '记录了 $count 次红心事件';
+  }
+
+  @override
+  String dailyMemoryDetailHeartEvent(int count) {
+    return '经历了 $count 次红心事件。';
+  }
+
+  @override
+  String get seasonMetricHeartEvents => '红心事件';
+
+  @override
+  String seasonClauseHeartEvents(int count) {
+    return '经历了 $count 次红心事件';
+  }
+
+  @override
+  String seasonHighlightFirstHeartEvent(String name, int level) {
+    return '第一次触发红心事件：与$name经历了 $level 心事件';
+  }
+
+  @override
+  String seasonHighlightFirstHeartEventMulti(String names) {
+    return '第一次触发红心事件：$names';
+  }
 }

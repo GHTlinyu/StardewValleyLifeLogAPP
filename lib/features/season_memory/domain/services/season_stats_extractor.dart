@@ -64,6 +64,7 @@ SeasonStatsResult extractSeasonStats(List<SeasonEvent> events) {
 
   int dialogueCount = 0;
   int giftCount = 0;
+  int heartEventCount = 0;
   int friendshipGainTotal = 0;
   int friendshipLossTotal = 0;
 
@@ -184,6 +185,8 @@ SeasonStatsResult extractSeasonStats(List<SeasonEvent> events) {
             );
           }
         }
+      case 'npc_heart_event':
+        heartEventCount++;
       case 'item_purchased':
         purchaseCount++;
         if (details is SeasonItemFlowDetails) {
@@ -252,6 +255,7 @@ SeasonStatsResult extractSeasonStats(List<SeasonEvent> events) {
   final SeasonSocialStats social = SeasonSocialStats(
     dialogueCount: dialogueCount,
     giftCount: giftCount,
+    heartEventCount: heartEventCount,
     friendshipGainTotal: friendshipGainTotal,
     friendshipLossTotal: friendshipLossTotal,
   );

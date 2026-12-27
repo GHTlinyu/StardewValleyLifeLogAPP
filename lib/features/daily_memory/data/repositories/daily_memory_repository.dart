@@ -74,6 +74,7 @@ class DailyMemoryRepository {
     final Map<int, DailyEventDetails> details = <int, DailyEventDetails>{};
 
     await _loadNpcDetails(idsByType, details);
+    await _loadNpcHeartEventDetails(idsByType, details);
     await _loadItemFlowDetails(idsByType, details);
     await _loadTrashSearchDetails(idsByType, details);
     await _loadItemQuantityDetailsList(idsByType, details);
@@ -132,6 +133,44 @@ class DailyMemoryRepository {
           changeReason: row.changeReason,
         );
       }
+    }
+  }
+
+  Future<void> _loadNpcHeartEventDetails(
+    Map<String, List<int>> idsByType,
+    Map<int, DailyEventDetails> details,
+  ) async {
+    final List<int>? ids = idsByType['npc_heart_event'];
+    if (ids == null) {
+      return;
+    }
+    final List<NpcHeartEventDetail> rows =
+        await (_database.select(
+            _database.npcHeartEventDetails,
+          )..where((t) => t.gameEventId.isIn(ids))).get()
+          ..sort((NpcHeartEventDetail a, NpcHeartEventDetail b) {
+            return a.id.compareTo(b.id);
+          });
+    final Map<int, List<NpcHeartEventNpc>> grouped =
+        <int, List<NpcHeartEventNpc>>{};
+    for (final NpcHeartEventDetail row in rows) {
+      final String displayName = row.npcName.trim();
+      final String npcName = displayName.isNotEmpty
+          ? displayName
+          : row.npcId.trim();
+      if (npcName.isEmpty) {
+        continue;
+      }
+      grouped
+          .putIfAbsent(row.gameEventId, () => <NpcHeartEventNpc>[])
+          .add(
+            NpcHeartEventNpc(npcName: npcName, heartLevel: row.heartLevelEvent),
+          );
+    }
+    for (final MapEntry<int, List<NpcHeartEventNpc>> entry in grouped.entries) {
+      details[entry.key] = NpcHeartEventDetails(
+        npcs: List.unmodifiable(entry.value),
+      );
     }
   }
 
