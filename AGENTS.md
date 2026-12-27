@@ -8,7 +8,7 @@
 - **形态**：Flutter 移动端应用，目标平台为 Android 与 iOS
 - **标识**：Dart 包名 `stardew_valley_life_log_app`；Android `applicationId` / `namespace` 为 `com.stardewvalleylifelog.stardewvalleylifelogapp`，iOS Bundle ID 为 `com.stardewvalleylifelog.stardewvalleylifelogapp`
 
-开始前请先阅读docs/ARCHITECTURE.md理解项目结构
+开始前请先阅读docs/architecture.md理解项目结构
 
 ## 技术栈
 
@@ -50,6 +50,7 @@
 
 - Dart 代码遵循 `analysis_options.yaml` 中的 `flutter_lints` 规则与 `fvm dart format` 输出；不要无故禁用 lint（确需禁用时在代码中注释说明原因）。
 - 代码标识符与提交信息使用英文。
+- Git 提交：代码修改完成后不要自行`git add`或者`git commit`。
 - 使用 `flutter_riverpod` 的状态管理文件统一以 `_provider.dart` 结尾命名（如 `theme_mode_provider.dart`），文件内定义对应的 `xxxProvider` 及 Notifier/Controller。
 - 测试目录采用与 `lib/` 镜像的结构：`lib/<path>/<name>.dart` 对应 `test/<path>/<name>_test.dart`。
 - 本地持久化使用 Drift：`lib/core/storage/` 分为 `local_database/`（应用本地数据库）与 `life_log_database/`（上传的 `life_log.db` 只读数据库），模块说明见 `lib/core/storage/README.md`。
@@ -91,5 +92,6 @@
 
 ## 相关文档
 
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)：项目架构、路由、状态管理、目录结构与分层说明。
+- [docs/architecture.md](docs/architecture.md)：项目架构、路由、状态管理、目录结构与分层说明。
+- [docs/state-management.md](docs/state-management.md)：状态管理约定与当前实现说明。
 - [docs/troubleshooting.md](docs/troubleshooting.md)：开发故障现象与原因记录。

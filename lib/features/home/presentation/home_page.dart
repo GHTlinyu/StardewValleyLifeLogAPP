@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:stardew_valley_life_log_app/features/home/presentation/life_log_localization.dart';
 import 'package:stardew_valley_life_log_app/features/home/presentation/providers/life_log_controller_provider.dart';
 import 'package:stardew_valley_life_log_app/features/home/presentation/widgets/life_log_save_card.dart';
+import 'package:stardew_valley_life_log_app/features/home/utils/life_log_localization.dart';
 import 'package:stardew_valley_life_log_app/l10n/app_localizations.dart';
 
 /// 首页：展示导入的 `life_log.db` 中的存档列表。

@@ -28,18 +28,11 @@
 
 ## 状态管理（Riverpod）
 
-- 方案：`flutter_riverpod`。
-- 入口：`lib/main.dart` 使用 `ProviderScope` 包裹 `App`。
-- 约定：
-  - 共享状态使用 `NotifierProvider` + `Notifier` 或 `AsyncNotifierProvider` + `AsyncNotifier` 定义在所属模块目录；
-  - Riverpod 状态管理文件统一以 `_provider.dart` 结尾命名（如 `theme_mode_provider.dart`、`life_log_controller_provider.dart`）；
-  - Widget 使用 `ConsumerWidget`（或 `Consumer`）获取 `WidgetRef`，通过 `ref.watch` 读取状态、`ref.read(provider.notifier)` 调用方法修改状态；
-  - 状态类命名使用 `XxxNotifier` / `XxxController`，Provider 使用 `xxxProvider`。
-- 当前实现：
-  - **主题模式**：`lib/app/theme/theme_mode_provider.dart`（`themeModeProvider`）、`app_theme.dart`；切换入口位于用户模块 `lib/features/user/presentation/widgets/theme_mode_selector.dart`；
-  - **语言状态**：`lib/app/localization/locale_provider.dart`（`localeProvider`，默认中文 `zh`，支持简体中文 / English 切换）；切换入口位于用户模块 `lib/features/user/presentation/widgets/language_selector.dart`；
-  - **首页日志**：`lib/features/home/presentation/providers/life_log_controller_provider.dart` 中的 `lifeLogControllerProvider`（`AsyncNotifierProvider<LifeLogController, LifeLogHomeState>`），负责导入文件、打开只读数据库、加载日志与错误状态。
-- 测试：单元测试使用 `ProviderContainer`；Widget 测试使用 `ProviderScope` 或 `UncontrolledProviderScope` 提供作用域。
+详细约定与实现见 [state-management.md](state-management.md)。
+
+- 主题模式：`themeModeProvider`（`lib/app/theme/theme_mode_provider.dart`）
+- 语言状态：`localeProvider`（`lib/app/localization/locale_provider.dart`）
+- 首页日志：`lifeLogControllerProvider`（`lib/features/home/presentation/providers/life_log_controller_provider.dart`）
 
 ## 游戏日志（life_log.db）
 
@@ -54,6 +47,7 @@
   2. `LifeLogFileValidator` 校验：SQLite 可只读打开且包含 `game_events` 表。
   3. `LifeLogImportService` 先复制到应用私有目录临时文件并再次校验，成功后替换为 `<应用文档目录>/life_log.db`；再次导入直接覆盖。
   4. 不保存导入元信息，仅根据应用私有目录中该文件是否存在判断是否已导入。
+- 首页数据访问：`lib/features/home/data/repositories/life_log_home_repository.dart` 的 `LifeLogHomeRepository.loadSaveIds()` 查询 `game_events`，返回去重且按最近事件时间倒序排列的 `save_id` 列表。
 - 已知约束：文件校验仅要求 SQLite 可只读打开且包含 `game_events` 表；若 Mod 后续变更表结构需同步更新 `tables/`、`life_log_database.dart` 并执行 `fvm dart run build_runner build`。
 
 ## 本地化
@@ -129,7 +123,7 @@ lib/
 └── features/
     ├── home/
     │   ├── data/
-    │   │   ├── repositories/life_log_repository.dart
+    │   │   ├── repositories/life_log_home_repository.dart
     │   │   └── services/              # life_log.db 上传/导入与校验服务
     │   │       ├── life_log_file_validator.dart
     │   │       ├── life_log_import_service.dart
@@ -141,11 +135,11 @@ lib/
     │   │   └── errors/life_log_exception.dart
     │   ├── presentation/
     │   │   ├── home_page.dart
-    │   │   ├── life_log_localization.dart
     │   │   ├── providers/life_log_controller_provider.dart
     │   │   └── widgets/life_log_save_card.dart
-    │   └── utils/                     # 文件选择工具
-    │       └── life_log_file_picker.dart
+    │   └── utils/                     # 文件选择与错误提示工具
+    │       ├── life_log_file_picker.dart
+    │       └── life_log_localization.dart
     └── user/
         └── presentation/
             ├── user_page.dart
