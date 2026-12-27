@@ -1,0 +1,60 @@
+name: stardew_valley_life_log_app
+description: "A Stardew Valley life log app."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  # Flutter 版本由 .fvmrc 固定为 3.47.9，对应的 Dart SDK 为 3.13.7。
+  # 上限锁到 <3.14.0，避免 Dart/Flutter 被“顺手”升级；
+  # 如需升级，请先明确修改 .fvmrc，再同步调整此约束并重新 pub get。
+  sdk: '>=3.13.7 <3.14.0'
+
+# 依赖选型约定：
+#   1. 优先选择官方（flutter.dev / dart.dev）或社区成熟、维护活跃的包；
+#      新增前在 pub.dev 评估最近发布时间、维护者数量与活跃度、使用量/点赞、
+#      issue 响应情况及是否支持当前稳定的 Flutter/Dart 版本。
+#   2. 避免引入长期不更新、单人维护、缺少测试或来源不明的包。
+#   3. 所有解析结果由 pubspec.lock 锁定并提交到 git（不要忽略 pubspec.lock）；
+#      日常使用 `fvm flutter pub get` 安装锁定版本，不要随意运行
+#      `flutter pub upgrade` 改变已锁定的版本。
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Cupertino 风格图标字体（Flutter 官方维护）
+  cupertino_icons: ^1.0.8
+  go_router: ^18.2.1
+  flutter_riverpod: ^3.5.0
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.3
+  drift: ^2.36.0
+  drift_flutter: ^0.3.1
+  sqlite3: ^3.9.4
+  file_picker: ^13.6.3
+  path_provider: ^2.1.7
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # Flutter 官方推荐的 lint 规则集（flutter.dev 维护）
+  flutter_lints: ^6.0.0
+
+  # Drift 代码生成（与 drift 2.36.0 配套）
+  drift_dev: ^2.36.0
+  build_runner: ^2.17.2
+
+flutter:
+  generate: true
+  uses-material-design: true
+
+  # 资源与字体在需要时再开启：
+  assets:
+    - assets/images/
+    - assets/icons/
+  #
+  # fonts:
+  #   - family: ...
+  #     fonts:
+  #       - asset: ...
