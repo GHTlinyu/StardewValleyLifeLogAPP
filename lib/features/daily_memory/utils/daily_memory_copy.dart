@@ -104,6 +104,7 @@ class DailyMemoryCopy {
       DailyActivityCategory.exploration => l10n.activityOverviewExploration,
       DailyActivityCategory.growth => l10n.activityOverviewGrowth,
       DailyActivityCategory.crafting => l10n.activityOverviewCrafting,
+      DailyActivityCategory.leisure => l10n.activityOverviewLeisure,
     };
   }
 
@@ -116,6 +117,7 @@ class DailyMemoryCopy {
       DailyActivityCategory.exploration => l10n.activitySecondaryExploration,
       DailyActivityCategory.growth => l10n.activitySecondaryGrowth,
       DailyActivityCategory.crafting => l10n.activitySecondaryCrafting,
+      DailyActivityCategory.leisure => l10n.activitySecondaryLeisure,
     };
   }
 
@@ -182,10 +184,10 @@ class DailyMemoryCopy {
         final String? heartText = f.heartEventCount > 0
             ? l10n.dailyMemoryDetailHeartEvent(f.heartEventCount)
             : null;
-        if (base == null) {
-          return heartText;
-        }
-        return heartText == null ? base : '$base$heartText';
+        final String? phoneText = f.phoneCallCount > 0
+            ? l10n.dailyMemoryDetailPhoneCall(f.phoneCallCount)
+            : null;
+        return <String?>[base, heartText, phoneText].whereType<String>().join();
 
       case DailyActivityCategory.commerce:
         final List<String> clauses = <String>[
@@ -235,6 +237,19 @@ class DailyMemoryCopy {
           if (f.cookedCount > 0) l10n.dailyMemoryCookingClause(f.cookedCount),
         ];
         return clauses.isEmpty ? null : _sentence(clauses);
+
+      case DailyActivityCategory.leisure:
+        final List<String> clauses = <String>[
+          if (f.outfitChangeCount > 0)
+            l10n.dailyMemoryLeisureOutfitClause(f.outfitChangeCount),
+          if (f.tvWatchedCount > 0)
+            l10n.dailyMemoryLeisureTvClause(f.tvWatchedCount),
+          if (f.homeDecorationCount > 0)
+            l10n.dailyMemoryLeisureHomeDecorationClause(f.homeDecorationCount),
+          if (f.calendarViewedCount > 0)
+            l10n.dailyMemoryLeisureCalendarClause(f.calendarViewedCount),
+        ];
+        return clauses.isEmpty ? null : _sentence(clauses);
     }
   }
 
@@ -249,6 +264,11 @@ class DailyMemoryCopy {
       TimelineGroup.mining => l10n.timelineGroupMining,
       TimelineGroup.villagerTalk => l10n.timelineGroupVillagerTalk,
       TimelineGroup.heartEvent => l10n.timelineGroupHeartEvent,
+      TimelineGroup.outfitChange => l10n.timelineGroupOutfitChange,
+      TimelineGroup.tvWatching => l10n.timelineGroupTvWatching,
+      TimelineGroup.homeDecoration => l10n.timelineGroupHomeDecoration,
+      TimelineGroup.phoneCall => l10n.timelineGroupPhoneCall,
+      TimelineGroup.calendarViewing => l10n.timelineGroupCalendarViewing,
       TimelineGroup.shopping => l10n.timelineGroupShopping,
       TimelineGroup.selling => l10n.timelineGroupSelling,
       TimelineGroup.exploration => l10n.timelineGroupExploration,
@@ -381,6 +401,25 @@ class DailyMemoryCopy {
           fallbackCount: events.length,
           sentence: true,
         );
+
+      case TimelineGroup.outfitChange:
+        return _sentence(<String>[
+          l10n.dailyMemoryLeisureOutfitClause(events.length),
+        ]);
+
+      case TimelineGroup.tvWatching:
+        return _tvWatchingDescription(events);
+
+      case TimelineGroup.homeDecoration:
+        return _homeDecorationDescription(events);
+
+      case TimelineGroup.phoneCall:
+        return _phoneCallDescription(events);
+
+      case TimelineGroup.calendarViewing:
+        return _sentence(<String>[
+          l10n.dailyMemoryLeisureCalendarClause(events.length),
+        ]);
 
       case TimelineGroup.shopping:
         final int gold = _sumItemFlowGold(events);
@@ -627,6 +666,137 @@ class DailyMemoryCopy {
     return sentence
         ? _capitalizeFirst('$text${l10n.dailyMemoryClauseTerminator}')
         : _capitalizeFirst(text);
+  }
+
+  String _tvWatchingDescription(List<DailyEvent> events) {
+    final Set<String> programs = <String>{};
+    for (final DailyEvent event in events) {
+      final DailyEventDetails? details = event.details;
+      if (details is TvWatchedDetails) {
+        final String name = _tvProgramName(details);
+        if (name.isNotEmpty) {
+          programs.add(name);
+        }
+      }
+    }
+    if (programs.isEmpty) {
+      return _sentence(<String>[
+        l10n.dailyMemoryLeisureTvClause(events.length),
+      ]);
+    }
+    final String text = l10n.dailyMemoryTimelineTvWithPrograms(
+      events.length,
+      programs.join(l10n.dailyMemoryClauseSeparator),
+    );
+    return _capitalizeFirst('$text${l10n.dailyMemoryClauseTerminator}');
+  }
+
+  String _homeDecorationDescription(List<DailyEvent> events) {
+    final Set<String> items = <String>{};
+    for (final DailyEvent event in events) {
+      final DailyEventDetails? details = event.details;
+      if (details is HomeDecorationDetails) {
+        final String name = details.itemName.trim();
+        if (name.isNotEmpty) {
+          items.add(name);
+        }
+      }
+    }
+    if (items.isEmpty) {
+      return _sentence(<String>[
+        l10n.dailyMemoryLeisureHomeDecorationClause(events.length),
+      ]);
+    }
+    final String text = l10n.dailyMemoryTimelineHomeDecorationWithItems(
+      events.length,
+      items.join(l10n.dailyMemoryClauseSeparator),
+    );
+    return _capitalizeFirst('$text${l10n.dailyMemoryClauseTerminator}');
+  }
+
+  String _phoneCallDescription(List<DailyEvent> events) {
+    final List<String> fragments = <String>[];
+    for (final DailyEvent event in events) {
+      final DailyEventDetails? details = event.details;
+      if (details is! PhoneCallDetails) {
+        continue;
+      }
+      final String action = _phoneActionName(details);
+      if (action.isEmpty) {
+        continue;
+      }
+      final String npc = details.npcName?.trim() ?? '';
+      final bool outgoing = event.category == 'outgoing';
+      final String fragment;
+      if (outgoing) {
+        fragment = npc.isEmpty
+            ? l10n.dailyMemoryPhoneCallOutgoing(action)
+            : l10n.dailyMemoryPhoneCallOutgoingNpc(npc, action);
+      } else {
+        fragment = npc.isEmpty
+            ? l10n.dailyMemoryPhoneCallIncoming(action)
+            : l10n.dailyMemoryPhoneCallIncomingNpc(npc, action);
+      }
+      fragments.add(fragment);
+    }
+    if (fragments.isEmpty) {
+      return _capitalizeFirst(l10n.dailyMemoryDetailPhoneCall(events.length));
+    }
+    final String text;
+    if (fragments.length == 1 && events.length == 1) {
+      text = fragments.first;
+    } else {
+      text = l10n.dailyMemoryPhoneCallSummary(
+        events.length,
+        fragments.join(l10n.dailyMemoryPhoneCallDetailSeparator),
+      );
+    }
+    return _capitalizeFirst('$text${l10n.dailyMemoryClauseTerminator}');
+  }
+
+  String _tvProgramName(TvWatchedDetails details) {
+    final String? localized = switch (details.programId) {
+      'weather' => l10n.tvProgramWeather,
+      'fortune' => l10n.tvProgramFortune,
+      'livin_off_the_land' => l10n.tvProgramLivinOffTheLand,
+      'queen_of_sauce' => l10n.tvProgramQueenOfSauce,
+      'fishing' => l10n.tvProgramFishing,
+      'cursed_doll' => l10n.tvProgramCursedDoll,
+      'green_rain' => l10n.tvProgramGreenRain,
+      _ => null,
+    };
+    if (localized != null) {
+      return localized;
+    }
+    final String fallback = details.programName.trim();
+    return fallback.isEmpty ? details.programId.trim() : fallback;
+  }
+
+  String _phoneActionName(PhoneCallDetails details) {
+    final String? localized = switch (details.actionId) {
+      'Carpenter_ShopStock' ||
+      'SeedShop_CheckSeedStock' => l10n.phoneActionCheckShopStock,
+      'Carpenter_HouseCost' => l10n.phoneActionHouseUpgradeCost,
+      'Carpenter_BuildingCost' => l10n.phoneActionBuildingUpgradeCost,
+      'Blacksmith_UpgradeCost' => l10n.phoneActionToolUpgradeCost,
+      'AnimalShop_CheckAnimalPrices' => l10n.phoneActionAnimalPrices,
+      'Saloon' => l10n.phoneActionSaloon,
+      'AdventureGuild' => l10n.phoneActionAdventureGuild,
+      '0' => l10n.phoneActionIncoming0,
+      '1' => l10n.phoneActionIncoming1,
+      '2' => l10n.phoneActionIncoming2,
+      '3' => l10n.phoneActionIncoming3,
+      '4' => l10n.phoneActionIncoming4,
+      '5' => l10n.phoneActionIncoming5,
+      '6' => l10n.phoneActionIncoming6,
+      '7' => l10n.phoneActionIncoming7,
+      _ => null,
+    };
+    if (localized != null) {
+      return localized;
+    }
+    final String fallback = details.actionName.trim();
+    return fallback.isEmpty ? details.actionId.trim() : fallback;
   }
 
   String _milestoneText(MilestoneHighlight highlight) {

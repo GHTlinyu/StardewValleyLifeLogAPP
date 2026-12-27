@@ -1928,4 +1928,212 @@ class AppLocalizationsZh extends AppLocalizations {
   String seasonHighlightFirstHeartEventMulti(String names) {
     return '第一次触发红心事件：$names';
   }
+
+  @override
+  String get eventTypePlayerOutfitChanged => '玩家穿搭';
+
+  @override
+  String get eventTypeTvWatched => '看电视';
+
+  @override
+  String get eventTypeHomeDecoration => '装修';
+
+  @override
+  String get eventTypePhoneCall => '通电话';
+
+  @override
+  String get eventTypeCalendarViewed => '看日历';
+
+  @override
+  String get activityOverviewLeisure => '今天享受了悠闲时光';
+
+  @override
+  String get activitySecondaryLeisure => '休闲生活';
+
+  @override
+  String dailyMemoryLeisureOutfitClause(int count) {
+    return '更换穿搭 $count 次';
+  }
+
+  @override
+  String dailyMemoryLeisureTvClause(int count) {
+    return '观看电视 $count 次';
+  }
+
+  @override
+  String dailyMemoryLeisureHomeDecorationClause(int count) {
+    return '布置家居 $count 次';
+  }
+
+  @override
+  String dailyMemoryLeisureCalendarClause(int count) {
+    return '查看日历 $count 次';
+  }
+
+  @override
+  String dailyMemoryDetailPhoneCall(int count) {
+    return '通话 $count 次。';
+  }
+
+  @override
+  String get timelineGroupOutfitChange => '更换穿搭';
+
+  @override
+  String get timelineGroupTvWatching => '观看电视';
+
+  @override
+  String get timelineGroupHomeDecoration => '布置家居';
+
+  @override
+  String get timelineGroupPhoneCall => '通电话';
+
+  @override
+  String get timelineGroupCalendarViewing => '查看日历';
+
+  @override
+  String dailyMemoryTimelineTvWithPrograms(int count, String programs) {
+    return '观看电视 $count 次：$programs';
+  }
+
+  @override
+  String dailyMemoryTimelineHomeDecorationWithItems(int count, String items) {
+    return '布置家居 $count 次：$items';
+  }
+
+  @override
+  String dailyMemoryPhoneCallOutgoingNpc(String npc, String action) {
+    return '外拨给$npc：$action';
+  }
+
+  @override
+  String dailyMemoryPhoneCallOutgoing(String action) {
+    return '外拨：$action';
+  }
+
+  @override
+  String dailyMemoryPhoneCallIncomingNpc(String npc, String action) {
+    return '接到$npc的来电：$action';
+  }
+
+  @override
+  String dailyMemoryPhoneCallIncoming(String action) {
+    return '接到来电：$action';
+  }
+
+  @override
+  String dailyMemoryPhoneCallSummary(int count, String details) {
+    return '通话 $count 次：$details';
+  }
+
+  @override
+  String get dailyMemoryPhoneCallDetailSeparator => '；';
+
+  @override
+  String get tvProgramWeather => '天气预报';
+
+  @override
+  String get tvProgramFortune => '运势占卜';
+
+  @override
+  String get tvProgramLivinOffTheLand => '离地生活';
+
+  @override
+  String get tvProgramQueenOfSauce => '酱料女皇';
+
+  @override
+  String get tvProgramFishing => '钓鱼频道';
+
+  @override
+  String get tvProgramCursedDoll => '???';
+
+  @override
+  String get tvProgramGreenRain => '绿雨雪花屏';
+
+  @override
+  String get phoneActionCheckShopStock => '查看商店库存';
+
+  @override
+  String get phoneActionHouseUpgradeCost => '查看房屋升级费用';
+
+  @override
+  String get phoneActionBuildingUpgradeCost => '查看建筑升级费用';
+
+  @override
+  String get phoneActionToolUpgradeCost => '查看工具升级费用';
+
+  @override
+  String get phoneActionAnimalPrices => '查看家畜价格';
+
+  @override
+  String get phoneActionSaloon => '询问营业与今日菜品';
+
+  @override
+  String get phoneActionAdventureGuild => '找回矿洞丢失物品';
+
+  @override
+  String get phoneActionIncoming0 => '询问农场有没有猪';
+
+  @override
+  String get phoneActionIncoming1 => '关心农场近况';
+
+  @override
+  String get phoneActionIncoming2 => '感谢光顾并宣传商店';
+
+  @override
+  String get phoneActionIncoming3 => '听不懂的预录留言';
+
+  @override
+  String get phoneActionIncoming4 => '感谢酱料';
+
+  @override
+  String get phoneActionIncoming5 => '推销帽子';
+
+  @override
+  String get phoneActionIncoming6 => '诡异低语';
+
+  @override
+  String get phoneActionIncoming7 => 'Joja 退款骗局';
+
+  @override
+  String get seasonDomainLeisure => '休闲生活';
+
+  @override
+  String get seasonMetricOutfitChanges => '更换穿搭';
+
+  @override
+  String get seasonMetricTvWatched => '观看电视';
+
+  @override
+  String get seasonMetricHomeDecorations => '布置家居';
+
+  @override
+  String get seasonMetricCalendarViewed => '查看日历';
+
+  @override
+  String get seasonMetricPhoneCalls => '通话';
+
+  @override
+  String seasonClausePhoneCalls(int count) {
+    return '通话 $count 次';
+  }
+
+  @override
+  String seasonClauseOutfitChanges(int count) {
+    return '更换穿搭 $count 次';
+  }
+
+  @override
+  String seasonClauseTvWatched(int count) {
+    return '观看电视 $count 次';
+  }
+
+  @override
+  String seasonClauseHomeDecorations(int count) {
+    return '布置家居 $count 次';
+  }
+
+  @override
+  String seasonClauseCalendarViewed(int count) {
+    return '查看日历 $count 次';
+  }
 }

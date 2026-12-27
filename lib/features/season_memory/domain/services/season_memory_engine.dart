@@ -34,6 +34,7 @@ class SeasonMemoryEngine {
       economy: stats.economy,
       exploration: stats.exploration,
       growth: stats.growth,
+      leisure: stats.leisure,
       npcReview: stats.npcReview,
       rankedDomains: stats.rankedDomains,
       primaryDomain: stats.primaryDomain,

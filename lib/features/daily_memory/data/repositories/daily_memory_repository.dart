@@ -75,6 +75,9 @@ class DailyMemoryRepository {
 
     await _loadNpcDetails(idsByType, details);
     await _loadNpcHeartEventDetails(idsByType, details);
+    await _loadTvWatchedDetails(idsByType, details);
+    await _loadHomeDecorationDetails(idsByType, details);
+    await _loadPhoneCallDetails(idsByType, details);
     await _loadItemFlowDetails(idsByType, details);
     await _loadTrashSearchDetails(idsByType, details);
     await _loadItemQuantityDetailsList(idsByType, details);
@@ -170,6 +173,61 @@ class DailyMemoryRepository {
     for (final MapEntry<int, List<NpcHeartEventNpc>> entry in grouped.entries) {
       details[entry.key] = NpcHeartEventDetails(
         npcs: List.unmodifiable(entry.value),
+      );
+    }
+  }
+
+  Future<void> _loadTvWatchedDetails(
+    Map<String, List<int>> idsByType,
+    Map<int, DailyEventDetails> details,
+  ) async {
+    final List<int>? ids = idsByType['tv_watched'];
+    if (ids == null) {
+      return;
+    }
+    final rows = await (_database.select(
+      _database.tvWatchedEventDetails,
+    )..where((t) => t.gameEventId.isIn(ids))).get();
+    for (final row in rows) {
+      details[row.gameEventId] = TvWatchedDetails(
+        programId: row.programId,
+        programName: row.programName,
+      );
+    }
+  }
+
+  Future<void> _loadHomeDecorationDetails(
+    Map<String, List<int>> idsByType,
+    Map<int, DailyEventDetails> details,
+  ) async {
+    final List<int>? ids = idsByType['home_decoration'];
+    if (ids == null) {
+      return;
+    }
+    final rows = await (_database.select(
+      _database.homeDecorationEventDetails,
+    )..where((t) => t.gameEventId.isIn(ids))).get();
+    for (final row in rows) {
+      details[row.gameEventId] = HomeDecorationDetails(itemName: row.itemName);
+    }
+  }
+
+  Future<void> _loadPhoneCallDetails(
+    Map<String, List<int>> idsByType,
+    Map<int, DailyEventDetails> details,
+  ) async {
+    final List<int>? ids = idsByType['phone_call'];
+    if (ids == null) {
+      return;
+    }
+    final rows = await (_database.select(
+      _database.phoneCallEventDetails,
+    )..where((t) => t.gameEventId.isIn(ids))).get();
+    for (final row in rows) {
+      details[row.gameEventId] = PhoneCallDetails(
+        npcName: row.npcName,
+        actionId: row.actionId,
+        actionName: row.actionName,
       );
     }
   }

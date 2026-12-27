@@ -49,6 +49,11 @@ DailyActivityFeatures extractDailyActivityFeatures(List<DailyEvent> events) {
   int craftedCount = 0;
   int cookedCount = 0;
   int faintedCount = 0;
+  int outfitChangeCount = 0;
+  int tvWatchedCount = 0;
+  int homeDecorationCount = 0;
+  int calendarViewedCount = 0;
+  int phoneCallCount = 0;
 
   for (final DailyEvent event in events) {
     final EventActivityRule? activityRule = matchActivityRule(event);
@@ -151,6 +156,16 @@ DailyActivityFeatures extractDailyActivityFeatures(List<DailyEvent> events) {
         cookedCount++;
       case 'player_fainted':
         faintedCount++;
+      case 'player_outfit_changed':
+        outfitChangeCount++;
+      case 'tv_watched':
+        tvWatchedCount++;
+      case 'home_decoration':
+        homeDecorationCount++;
+      case 'calendar_viewed':
+        calendarViewedCount++;
+      case 'phone_call':
+        phoneCallCount++;
     }
   }
 
@@ -221,6 +236,11 @@ DailyActivityFeatures extractDailyActivityFeatures(List<DailyEvent> events) {
     craftedCount: craftedCount,
     cookedCount: cookedCount,
     faintedCount: faintedCount,
+    outfitChangeCount: outfitChangeCount,
+    tvWatchedCount: tvWatchedCount,
+    homeDecorationCount: homeDecorationCount,
+    calendarViewedCount: calendarViewedCount,
+    phoneCallCount: phoneCallCount,
   );
 }
 

@@ -264,6 +264,9 @@ class SeasonMemoryCopy {
         if (s.heartEventCount > 0) {
           clauses.add(l10n.seasonClauseHeartEvents(s.heartEventCount));
         }
+        if (s.phoneCallCount > 0) {
+          clauses.add(l10n.seasonClausePhoneCalls(s.phoneCallCount));
+        }
         if (clauses.isEmpty) {
           return null;
         }
@@ -327,6 +330,23 @@ class SeasonMemoryCopy {
           ]);
         }
         return _sentence(clauses);
+
+      case SeasonLifeDomain.leisure:
+        final SeasonLeisureStats l = report.leisure;
+        final List<String> clauses = <String>[
+          if (l.outfitChangeCount > 0)
+            l10n.seasonClauseOutfitChanges(l.outfitChangeCount),
+          if (l.tvWatchedCount > 0)
+            l10n.seasonClauseTvWatched(l.tvWatchedCount),
+          if (l.homeDecorationCount > 0)
+            l10n.seasonClauseHomeDecorations(l.homeDecorationCount),
+          if (l.calendarViewedCount > 0)
+            l10n.seasonClauseCalendarViewed(l.calendarViewedCount),
+        ];
+        if (clauses.isEmpty) {
+          return null;
+        }
+        return _sentence(clauses);
     }
   }
 
@@ -341,6 +361,7 @@ class SeasonMemoryCopy {
       SeasonLifeDomain.economy => _economyMetrics(report.economy),
       SeasonLifeDomain.exploration => _explorationMetrics(report.exploration),
       SeasonLifeDomain.growth => _growthMetrics(report.growth),
+      SeasonLifeDomain.leisure => _leisureMetrics(report.leisure),
     };
     return SeasonDomainCopy(
       domain: domain,
@@ -491,6 +512,14 @@ class SeasonMemoryCopy {
         SeasonMetricCopy(
           label: l10n.seasonMetricHeartEvents,
           value: l10n.seasonValueTimes(s.heartEventCount),
+        ),
+      );
+    }
+    if (s.phoneCallCount > 0) {
+      metrics.add(
+        SeasonMetricCopy(
+          label: l10n.seasonMetricPhoneCalls,
+          value: l10n.seasonValueTimes(s.phoneCallCount),
         ),
       );
     }
@@ -648,6 +677,43 @@ class SeasonMemoryCopy {
     return metrics;
   }
 
+  List<SeasonMetricCopy> _leisureMetrics(SeasonLeisureStats l) {
+    final List<SeasonMetricCopy> metrics = <SeasonMetricCopy>[];
+    if (l.outfitChangeCount > 0) {
+      metrics.add(
+        SeasonMetricCopy(
+          label: l10n.seasonMetricOutfitChanges,
+          value: l10n.seasonValueTimes(l.outfitChangeCount),
+        ),
+      );
+    }
+    if (l.tvWatchedCount > 0) {
+      metrics.add(
+        SeasonMetricCopy(
+          label: l10n.seasonMetricTvWatched,
+          value: l10n.seasonValueTimes(l.tvWatchedCount),
+        ),
+      );
+    }
+    if (l.homeDecorationCount > 0) {
+      metrics.add(
+        SeasonMetricCopy(
+          label: l10n.seasonMetricHomeDecorations,
+          value: l10n.seasonValueTimes(l.homeDecorationCount),
+        ),
+      );
+    }
+    if (l.calendarViewedCount > 0) {
+      metrics.add(
+        SeasonMetricCopy(
+          label: l10n.seasonMetricCalendarViewed,
+          value: l10n.seasonValueTimes(l.calendarViewedCount),
+        ),
+      );
+    }
+    return metrics;
+  }
+
   String _highlightText(SeasonHighlight highlight) {
     return switch (highlight) {
       FirstCropHarvestHighlight() => _itemHighlightText(
@@ -779,6 +845,7 @@ class SeasonMemoryCopy {
       SeasonLifeDomain.economy => l10n.seasonDomainEconomy,
       SeasonLifeDomain.exploration => l10n.seasonDomainExploration,
       SeasonLifeDomain.growth => l10n.seasonDomainGrowth,
+      SeasonLifeDomain.leisure => l10n.seasonDomainLeisure,
     };
   }
 

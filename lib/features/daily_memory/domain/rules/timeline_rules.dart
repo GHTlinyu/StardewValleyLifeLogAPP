@@ -76,6 +76,7 @@ const List<EventTimelineRule> eventTimelineRules = <EventTimelineRule>[
     eventType: 'npc_heart_event',
     group: TimelineGroup.heartEvent,
   ),
+  EventTimelineRule(eventType: 'phone_call', group: TimelineGroup.phoneCall),
   EventTimelineRule(eventType: 'npc_friendship_changed', group: null),
 
   // 商业活动
@@ -97,6 +98,21 @@ const List<EventTimelineRule> eventTimelineRules = <EventTimelineRule>[
   // 生活制作
   EventTimelineRule(eventType: 'item_crafted', group: TimelineGroup.crafting),
   EventTimelineRule(eventType: 'item_cooked', group: TimelineGroup.cooking),
+
+  // 休闲生活：更换穿搭、看电视、布置家居、查看日历
+  EventTimelineRule(
+    eventType: 'player_outfit_changed',
+    group: TimelineGroup.outfitChange,
+  ),
+  EventTimelineRule(eventType: 'tv_watched', group: TimelineGroup.tvWatching),
+  EventTimelineRule(
+    eventType: 'home_decoration',
+    group: TimelineGroup.homeDecoration,
+  ),
+  EventTimelineRule(
+    eventType: 'calendar_viewed',
+    group: TimelineGroup.calendarViewing,
+  ),
 
   // 成长与重要事件
   EventTimelineRule(

@@ -3327,6 +3327,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'First heart event: {names}'**
   String seasonHighlightFirstHeartEventMulti(String names);
+
+  /// No description provided for @eventTypePlayerOutfitChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Player Outfit Changed'**
+  String get eventTypePlayerOutfitChanged;
+
+  /// No description provided for @eventTypeTvWatched.
+  ///
+  /// In en, this message translates to:
+  /// **'TV Watched'**
+  String get eventTypeTvWatched;
+
+  /// No description provided for @eventTypeHomeDecoration.
+  ///
+  /// In en, this message translates to:
+  /// **'Home Decoration'**
+  String get eventTypeHomeDecoration;
+
+  /// No description provided for @eventTypePhoneCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Call'**
+  String get eventTypePhoneCall;
+
+  /// No description provided for @eventTypeCalendarViewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar Viewed'**
+  String get eventTypeCalendarViewed;
+
+  /// No description provided for @activityOverviewLeisure.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent the day enjoying the little things'**
+  String get activityOverviewLeisure;
+
+  /// No description provided for @activitySecondaryLeisure.
+  ///
+  /// In en, this message translates to:
+  /// **'leisure time'**
+  String get activitySecondaryLeisure;
+
+  /// No description provided for @dailyMemoryLeisureOutfitClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{changed outfit 1 time} other{changed outfit {count} times}}'**
+  String dailyMemoryLeisureOutfitClause(int count);
+
+  /// No description provided for @dailyMemoryLeisureTvClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{watched TV 1 time} other{watched TV {count} times}}'**
+  String dailyMemoryLeisureTvClause(int count);
+
+  /// No description provided for @dailyMemoryLeisureHomeDecorationClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{decorated the home 1 time} other{decorated the home {count} times}}'**
+  String dailyMemoryLeisureHomeDecorationClause(int count);
+
+  /// No description provided for @dailyMemoryLeisureCalendarClause.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{checked the calendar 1 time} other{checked the calendar {count} times}}'**
+  String dailyMemoryLeisureCalendarClause(int count);
+
+  /// No description provided for @dailyMemoryDetailPhoneCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Made or received {count, plural, =1{1 phone call} other{{count} phone calls}}.'**
+  String dailyMemoryDetailPhoneCall(int count);
+
+  /// No description provided for @timelineGroupOutfitChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Outfit Change'**
+  String get timelineGroupOutfitChange;
+
+  /// No description provided for @timelineGroupTvWatching.
+  ///
+  /// In en, this message translates to:
+  /// **'Watching TV'**
+  String get timelineGroupTvWatching;
+
+  /// No description provided for @timelineGroupHomeDecoration.
+  ///
+  /// In en, this message translates to:
+  /// **'Home Decorating'**
+  String get timelineGroupHomeDecoration;
+
+  /// No description provided for @timelineGroupPhoneCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Calls'**
+  String get timelineGroupPhoneCall;
+
+  /// No description provided for @timelineGroupCalendarViewing.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar Check'**
+  String get timelineGroupCalendarViewing;
+
+  /// No description provided for @dailyMemoryTimelineTvWithPrograms.
+  ///
+  /// In en, this message translates to:
+  /// **'Watched TV {count, plural, =1{1 time} other{{count} times}}: {programs}'**
+  String dailyMemoryTimelineTvWithPrograms(int count, String programs);
+
+  /// No description provided for @dailyMemoryTimelineHomeDecorationWithItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Decorated the home {count, plural, =1{1 time} other{{count} times}}: {items}'**
+  String dailyMemoryTimelineHomeDecorationWithItems(int count, String items);
+
+  /// No description provided for @dailyMemoryPhoneCallOutgoingNpc.
+  ///
+  /// In en, this message translates to:
+  /// **'Called {npc}: {action}'**
+  String dailyMemoryPhoneCallOutgoingNpc(String npc, String action);
+
+  /// No description provided for @dailyMemoryPhoneCallOutgoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Outgoing call: {action}'**
+  String dailyMemoryPhoneCallOutgoing(String action);
+
+  /// No description provided for @dailyMemoryPhoneCallIncomingNpc.
+  ///
+  /// In en, this message translates to:
+  /// **'Call from {npc}: {action}'**
+  String dailyMemoryPhoneCallIncomingNpc(String npc, String action);
+
+  /// No description provided for @dailyMemoryPhoneCallIncoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Incoming call: {action}'**
+  String dailyMemoryPhoneCallIncoming(String action);
+
+  /// No description provided for @dailyMemoryPhoneCallSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 call} other{{count} calls}}: {details}'**
+  String dailyMemoryPhoneCallSummary(int count, String details);
+
+  /// No description provided for @dailyMemoryPhoneCallDetailSeparator.
+  ///
+  /// In en, this message translates to:
+  /// **'; '**
+  String get dailyMemoryPhoneCallDetailSeparator;
+
+  /// No description provided for @tvProgramWeather.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather Forecast'**
+  String get tvProgramWeather;
+
+  /// No description provided for @tvProgramFortune.
+  ///
+  /// In en, this message translates to:
+  /// **'Fortune Teller'**
+  String get tvProgramFortune;
+
+  /// No description provided for @tvProgramLivinOffTheLand.
+  ///
+  /// In en, this message translates to:
+  /// **'Livin\' Off the Land'**
+  String get tvProgramLivinOffTheLand;
+
+  /// No description provided for @tvProgramQueenOfSauce.
+  ///
+  /// In en, this message translates to:
+  /// **'The Queen of Sauce'**
+  String get tvProgramQueenOfSauce;
+
+  /// No description provided for @tvProgramFishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Fishing'**
+  String get tvProgramFishing;
+
+  /// No description provided for @tvProgramCursedDoll.
+  ///
+  /// In en, this message translates to:
+  /// **'???'**
+  String get tvProgramCursedDoll;
+
+  /// No description provided for @tvProgramGreenRain.
+  ///
+  /// In en, this message translates to:
+  /// **'Green Rain Static'**
+  String get tvProgramGreenRain;
+
+  /// No description provided for @phoneActionCheckShopStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Check shop stock'**
+  String get phoneActionCheckShopStock;
+
+  /// No description provided for @phoneActionHouseUpgradeCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Check house upgrade costs'**
+  String get phoneActionHouseUpgradeCost;
+
+  /// No description provided for @phoneActionBuildingUpgradeCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Check building upgrade costs'**
+  String get phoneActionBuildingUpgradeCost;
+
+  /// No description provided for @phoneActionToolUpgradeCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Check tool upgrade costs'**
+  String get phoneActionToolUpgradeCost;
+
+  /// No description provided for @phoneActionAnimalPrices.
+  ///
+  /// In en, this message translates to:
+  /// **'Check animal prices'**
+  String get phoneActionAnimalPrices;
+
+  /// No description provided for @phoneActionSaloon.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about hours and today\'s menu'**
+  String get phoneActionSaloon;
+
+  /// No description provided for @phoneActionAdventureGuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Recover lost mine items'**
+  String get phoneActionAdventureGuild;
+
+  /// No description provided for @phoneActionIncoming0.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask if the farm has pigs'**
+  String get phoneActionIncoming0;
+
+  /// No description provided for @phoneActionIncoming1.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in on the farm'**
+  String get phoneActionIncoming1;
+
+  /// No description provided for @phoneActionIncoming2.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you and promote the shop'**
+  String get phoneActionIncoming2;
+
+  /// No description provided for @phoneActionIncoming3.
+  ///
+  /// In en, this message translates to:
+  /// **'Unintelligible recorded message'**
+  String get phoneActionIncoming3;
+
+  /// No description provided for @phoneActionIncoming4.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for the sauce'**
+  String get phoneActionIncoming4;
+
+  /// No description provided for @phoneActionIncoming5.
+  ///
+  /// In en, this message translates to:
+  /// **'Hat sales pitch'**
+  String get phoneActionIncoming5;
+
+  /// No description provided for @phoneActionIncoming6.
+  ///
+  /// In en, this message translates to:
+  /// **'Eerie whispers'**
+  String get phoneActionIncoming6;
+
+  /// No description provided for @phoneActionIncoming7.
+  ///
+  /// In en, this message translates to:
+  /// **'Joja refund scam'**
+  String get phoneActionIncoming7;
+
+  /// No description provided for @seasonDomainLeisure.
+  ///
+  /// In en, this message translates to:
+  /// **'Leisure & Home'**
+  String get seasonDomainLeisure;
+
+  /// No description provided for @seasonMetricOutfitChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Outfit Changes'**
+  String get seasonMetricOutfitChanges;
+
+  /// No description provided for @seasonMetricTvWatched.
+  ///
+  /// In en, this message translates to:
+  /// **'TV Watched'**
+  String get seasonMetricTvWatched;
+
+  /// No description provided for @seasonMetricHomeDecorations.
+  ///
+  /// In en, this message translates to:
+  /// **'Home Decorating'**
+  String get seasonMetricHomeDecorations;
+
+  /// No description provided for @seasonMetricCalendarViewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar Checks'**
+  String get seasonMetricCalendarViewed;
+
+  /// No description provided for @seasonMetricPhoneCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Calls'**
+  String get seasonMetricPhoneCalls;
+
+  /// No description provided for @seasonClausePhoneCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{made or received 1 phone call} other{made or received {count} phone calls}}'**
+  String seasonClausePhoneCalls(int count);
+
+  /// No description provided for @seasonClauseOutfitChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{changed outfits 1 time} other{changed outfits {count} times}}'**
+  String seasonClauseOutfitChanges(int count);
+
+  /// No description provided for @seasonClauseTvWatched.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{watched TV 1 time} other{watched TV {count} times}}'**
+  String seasonClauseTvWatched(int count);
+
+  /// No description provided for @seasonClauseHomeDecorations.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{decorated the home 1 time} other{decorated the home {count} times}}'**
+  String seasonClauseHomeDecorations(int count);
+
+  /// No description provided for @seasonClauseCalendarViewed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{checked the calendar 1 time} other{checked the calendar {count} times}}'**
+  String seasonClauseCalendarViewed(int count);
 }
 
 class _AppLocalizationsDelegate

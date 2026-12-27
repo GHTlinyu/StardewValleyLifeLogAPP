@@ -19450,6 +19450,1482 @@ class NpcHeartEventDetailsCompanion
   }
 }
 
+class $PlayerOutfitChangedEventDetailsTable
+    extends PlayerOutfitChangedEventDetails
+    with
+        TableInfo<
+          $PlayerOutfitChangedEventDetailsTable,
+          PlayerOutfitChangedEventDetail
+        > {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PlayerOutfitChangedEventDetailsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _gameEventIdMeta = const VerificationMeta(
+    'gameEventId',
+  );
+  @override
+  late final GeneratedColumn<int> gameEventId = GeneratedColumn<int>(
+    'game_event_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _itemIdMeta = const VerificationMeta('itemId');
+  @override
+  late final GeneratedColumn<String> itemId = GeneratedColumn<String>(
+    'item_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _itemNameMeta = const VerificationMeta(
+    'itemName',
+  );
+  @override
+  late final GeneratedColumn<String> itemName = GeneratedColumn<String>(
+    'item_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _previousItemIdMeta = const VerificationMeta(
+    'previousItemId',
+  );
+  @override
+  late final GeneratedColumn<String> previousItemId = GeneratedColumn<String>(
+    'previous_item_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _previousItemNameMeta = const VerificationMeta(
+    'previousItemName',
+  );
+  @override
+  late final GeneratedColumn<String> previousItemName = GeneratedColumn<String>(
+    'previous_item_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    gameEventId,
+    itemId,
+    itemName,
+    previousItemId,
+    previousItemName,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'player_outfit_changed_event_details';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PlayerOutfitChangedEventDetail> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('game_event_id')) {
+      context.handle(
+        _gameEventIdMeta,
+        gameEventId.isAcceptableOrUnknown(
+          data['game_event_id']!,
+          _gameEventIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_gameEventIdMeta);
+    }
+    if (data.containsKey('item_id')) {
+      context.handle(
+        _itemIdMeta,
+        itemId.isAcceptableOrUnknown(data['item_id']!, _itemIdMeta),
+      );
+    }
+    if (data.containsKey('item_name')) {
+      context.handle(
+        _itemNameMeta,
+        itemName.isAcceptableOrUnknown(data['item_name']!, _itemNameMeta),
+      );
+    }
+    if (data.containsKey('previous_item_id')) {
+      context.handle(
+        _previousItemIdMeta,
+        previousItemId.isAcceptableOrUnknown(
+          data['previous_item_id']!,
+          _previousItemIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('previous_item_name')) {
+      context.handle(
+        _previousItemNameMeta,
+        previousItemName.isAcceptableOrUnknown(
+          data['previous_item_name']!,
+          _previousItemNameMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PlayerOutfitChangedEventDetail map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PlayerOutfitChangedEventDetail(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      gameEventId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}game_event_id'],
+      )!,
+      itemId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}item_id'],
+      ),
+      itemName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}item_name'],
+      ),
+      previousItemId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}previous_item_id'],
+      ),
+      previousItemName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}previous_item_name'],
+      ),
+    );
+  }
+
+  @override
+  $PlayerOutfitChangedEventDetailsTable createAlias(String alias) {
+    return $PlayerOutfitChangedEventDetailsTable(attachedDatabase, alias);
+  }
+}
+
+class PlayerOutfitChangedEventDetail extends DataClass
+    implements Insertable<PlayerOutfitChangedEventDetail> {
+  final int id;
+  final int gameEventId;
+  final String? itemId;
+  final String? itemName;
+  final String? previousItemId;
+  final String? previousItemName;
+  const PlayerOutfitChangedEventDetail({
+    required this.id,
+    required this.gameEventId,
+    this.itemId,
+    this.itemName,
+    this.previousItemId,
+    this.previousItemName,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['game_event_id'] = Variable<int>(gameEventId);
+    if (!nullToAbsent || itemId != null) {
+      map['item_id'] = Variable<String>(itemId);
+    }
+    if (!nullToAbsent || itemName != null) {
+      map['item_name'] = Variable<String>(itemName);
+    }
+    if (!nullToAbsent || previousItemId != null) {
+      map['previous_item_id'] = Variable<String>(previousItemId);
+    }
+    if (!nullToAbsent || previousItemName != null) {
+      map['previous_item_name'] = Variable<String>(previousItemName);
+    }
+    return map;
+  }
+
+  PlayerOutfitChangedEventDetailsCompanion toCompanion(bool nullToAbsent) {
+    return PlayerOutfitChangedEventDetailsCompanion(
+      id: Value(id),
+      gameEventId: Value(gameEventId),
+      itemId: itemId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(itemId),
+      itemName: itemName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(itemName),
+      previousItemId: previousItemId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(previousItemId),
+      previousItemName: previousItemName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(previousItemName),
+    );
+  }
+
+  factory PlayerOutfitChangedEventDetail.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PlayerOutfitChangedEventDetail(
+      id: serializer.fromJson<int>(json['id']),
+      gameEventId: serializer.fromJson<int>(json['gameEventId']),
+      itemId: serializer.fromJson<String?>(json['itemId']),
+      itemName: serializer.fromJson<String?>(json['itemName']),
+      previousItemId: serializer.fromJson<String?>(json['previousItemId']),
+      previousItemName: serializer.fromJson<String?>(json['previousItemName']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'gameEventId': serializer.toJson<int>(gameEventId),
+      'itemId': serializer.toJson<String?>(itemId),
+      'itemName': serializer.toJson<String?>(itemName),
+      'previousItemId': serializer.toJson<String?>(previousItemId),
+      'previousItemName': serializer.toJson<String?>(previousItemName),
+    };
+  }
+
+  PlayerOutfitChangedEventDetail copyWith({
+    int? id,
+    int? gameEventId,
+    Value<String?> itemId = const Value.absent(),
+    Value<String?> itemName = const Value.absent(),
+    Value<String?> previousItemId = const Value.absent(),
+    Value<String?> previousItemName = const Value.absent(),
+  }) => PlayerOutfitChangedEventDetail(
+    id: id ?? this.id,
+    gameEventId: gameEventId ?? this.gameEventId,
+    itemId: itemId.present ? itemId.value : this.itemId,
+    itemName: itemName.present ? itemName.value : this.itemName,
+    previousItemId: previousItemId.present
+        ? previousItemId.value
+        : this.previousItemId,
+    previousItemName: previousItemName.present
+        ? previousItemName.value
+        : this.previousItemName,
+  );
+  PlayerOutfitChangedEventDetail copyWithCompanion(
+    PlayerOutfitChangedEventDetailsCompanion data,
+  ) {
+    return PlayerOutfitChangedEventDetail(
+      id: data.id.present ? data.id.value : this.id,
+      gameEventId: data.gameEventId.present
+          ? data.gameEventId.value
+          : this.gameEventId,
+      itemId: data.itemId.present ? data.itemId.value : this.itemId,
+      itemName: data.itemName.present ? data.itemName.value : this.itemName,
+      previousItemId: data.previousItemId.present
+          ? data.previousItemId.value
+          : this.previousItemId,
+      previousItemName: data.previousItemName.present
+          ? data.previousItemName.value
+          : this.previousItemName,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlayerOutfitChangedEventDetail(')
+          ..write('id: $id, ')
+          ..write('gameEventId: $gameEventId, ')
+          ..write('itemId: $itemId, ')
+          ..write('itemName: $itemName, ')
+          ..write('previousItemId: $previousItemId, ')
+          ..write('previousItemName: $previousItemName')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    gameEventId,
+    itemId,
+    itemName,
+    previousItemId,
+    previousItemName,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PlayerOutfitChangedEventDetail &&
+          other.id == this.id &&
+          other.gameEventId == this.gameEventId &&
+          other.itemId == this.itemId &&
+          other.itemName == this.itemName &&
+          other.previousItemId == this.previousItemId &&
+          other.previousItemName == this.previousItemName);
+}
+
+class PlayerOutfitChangedEventDetailsCompanion
+    extends UpdateCompanion<PlayerOutfitChangedEventDetail> {
+  final Value<int> id;
+  final Value<int> gameEventId;
+  final Value<String?> itemId;
+  final Value<String?> itemName;
+  final Value<String?> previousItemId;
+  final Value<String?> previousItemName;
+  const PlayerOutfitChangedEventDetailsCompanion({
+    this.id = const Value.absent(),
+    this.gameEventId = const Value.absent(),
+    this.itemId = const Value.absent(),
+    this.itemName = const Value.absent(),
+    this.previousItemId = const Value.absent(),
+    this.previousItemName = const Value.absent(),
+  });
+  PlayerOutfitChangedEventDetailsCompanion.insert({
+    this.id = const Value.absent(),
+    required int gameEventId,
+    this.itemId = const Value.absent(),
+    this.itemName = const Value.absent(),
+    this.previousItemId = const Value.absent(),
+    this.previousItemName = const Value.absent(),
+  }) : gameEventId = Value(gameEventId);
+  static Insertable<PlayerOutfitChangedEventDetail> custom({
+    Expression<int>? id,
+    Expression<int>? gameEventId,
+    Expression<String>? itemId,
+    Expression<String>? itemName,
+    Expression<String>? previousItemId,
+    Expression<String>? previousItemName,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (gameEventId != null) 'game_event_id': gameEventId,
+      if (itemId != null) 'item_id': itemId,
+      if (itemName != null) 'item_name': itemName,
+      if (previousItemId != null) 'previous_item_id': previousItemId,
+      if (previousItemName != null) 'previous_item_name': previousItemName,
+    });
+  }
+
+  PlayerOutfitChangedEventDetailsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? gameEventId,
+    Value<String?>? itemId,
+    Value<String?>? itemName,
+    Value<String?>? previousItemId,
+    Value<String?>? previousItemName,
+  }) {
+    return PlayerOutfitChangedEventDetailsCompanion(
+      id: id ?? this.id,
+      gameEventId: gameEventId ?? this.gameEventId,
+      itemId: itemId ?? this.itemId,
+      itemName: itemName ?? this.itemName,
+      previousItemId: previousItemId ?? this.previousItemId,
+      previousItemName: previousItemName ?? this.previousItemName,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (gameEventId.present) {
+      map['game_event_id'] = Variable<int>(gameEventId.value);
+    }
+    if (itemId.present) {
+      map['item_id'] = Variable<String>(itemId.value);
+    }
+    if (itemName.present) {
+      map['item_name'] = Variable<String>(itemName.value);
+    }
+    if (previousItemId.present) {
+      map['previous_item_id'] = Variable<String>(previousItemId.value);
+    }
+    if (previousItemName.present) {
+      map['previous_item_name'] = Variable<String>(previousItemName.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PlayerOutfitChangedEventDetailsCompanion(')
+          ..write('id: $id, ')
+          ..write('gameEventId: $gameEventId, ')
+          ..write('itemId: $itemId, ')
+          ..write('itemName: $itemName, ')
+          ..write('previousItemId: $previousItemId, ')
+          ..write('previousItemName: $previousItemName')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $TvWatchedEventDetailsTable extends TvWatchedEventDetails
+    with TableInfo<$TvWatchedEventDetailsTable, TvWatchedEventDetail> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $TvWatchedEventDetailsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _gameEventIdMeta = const VerificationMeta(
+    'gameEventId',
+  );
+  @override
+  late final GeneratedColumn<int> gameEventId = GeneratedColumn<int>(
+    'game_event_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _programIdMeta = const VerificationMeta(
+    'programId',
+  );
+  @override
+  late final GeneratedColumn<String> programId = GeneratedColumn<String>(
+    'program_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _programNameMeta = const VerificationMeta(
+    'programName',
+  );
+  @override
+  late final GeneratedColumn<String> programName = GeneratedColumn<String>(
+    'program_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    gameEventId,
+    programId,
+    programName,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'tv_watched_event_details';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<TvWatchedEventDetail> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('game_event_id')) {
+      context.handle(
+        _gameEventIdMeta,
+        gameEventId.isAcceptableOrUnknown(
+          data['game_event_id']!,
+          _gameEventIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_gameEventIdMeta);
+    }
+    if (data.containsKey('program_id')) {
+      context.handle(
+        _programIdMeta,
+        programId.isAcceptableOrUnknown(data['program_id']!, _programIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_programIdMeta);
+    }
+    if (data.containsKey('program_name')) {
+      context.handle(
+        _programNameMeta,
+        programName.isAcceptableOrUnknown(
+          data['program_name']!,
+          _programNameMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_programNameMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  TvWatchedEventDetail map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return TvWatchedEventDetail(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      gameEventId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}game_event_id'],
+      )!,
+      programId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}program_id'],
+      )!,
+      programName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}program_name'],
+      )!,
+    );
+  }
+
+  @override
+  $TvWatchedEventDetailsTable createAlias(String alias) {
+    return $TvWatchedEventDetailsTable(attachedDatabase, alias);
+  }
+}
+
+class TvWatchedEventDetail extends DataClass
+    implements Insertable<TvWatchedEventDetail> {
+  final int id;
+  final int gameEventId;
+  final String programId;
+  final String programName;
+  const TvWatchedEventDetail({
+    required this.id,
+    required this.gameEventId,
+    required this.programId,
+    required this.programName,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['game_event_id'] = Variable<int>(gameEventId);
+    map['program_id'] = Variable<String>(programId);
+    map['program_name'] = Variable<String>(programName);
+    return map;
+  }
+
+  TvWatchedEventDetailsCompanion toCompanion(bool nullToAbsent) {
+    return TvWatchedEventDetailsCompanion(
+      id: Value(id),
+      gameEventId: Value(gameEventId),
+      programId: Value(programId),
+      programName: Value(programName),
+    );
+  }
+
+  factory TvWatchedEventDetail.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return TvWatchedEventDetail(
+      id: serializer.fromJson<int>(json['id']),
+      gameEventId: serializer.fromJson<int>(json['gameEventId']),
+      programId: serializer.fromJson<String>(json['programId']),
+      programName: serializer.fromJson<String>(json['programName']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'gameEventId': serializer.toJson<int>(gameEventId),
+      'programId': serializer.toJson<String>(programId),
+      'programName': serializer.toJson<String>(programName),
+    };
+  }
+
+  TvWatchedEventDetail copyWith({
+    int? id,
+    int? gameEventId,
+    String? programId,
+    String? programName,
+  }) => TvWatchedEventDetail(
+    id: id ?? this.id,
+    gameEventId: gameEventId ?? this.gameEventId,
+    programId: programId ?? this.programId,
+    programName: programName ?? this.programName,
+  );
+  TvWatchedEventDetail copyWithCompanion(TvWatchedEventDetailsCompanion data) {
+    return TvWatchedEventDetail(
+      id: data.id.present ? data.id.value : this.id,
+      gameEventId: data.gameEventId.present
+          ? data.gameEventId.value
+          : this.gameEventId,
+      programId: data.programId.present ? data.programId.value : this.programId,
+      programName: data.programName.present
+          ? data.programName.value
+          : this.programName,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TvWatchedEventDetail(')
+          ..write('id: $id, ')
+          ..write('gameEventId: $gameEventId, ')
+          ..write('programId: $programId, ')
+          ..write('programName: $programName')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, gameEventId, programId, programName);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is TvWatchedEventDetail &&
+          other.id == this.id &&
+          other.gameEventId == this.gameEventId &&
+          other.programId == this.programId &&
+          other.programName == this.programName);
+}
+
+class TvWatchedEventDetailsCompanion
+    extends UpdateCompanion<TvWatchedEventDetail> {
+  final Value<int> id;
+  final Value<int> gameEventId;
+  final Value<String> programId;
+  final Value<String> programName;
+  const TvWatchedEventDetailsCompanion({
+    this.id = const Value.absent(),
+    this.gameEventId = const Value.absent(),
+    this.programId = const Value.absent(),
+    this.programName = const Value.absent(),
+  });
+  TvWatchedEventDetailsCompanion.insert({
+    this.id = const Value.absent(),
+    required int gameEventId,
+    required String programId,
+    required String programName,
+  }) : gameEventId = Value(gameEventId),
+       programId = Value(programId),
+       programName = Value(programName);
+  static Insertable<TvWatchedEventDetail> custom({
+    Expression<int>? id,
+    Expression<int>? gameEventId,
+    Expression<String>? programId,
+    Expression<String>? programName,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (gameEventId != null) 'game_event_id': gameEventId,
+      if (programId != null) 'program_id': programId,
+      if (programName != null) 'program_name': programName,
+    });
+  }
+
+  TvWatchedEventDetailsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? gameEventId,
+    Value<String>? programId,
+    Value<String>? programName,
+  }) {
+    return TvWatchedEventDetailsCompanion(
+      id: id ?? this.id,
+      gameEventId: gameEventId ?? this.gameEventId,
+      programId: programId ?? this.programId,
+      programName: programName ?? this.programName,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (gameEventId.present) {
+      map['game_event_id'] = Variable<int>(gameEventId.value);
+    }
+    if (programId.present) {
+      map['program_id'] = Variable<String>(programId.value);
+    }
+    if (programName.present) {
+      map['program_name'] = Variable<String>(programName.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('TvWatchedEventDetailsCompanion(')
+          ..write('id: $id, ')
+          ..write('gameEventId: $gameEventId, ')
+          ..write('programId: $programId, ')
+          ..write('programName: $programName')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $HomeDecorationEventDetailsTable extends HomeDecorationEventDetails
+    with
+        TableInfo<$HomeDecorationEventDetailsTable, HomeDecorationEventDetail> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $HomeDecorationEventDetailsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _gameEventIdMeta = const VerificationMeta(
+    'gameEventId',
+  );
+  @override
+  late final GeneratedColumn<int> gameEventId = GeneratedColumn<int>(
+    'game_event_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _itemIdMeta = const VerificationMeta('itemId');
+  @override
+  late final GeneratedColumn<String> itemId = GeneratedColumn<String>(
+    'item_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _itemNameMeta = const VerificationMeta(
+    'itemName',
+  );
+  @override
+  late final GeneratedColumn<String> itemName = GeneratedColumn<String>(
+    'item_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, gameEventId, itemId, itemName];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'home_decoration_event_details';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<HomeDecorationEventDetail> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('game_event_id')) {
+      context.handle(
+        _gameEventIdMeta,
+        gameEventId.isAcceptableOrUnknown(
+          data['game_event_id']!,
+          _gameEventIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_gameEventIdMeta);
+    }
+    if (data.containsKey('item_id')) {
+      context.handle(
+        _itemIdMeta,
+        itemId.isAcceptableOrUnknown(data['item_id']!, _itemIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_itemIdMeta);
+    }
+    if (data.containsKey('item_name')) {
+      context.handle(
+        _itemNameMeta,
+        itemName.isAcceptableOrUnknown(data['item_name']!, _itemNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_itemNameMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  HomeDecorationEventDetail map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return HomeDecorationEventDetail(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      gameEventId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}game_event_id'],
+      )!,
+      itemId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}item_id'],
+      )!,
+      itemName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}item_name'],
+      )!,
+    );
+  }
+
+  @override
+  $HomeDecorationEventDetailsTable createAlias(String alias) {
+    return $HomeDecorationEventDetailsTable(attachedDatabase, alias);
+  }
+}
+
+class HomeDecorationEventDetail extends DataClass
+    implements Insertable<HomeDecorationEventDetail> {
+  final int id;
+  final int gameEventId;
+  final String itemId;
+  final String itemName;
+  const HomeDecorationEventDetail({
+    required this.id,
+    required this.gameEventId,
+    required this.itemId,
+    required this.itemName,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['game_event_id'] = Variable<int>(gameEventId);
+    map['item_id'] = Variable<String>(itemId);
+    map['item_name'] = Variable<String>(itemName);
+    return map;
+  }
+
+  HomeDecorationEventDetailsCompanion toCompanion(bool nullToAbsent) {
+    return HomeDecorationEventDetailsCompanion(
+      id: Value(id),
+      gameEventId: Value(gameEventId),
+      itemId: Value(itemId),
+      itemName: Value(itemName),
+    );
+  }
+
+  factory HomeDecorationEventDetail.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return HomeDecorationEventDetail(
+      id: serializer.fromJson<int>(json['id']),
+      gameEventId: serializer.fromJson<int>(json['gameEventId']),
+      itemId: serializer.fromJson<String>(json['itemId']),
+      itemName: serializer.fromJson<String>(json['itemName']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'gameEventId': serializer.toJson<int>(gameEventId),
+      'itemId': serializer.toJson<String>(itemId),
+      'itemName': serializer.toJson<String>(itemName),
+    };
+  }
+
+  HomeDecorationEventDetail copyWith({
+    int? id,
+    int? gameEventId,
+    String? itemId,
+    String? itemName,
+  }) => HomeDecorationEventDetail(
+    id: id ?? this.id,
+    gameEventId: gameEventId ?? this.gameEventId,
+    itemId: itemId ?? this.itemId,
+    itemName: itemName ?? this.itemName,
+  );
+  HomeDecorationEventDetail copyWithCompanion(
+    HomeDecorationEventDetailsCompanion data,
+  ) {
+    return HomeDecorationEventDetail(
+      id: data.id.present ? data.id.value : this.id,
+      gameEventId: data.gameEventId.present
+          ? data.gameEventId.value
+          : this.gameEventId,
+      itemId: data.itemId.present ? data.itemId.value : this.itemId,
+      itemName: data.itemName.present ? data.itemName.value : this.itemName,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HomeDecorationEventDetail(')
+          ..write('id: $id, ')
+          ..write('gameEventId: $gameEventId, ')
+          ..write('itemId: $itemId, ')
+          ..write('itemName: $itemName')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, gameEventId, itemId, itemName);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is HomeDecorationEventDetail &&
+          other.id == this.id &&
+          other.gameEventId == this.gameEventId &&
+          other.itemId == this.itemId &&
+          other.itemName == this.itemName);
+}
+
+class HomeDecorationEventDetailsCompanion
+    extends UpdateCompanion<HomeDecorationEventDetail> {
+  final Value<int> id;
+  final Value<int> gameEventId;
+  final Value<String> itemId;
+  final Value<String> itemName;
+  const HomeDecorationEventDetailsCompanion({
+    this.id = const Value.absent(),
+    this.gameEventId = const Value.absent(),
+    this.itemId = const Value.absent(),
+    this.itemName = const Value.absent(),
+  });
+  HomeDecorationEventDetailsCompanion.insert({
+    this.id = const Value.absent(),
+    required int gameEventId,
+    required String itemId,
+    required String itemName,
+  }) : gameEventId = Value(gameEventId),
+       itemId = Value(itemId),
+       itemName = Value(itemName);
+  static Insertable<HomeDecorationEventDetail> custom({
+    Expression<int>? id,
+    Expression<int>? gameEventId,
+    Expression<String>? itemId,
+    Expression<String>? itemName,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (gameEventId != null) 'game_event_id': gameEventId,
+      if (itemId != null) 'item_id': itemId,
+      if (itemName != null) 'item_name': itemName,
+    });
+  }
+
+  HomeDecorationEventDetailsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? gameEventId,
+    Value<String>? itemId,
+    Value<String>? itemName,
+  }) {
+    return HomeDecorationEventDetailsCompanion(
+      id: id ?? this.id,
+      gameEventId: gameEventId ?? this.gameEventId,
+      itemId: itemId ?? this.itemId,
+      itemName: itemName ?? this.itemName,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (gameEventId.present) {
+      map['game_event_id'] = Variable<int>(gameEventId.value);
+    }
+    if (itemId.present) {
+      map['item_id'] = Variable<String>(itemId.value);
+    }
+    if (itemName.present) {
+      map['item_name'] = Variable<String>(itemName.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('HomeDecorationEventDetailsCompanion(')
+          ..write('id: $id, ')
+          ..write('gameEventId: $gameEventId, ')
+          ..write('itemId: $itemId, ')
+          ..write('itemName: $itemName')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PhoneCallEventDetailsTable extends PhoneCallEventDetails
+    with TableInfo<$PhoneCallEventDetailsTable, PhoneCallEventDetail> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PhoneCallEventDetailsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _gameEventIdMeta = const VerificationMeta(
+    'gameEventId',
+  );
+  @override
+  late final GeneratedColumn<int> gameEventId = GeneratedColumn<int>(
+    'game_event_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _npcIdMeta = const VerificationMeta('npcId');
+  @override
+  late final GeneratedColumn<String> npcId = GeneratedColumn<String>(
+    'npc_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _npcNameMeta = const VerificationMeta(
+    'npcName',
+  );
+  @override
+  late final GeneratedColumn<String> npcName = GeneratedColumn<String>(
+    'npc_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _actionIdMeta = const VerificationMeta(
+    'actionId',
+  );
+  @override
+  late final GeneratedColumn<String> actionId = GeneratedColumn<String>(
+    'action_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _actionNameMeta = const VerificationMeta(
+    'actionName',
+  );
+  @override
+  late final GeneratedColumn<String> actionName = GeneratedColumn<String>(
+    'action_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    gameEventId,
+    npcId,
+    npcName,
+    actionId,
+    actionName,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'phone_call_event_details';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PhoneCallEventDetail> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('game_event_id')) {
+      context.handle(
+        _gameEventIdMeta,
+        gameEventId.isAcceptableOrUnknown(
+          data['game_event_id']!,
+          _gameEventIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_gameEventIdMeta);
+    }
+    if (data.containsKey('npc_id')) {
+      context.handle(
+        _npcIdMeta,
+        npcId.isAcceptableOrUnknown(data['npc_id']!, _npcIdMeta),
+      );
+    }
+    if (data.containsKey('npc_name')) {
+      context.handle(
+        _npcNameMeta,
+        npcName.isAcceptableOrUnknown(data['npc_name']!, _npcNameMeta),
+      );
+    }
+    if (data.containsKey('action_id')) {
+      context.handle(
+        _actionIdMeta,
+        actionId.isAcceptableOrUnknown(data['action_id']!, _actionIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_actionIdMeta);
+    }
+    if (data.containsKey('action_name')) {
+      context.handle(
+        _actionNameMeta,
+        actionName.isAcceptableOrUnknown(data['action_name']!, _actionNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_actionNameMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PhoneCallEventDetail map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PhoneCallEventDetail(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      gameEventId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}game_event_id'],
+      )!,
+      npcId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}npc_id'],
+      ),
+      npcName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}npc_name'],
+      ),
+      actionId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}action_id'],
+      )!,
+      actionName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}action_name'],
+      )!,
+    );
+  }
+
+  @override
+  $PhoneCallEventDetailsTable createAlias(String alias) {
+    return $PhoneCallEventDetailsTable(attachedDatabase, alias);
+  }
+}
+
+class PhoneCallEventDetail extends DataClass
+    implements Insertable<PhoneCallEventDetail> {
+  final int id;
+  final int gameEventId;
+  final String? npcId;
+  final String? npcName;
+  final String actionId;
+  final String actionName;
+  const PhoneCallEventDetail({
+    required this.id,
+    required this.gameEventId,
+    this.npcId,
+    this.npcName,
+    required this.actionId,
+    required this.actionName,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['game_event_id'] = Variable<int>(gameEventId);
+    if (!nullToAbsent || npcId != null) {
+      map['npc_id'] = Variable<String>(npcId);
+    }
+    if (!nullToAbsent || npcName != null) {
+      map['npc_name'] = Variable<String>(npcName);
+    }
+    map['action_id'] = Variable<String>(actionId);
+    map['action_name'] = Variable<String>(actionName);
+    return map;
+  }
+
+  PhoneCallEventDetailsCompanion toCompanion(bool nullToAbsent) {
+    return PhoneCallEventDetailsCompanion(
+      id: Value(id),
+      gameEventId: Value(gameEventId),
+      npcId: npcId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(npcId),
+      npcName: npcName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(npcName),
+      actionId: Value(actionId),
+      actionName: Value(actionName),
+    );
+  }
+
+  factory PhoneCallEventDetail.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PhoneCallEventDetail(
+      id: serializer.fromJson<int>(json['id']),
+      gameEventId: serializer.fromJson<int>(json['gameEventId']),
+      npcId: serializer.fromJson<String?>(json['npcId']),
+      npcName: serializer.fromJson<String?>(json['npcName']),
+      actionId: serializer.fromJson<String>(json['actionId']),
+      actionName: serializer.fromJson<String>(json['actionName']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'gameEventId': serializer.toJson<int>(gameEventId),
+      'npcId': serializer.toJson<String?>(npcId),
+      'npcName': serializer.toJson<String?>(npcName),
+      'actionId': serializer.toJson<String>(actionId),
+      'actionName': serializer.toJson<String>(actionName),
+    };
+  }
+
+  PhoneCallEventDetail copyWith({
+    int? id,
+    int? gameEventId,
+    Value<String?> npcId = const Value.absent(),
+    Value<String?> npcName = const Value.absent(),
+    String? actionId,
+    String? actionName,
+  }) => PhoneCallEventDetail(
+    id: id ?? this.id,
+    gameEventId: gameEventId ?? this.gameEventId,
+    npcId: npcId.present ? npcId.value : this.npcId,
+    npcName: npcName.present ? npcName.value : this.npcName,
+    actionId: actionId ?? this.actionId,
+    actionName: actionName ?? this.actionName,
+  );
+  PhoneCallEventDetail copyWithCompanion(PhoneCallEventDetailsCompanion data) {
+    return PhoneCallEventDetail(
+      id: data.id.present ? data.id.value : this.id,
+      gameEventId: data.gameEventId.present
+          ? data.gameEventId.value
+          : this.gameEventId,
+      npcId: data.npcId.present ? data.npcId.value : this.npcId,
+      npcName: data.npcName.present ? data.npcName.value : this.npcName,
+      actionId: data.actionId.present ? data.actionId.value : this.actionId,
+      actionName: data.actionName.present
+          ? data.actionName.value
+          : this.actionName,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PhoneCallEventDetail(')
+          ..write('id: $id, ')
+          ..write('gameEventId: $gameEventId, ')
+          ..write('npcId: $npcId, ')
+          ..write('npcName: $npcName, ')
+          ..write('actionId: $actionId, ')
+          ..write('actionName: $actionName')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, gameEventId, npcId, npcName, actionId, actionName);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PhoneCallEventDetail &&
+          other.id == this.id &&
+          other.gameEventId == this.gameEventId &&
+          other.npcId == this.npcId &&
+          other.npcName == this.npcName &&
+          other.actionId == this.actionId &&
+          other.actionName == this.actionName);
+}
+
+class PhoneCallEventDetailsCompanion
+    extends UpdateCompanion<PhoneCallEventDetail> {
+  final Value<int> id;
+  final Value<int> gameEventId;
+  final Value<String?> npcId;
+  final Value<String?> npcName;
+  final Value<String> actionId;
+  final Value<String> actionName;
+  const PhoneCallEventDetailsCompanion({
+    this.id = const Value.absent(),
+    this.gameEventId = const Value.absent(),
+    this.npcId = const Value.absent(),
+    this.npcName = const Value.absent(),
+    this.actionId = const Value.absent(),
+    this.actionName = const Value.absent(),
+  });
+  PhoneCallEventDetailsCompanion.insert({
+    this.id = const Value.absent(),
+    required int gameEventId,
+    this.npcId = const Value.absent(),
+    this.npcName = const Value.absent(),
+    required String actionId,
+    required String actionName,
+  }) : gameEventId = Value(gameEventId),
+       actionId = Value(actionId),
+       actionName = Value(actionName);
+  static Insertable<PhoneCallEventDetail> custom({
+    Expression<int>? id,
+    Expression<int>? gameEventId,
+    Expression<String>? npcId,
+    Expression<String>? npcName,
+    Expression<String>? actionId,
+    Expression<String>? actionName,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (gameEventId != null) 'game_event_id': gameEventId,
+      if (npcId != null) 'npc_id': npcId,
+      if (npcName != null) 'npc_name': npcName,
+      if (actionId != null) 'action_id': actionId,
+      if (actionName != null) 'action_name': actionName,
+    });
+  }
+
+  PhoneCallEventDetailsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? gameEventId,
+    Value<String?>? npcId,
+    Value<String?>? npcName,
+    Value<String>? actionId,
+    Value<String>? actionName,
+  }) {
+    return PhoneCallEventDetailsCompanion(
+      id: id ?? this.id,
+      gameEventId: gameEventId ?? this.gameEventId,
+      npcId: npcId ?? this.npcId,
+      npcName: npcName ?? this.npcName,
+      actionId: actionId ?? this.actionId,
+      actionName: actionName ?? this.actionName,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (gameEventId.present) {
+      map['game_event_id'] = Variable<int>(gameEventId.value);
+    }
+    if (npcId.present) {
+      map['npc_id'] = Variable<String>(npcId.value);
+    }
+    if (npcName.present) {
+      map['npc_name'] = Variable<String>(npcName.value);
+    }
+    if (actionId.present) {
+      map['action_id'] = Variable<String>(actionId.value);
+    }
+    if (actionName.present) {
+      map['action_name'] = Variable<String>(actionName.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PhoneCallEventDetailsCompanion(')
+          ..write('id: $id, ')
+          ..write('gameEventId: $gameEventId, ')
+          ..write('npcId: $npcId, ')
+          ..write('npcName: $npcName, ')
+          ..write('actionId: $actionId, ')
+          ..write('actionName: $actionName')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$LifeLogDatabase extends GeneratedDatabase {
   _$LifeLogDatabase(QueryExecutor e) : super(e);
   $LifeLogDatabaseManager get managers => $LifeLogDatabaseManager(this);
@@ -19542,6 +21018,14 @@ abstract class _$LifeLogDatabase extends GeneratedDatabase {
   );
   late final $NpcHeartEventDetailsTable npcHeartEventDetails =
       $NpcHeartEventDetailsTable(this);
+  late final $PlayerOutfitChangedEventDetailsTable
+  playerOutfitChangedEventDetails = $PlayerOutfitChangedEventDetailsTable(this);
+  late final $TvWatchedEventDetailsTable tvWatchedEventDetails =
+      $TvWatchedEventDetailsTable(this);
+  late final $HomeDecorationEventDetailsTable homeDecorationEventDetails =
+      $HomeDecorationEventDetailsTable(this);
+  late final $PhoneCallEventDetailsTable phoneCallEventDetails =
+      $PhoneCallEventDetailsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -19589,6 +21073,10 @@ abstract class _$LifeLogDatabase extends GeneratedDatabase {
     npcGiftEventDetails,
     npcFriendshipChangedEventDetails,
     npcHeartEventDetails,
+    playerOutfitChangedEventDetails,
+    tvWatchedEventDetails,
+    homeDecorationEventDetails,
+    phoneCallEventDetails,
   ];
 }
 
@@ -30697,6 +32185,922 @@ typedef $$NpcHeartEventDetailsTableProcessedTableManager =
       NpcHeartEventDetail,
       PrefetchHooks Function()
     >;
+typedef $$PlayerOutfitChangedEventDetailsTableCreateCompanionBuilder =
+    PlayerOutfitChangedEventDetailsCompanion Function({
+      Value<int> id,
+      required int gameEventId,
+      Value<String?> itemId,
+      Value<String?> itemName,
+      Value<String?> previousItemId,
+      Value<String?> previousItemName,
+    });
+typedef $$PlayerOutfitChangedEventDetailsTableUpdateCompanionBuilder =
+    PlayerOutfitChangedEventDetailsCompanion Function({
+      Value<int> id,
+      Value<int> gameEventId,
+      Value<String?> itemId,
+      Value<String?> itemName,
+      Value<String?> previousItemId,
+      Value<String?> previousItemName,
+    });
+
+class $$PlayerOutfitChangedEventDetailsTableFilterComposer
+    extends Composer<_$LifeLogDatabase, $PlayerOutfitChangedEventDetailsTable> {
+  $$PlayerOutfitChangedEventDetailsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get gameEventId => $composableBuilder(
+    column: $table.gameEventId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get itemId => $composableBuilder(
+    column: $table.itemId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get itemName => $composableBuilder(
+    column: $table.itemName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get previousItemId => $composableBuilder(
+    column: $table.previousItemId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get previousItemName => $composableBuilder(
+    column: $table.previousItemName,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PlayerOutfitChangedEventDetailsTableOrderingComposer
+    extends Composer<_$LifeLogDatabase, $PlayerOutfitChangedEventDetailsTable> {
+  $$PlayerOutfitChangedEventDetailsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get gameEventId => $composableBuilder(
+    column: $table.gameEventId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get itemId => $composableBuilder(
+    column: $table.itemId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get itemName => $composableBuilder(
+    column: $table.itemName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get previousItemId => $composableBuilder(
+    column: $table.previousItemId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get previousItemName => $composableBuilder(
+    column: $table.previousItemName,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PlayerOutfitChangedEventDetailsTableAnnotationComposer
+    extends Composer<_$LifeLogDatabase, $PlayerOutfitChangedEventDetailsTable> {
+  $$PlayerOutfitChangedEventDetailsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get gameEventId => $composableBuilder(
+    column: $table.gameEventId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get itemId =>
+      $composableBuilder(column: $table.itemId, builder: (column) => column);
+
+  GeneratedColumn<String> get itemName =>
+      $composableBuilder(column: $table.itemName, builder: (column) => column);
+
+  GeneratedColumn<String> get previousItemId => $composableBuilder(
+    column: $table.previousItemId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get previousItemName => $composableBuilder(
+    column: $table.previousItemName,
+    builder: (column) => column,
+  );
+}
+
+class $$PlayerOutfitChangedEventDetailsTableTableManager
+    extends
+        RootTableManager<
+          _$LifeLogDatabase,
+          $PlayerOutfitChangedEventDetailsTable,
+          PlayerOutfitChangedEventDetail,
+          $$PlayerOutfitChangedEventDetailsTableFilterComposer,
+          $$PlayerOutfitChangedEventDetailsTableOrderingComposer,
+          $$PlayerOutfitChangedEventDetailsTableAnnotationComposer,
+          $$PlayerOutfitChangedEventDetailsTableCreateCompanionBuilder,
+          $$PlayerOutfitChangedEventDetailsTableUpdateCompanionBuilder,
+          (
+            PlayerOutfitChangedEventDetail,
+            BaseReferences<
+              _$LifeLogDatabase,
+              $PlayerOutfitChangedEventDetailsTable,
+              PlayerOutfitChangedEventDetail
+            >,
+          ),
+          PlayerOutfitChangedEventDetail,
+          PrefetchHooks Function()
+        > {
+  $$PlayerOutfitChangedEventDetailsTableTableManager(
+    _$LifeLogDatabase db,
+    $PlayerOutfitChangedEventDetailsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PlayerOutfitChangedEventDetailsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$PlayerOutfitChangedEventDetailsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$PlayerOutfitChangedEventDetailsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> gameEventId = const Value.absent(),
+                Value<String?> itemId = const Value.absent(),
+                Value<String?> itemName = const Value.absent(),
+                Value<String?> previousItemId = const Value.absent(),
+                Value<String?> previousItemName = const Value.absent(),
+              }) => PlayerOutfitChangedEventDetailsCompanion(
+                id: id,
+                gameEventId: gameEventId,
+                itemId: itemId,
+                itemName: itemName,
+                previousItemId: previousItemId,
+                previousItemName: previousItemName,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int gameEventId,
+                Value<String?> itemId = const Value.absent(),
+                Value<String?> itemName = const Value.absent(),
+                Value<String?> previousItemId = const Value.absent(),
+                Value<String?> previousItemName = const Value.absent(),
+              }) => PlayerOutfitChangedEventDetailsCompanion.insert(
+                id: id,
+                gameEventId: gameEventId,
+                itemId: itemId,
+                itemName: itemName,
+                previousItemId: previousItemId,
+                previousItemName: previousItemName,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $PlayerOutfitChangedEventDetailsTable,
+                    PlayerOutfitChangedEventDetail
+                  >(table),
+                  BaseReferences<
+                    _$LifeLogDatabase,
+                    $PlayerOutfitChangedEventDetailsTable,
+                    PlayerOutfitChangedEventDetail
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PlayerOutfitChangedEventDetailsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LifeLogDatabase,
+      $PlayerOutfitChangedEventDetailsTable,
+      PlayerOutfitChangedEventDetail,
+      $$PlayerOutfitChangedEventDetailsTableFilterComposer,
+      $$PlayerOutfitChangedEventDetailsTableOrderingComposer,
+      $$PlayerOutfitChangedEventDetailsTableAnnotationComposer,
+      $$PlayerOutfitChangedEventDetailsTableCreateCompanionBuilder,
+      $$PlayerOutfitChangedEventDetailsTableUpdateCompanionBuilder,
+      (
+        PlayerOutfitChangedEventDetail,
+        BaseReferences<
+          _$LifeLogDatabase,
+          $PlayerOutfitChangedEventDetailsTable,
+          PlayerOutfitChangedEventDetail
+        >,
+      ),
+      PlayerOutfitChangedEventDetail,
+      PrefetchHooks Function()
+    >;
+typedef $$TvWatchedEventDetailsTableCreateCompanionBuilder =
+    TvWatchedEventDetailsCompanion Function({
+      Value<int> id,
+      required int gameEventId,
+      required String programId,
+      required String programName,
+    });
+typedef $$TvWatchedEventDetailsTableUpdateCompanionBuilder =
+    TvWatchedEventDetailsCompanion Function({
+      Value<int> id,
+      Value<int> gameEventId,
+      Value<String> programId,
+      Value<String> programName,
+    });
+
+class $$TvWatchedEventDetailsTableFilterComposer
+    extends Composer<_$LifeLogDatabase, $TvWatchedEventDetailsTable> {
+  $$TvWatchedEventDetailsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get gameEventId => $composableBuilder(
+    column: $table.gameEventId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get programId => $composableBuilder(
+    column: $table.programId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get programName => $composableBuilder(
+    column: $table.programName,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$TvWatchedEventDetailsTableOrderingComposer
+    extends Composer<_$LifeLogDatabase, $TvWatchedEventDetailsTable> {
+  $$TvWatchedEventDetailsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get gameEventId => $composableBuilder(
+    column: $table.gameEventId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get programId => $composableBuilder(
+    column: $table.programId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get programName => $composableBuilder(
+    column: $table.programName,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$TvWatchedEventDetailsTableAnnotationComposer
+    extends Composer<_$LifeLogDatabase, $TvWatchedEventDetailsTable> {
+  $$TvWatchedEventDetailsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get gameEventId => $composableBuilder(
+    column: $table.gameEventId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get programId =>
+      $composableBuilder(column: $table.programId, builder: (column) => column);
+
+  GeneratedColumn<String> get programName => $composableBuilder(
+    column: $table.programName,
+    builder: (column) => column,
+  );
+}
+
+class $$TvWatchedEventDetailsTableTableManager
+    extends
+        RootTableManager<
+          _$LifeLogDatabase,
+          $TvWatchedEventDetailsTable,
+          TvWatchedEventDetail,
+          $$TvWatchedEventDetailsTableFilterComposer,
+          $$TvWatchedEventDetailsTableOrderingComposer,
+          $$TvWatchedEventDetailsTableAnnotationComposer,
+          $$TvWatchedEventDetailsTableCreateCompanionBuilder,
+          $$TvWatchedEventDetailsTableUpdateCompanionBuilder,
+          (
+            TvWatchedEventDetail,
+            BaseReferences<
+              _$LifeLogDatabase,
+              $TvWatchedEventDetailsTable,
+              TvWatchedEventDetail
+            >,
+          ),
+          TvWatchedEventDetail,
+          PrefetchHooks Function()
+        > {
+  $$TvWatchedEventDetailsTableTableManager(
+    _$LifeLogDatabase db,
+    $TvWatchedEventDetailsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$TvWatchedEventDetailsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$TvWatchedEventDetailsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$TvWatchedEventDetailsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> gameEventId = const Value.absent(),
+                Value<String> programId = const Value.absent(),
+                Value<String> programName = const Value.absent(),
+              }) => TvWatchedEventDetailsCompanion(
+                id: id,
+                gameEventId: gameEventId,
+                programId: programId,
+                programName: programName,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int gameEventId,
+                required String programId,
+                required String programName,
+              }) => TvWatchedEventDetailsCompanion.insert(
+                id: id,
+                gameEventId: gameEventId,
+                programId: programId,
+                programName: programName,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $TvWatchedEventDetailsTable,
+                    TvWatchedEventDetail
+                  >(table),
+                  BaseReferences<
+                    _$LifeLogDatabase,
+                    $TvWatchedEventDetailsTable,
+                    TvWatchedEventDetail
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$TvWatchedEventDetailsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LifeLogDatabase,
+      $TvWatchedEventDetailsTable,
+      TvWatchedEventDetail,
+      $$TvWatchedEventDetailsTableFilterComposer,
+      $$TvWatchedEventDetailsTableOrderingComposer,
+      $$TvWatchedEventDetailsTableAnnotationComposer,
+      $$TvWatchedEventDetailsTableCreateCompanionBuilder,
+      $$TvWatchedEventDetailsTableUpdateCompanionBuilder,
+      (
+        TvWatchedEventDetail,
+        BaseReferences<
+          _$LifeLogDatabase,
+          $TvWatchedEventDetailsTable,
+          TvWatchedEventDetail
+        >,
+      ),
+      TvWatchedEventDetail,
+      PrefetchHooks Function()
+    >;
+typedef $$HomeDecorationEventDetailsTableCreateCompanionBuilder =
+    HomeDecorationEventDetailsCompanion Function({
+      Value<int> id,
+      required int gameEventId,
+      required String itemId,
+      required String itemName,
+    });
+typedef $$HomeDecorationEventDetailsTableUpdateCompanionBuilder =
+    HomeDecorationEventDetailsCompanion Function({
+      Value<int> id,
+      Value<int> gameEventId,
+      Value<String> itemId,
+      Value<String> itemName,
+    });
+
+class $$HomeDecorationEventDetailsTableFilterComposer
+    extends Composer<_$LifeLogDatabase, $HomeDecorationEventDetailsTable> {
+  $$HomeDecorationEventDetailsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get gameEventId => $composableBuilder(
+    column: $table.gameEventId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get itemId => $composableBuilder(
+    column: $table.itemId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get itemName => $composableBuilder(
+    column: $table.itemName,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$HomeDecorationEventDetailsTableOrderingComposer
+    extends Composer<_$LifeLogDatabase, $HomeDecorationEventDetailsTable> {
+  $$HomeDecorationEventDetailsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get gameEventId => $composableBuilder(
+    column: $table.gameEventId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get itemId => $composableBuilder(
+    column: $table.itemId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get itemName => $composableBuilder(
+    column: $table.itemName,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$HomeDecorationEventDetailsTableAnnotationComposer
+    extends Composer<_$LifeLogDatabase, $HomeDecorationEventDetailsTable> {
+  $$HomeDecorationEventDetailsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get gameEventId => $composableBuilder(
+    column: $table.gameEventId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get itemId =>
+      $composableBuilder(column: $table.itemId, builder: (column) => column);
+
+  GeneratedColumn<String> get itemName =>
+      $composableBuilder(column: $table.itemName, builder: (column) => column);
+}
+
+class $$HomeDecorationEventDetailsTableTableManager
+    extends
+        RootTableManager<
+          _$LifeLogDatabase,
+          $HomeDecorationEventDetailsTable,
+          HomeDecorationEventDetail,
+          $$HomeDecorationEventDetailsTableFilterComposer,
+          $$HomeDecorationEventDetailsTableOrderingComposer,
+          $$HomeDecorationEventDetailsTableAnnotationComposer,
+          $$HomeDecorationEventDetailsTableCreateCompanionBuilder,
+          $$HomeDecorationEventDetailsTableUpdateCompanionBuilder,
+          (
+            HomeDecorationEventDetail,
+            BaseReferences<
+              _$LifeLogDatabase,
+              $HomeDecorationEventDetailsTable,
+              HomeDecorationEventDetail
+            >,
+          ),
+          HomeDecorationEventDetail,
+          PrefetchHooks Function()
+        > {
+  $$HomeDecorationEventDetailsTableTableManager(
+    _$LifeLogDatabase db,
+    $HomeDecorationEventDetailsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$HomeDecorationEventDetailsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$HomeDecorationEventDetailsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$HomeDecorationEventDetailsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> gameEventId = const Value.absent(),
+                Value<String> itemId = const Value.absent(),
+                Value<String> itemName = const Value.absent(),
+              }) => HomeDecorationEventDetailsCompanion(
+                id: id,
+                gameEventId: gameEventId,
+                itemId: itemId,
+                itemName: itemName,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int gameEventId,
+                required String itemId,
+                required String itemName,
+              }) => HomeDecorationEventDetailsCompanion.insert(
+                id: id,
+                gameEventId: gameEventId,
+                itemId: itemId,
+                itemName: itemName,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $HomeDecorationEventDetailsTable,
+                    HomeDecorationEventDetail
+                  >(table),
+                  BaseReferences<
+                    _$LifeLogDatabase,
+                    $HomeDecorationEventDetailsTable,
+                    HomeDecorationEventDetail
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$HomeDecorationEventDetailsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LifeLogDatabase,
+      $HomeDecorationEventDetailsTable,
+      HomeDecorationEventDetail,
+      $$HomeDecorationEventDetailsTableFilterComposer,
+      $$HomeDecorationEventDetailsTableOrderingComposer,
+      $$HomeDecorationEventDetailsTableAnnotationComposer,
+      $$HomeDecorationEventDetailsTableCreateCompanionBuilder,
+      $$HomeDecorationEventDetailsTableUpdateCompanionBuilder,
+      (
+        HomeDecorationEventDetail,
+        BaseReferences<
+          _$LifeLogDatabase,
+          $HomeDecorationEventDetailsTable,
+          HomeDecorationEventDetail
+        >,
+      ),
+      HomeDecorationEventDetail,
+      PrefetchHooks Function()
+    >;
+typedef $$PhoneCallEventDetailsTableCreateCompanionBuilder =
+    PhoneCallEventDetailsCompanion Function({
+      Value<int> id,
+      required int gameEventId,
+      Value<String?> npcId,
+      Value<String?> npcName,
+      required String actionId,
+      required String actionName,
+    });
+typedef $$PhoneCallEventDetailsTableUpdateCompanionBuilder =
+    PhoneCallEventDetailsCompanion Function({
+      Value<int> id,
+      Value<int> gameEventId,
+      Value<String?> npcId,
+      Value<String?> npcName,
+      Value<String> actionId,
+      Value<String> actionName,
+    });
+
+class $$PhoneCallEventDetailsTableFilterComposer
+    extends Composer<_$LifeLogDatabase, $PhoneCallEventDetailsTable> {
+  $$PhoneCallEventDetailsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get gameEventId => $composableBuilder(
+    column: $table.gameEventId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get npcId => $composableBuilder(
+    column: $table.npcId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get npcName => $composableBuilder(
+    column: $table.npcName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get actionId => $composableBuilder(
+    column: $table.actionId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get actionName => $composableBuilder(
+    column: $table.actionName,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PhoneCallEventDetailsTableOrderingComposer
+    extends Composer<_$LifeLogDatabase, $PhoneCallEventDetailsTable> {
+  $$PhoneCallEventDetailsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get gameEventId => $composableBuilder(
+    column: $table.gameEventId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get npcId => $composableBuilder(
+    column: $table.npcId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get npcName => $composableBuilder(
+    column: $table.npcName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get actionId => $composableBuilder(
+    column: $table.actionId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get actionName => $composableBuilder(
+    column: $table.actionName,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PhoneCallEventDetailsTableAnnotationComposer
+    extends Composer<_$LifeLogDatabase, $PhoneCallEventDetailsTable> {
+  $$PhoneCallEventDetailsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get gameEventId => $composableBuilder(
+    column: $table.gameEventId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get npcId =>
+      $composableBuilder(column: $table.npcId, builder: (column) => column);
+
+  GeneratedColumn<String> get npcName =>
+      $composableBuilder(column: $table.npcName, builder: (column) => column);
+
+  GeneratedColumn<String> get actionId =>
+      $composableBuilder(column: $table.actionId, builder: (column) => column);
+
+  GeneratedColumn<String> get actionName => $composableBuilder(
+    column: $table.actionName,
+    builder: (column) => column,
+  );
+}
+
+class $$PhoneCallEventDetailsTableTableManager
+    extends
+        RootTableManager<
+          _$LifeLogDatabase,
+          $PhoneCallEventDetailsTable,
+          PhoneCallEventDetail,
+          $$PhoneCallEventDetailsTableFilterComposer,
+          $$PhoneCallEventDetailsTableOrderingComposer,
+          $$PhoneCallEventDetailsTableAnnotationComposer,
+          $$PhoneCallEventDetailsTableCreateCompanionBuilder,
+          $$PhoneCallEventDetailsTableUpdateCompanionBuilder,
+          (
+            PhoneCallEventDetail,
+            BaseReferences<
+              _$LifeLogDatabase,
+              $PhoneCallEventDetailsTable,
+              PhoneCallEventDetail
+            >,
+          ),
+          PhoneCallEventDetail,
+          PrefetchHooks Function()
+        > {
+  $$PhoneCallEventDetailsTableTableManager(
+    _$LifeLogDatabase db,
+    $PhoneCallEventDetailsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PhoneCallEventDetailsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$PhoneCallEventDetailsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$PhoneCallEventDetailsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> gameEventId = const Value.absent(),
+                Value<String?> npcId = const Value.absent(),
+                Value<String?> npcName = const Value.absent(),
+                Value<String> actionId = const Value.absent(),
+                Value<String> actionName = const Value.absent(),
+              }) => PhoneCallEventDetailsCompanion(
+                id: id,
+                gameEventId: gameEventId,
+                npcId: npcId,
+                npcName: npcName,
+                actionId: actionId,
+                actionName: actionName,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int gameEventId,
+                Value<String?> npcId = const Value.absent(),
+                Value<String?> npcName = const Value.absent(),
+                required String actionId,
+                required String actionName,
+              }) => PhoneCallEventDetailsCompanion.insert(
+                id: id,
+                gameEventId: gameEventId,
+                npcId: npcId,
+                npcName: npcName,
+                actionId: actionId,
+                actionName: actionName,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $PhoneCallEventDetailsTable,
+                    PhoneCallEventDetail
+                  >(table),
+                  BaseReferences<
+                    _$LifeLogDatabase,
+                    $PhoneCallEventDetailsTable,
+                    PhoneCallEventDetail
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PhoneCallEventDetailsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LifeLogDatabase,
+      $PhoneCallEventDetailsTable,
+      PhoneCallEventDetail,
+      $$PhoneCallEventDetailsTableFilterComposer,
+      $$PhoneCallEventDetailsTableOrderingComposer,
+      $$PhoneCallEventDetailsTableAnnotationComposer,
+      $$PhoneCallEventDetailsTableCreateCompanionBuilder,
+      $$PhoneCallEventDetailsTableUpdateCompanionBuilder,
+      (
+        PhoneCallEventDetail,
+        BaseReferences<
+          _$LifeLogDatabase,
+          $PhoneCallEventDetailsTable,
+          PhoneCallEventDetail
+        >,
+      ),
+      PhoneCallEventDetail,
+      PrefetchHooks Function()
+    >;
 
 class $LifeLogDatabaseManager {
   final _$LifeLogDatabase _db;
@@ -30885,4 +33289,20 @@ class $LifeLogDatabaseManager {
       );
   $$NpcHeartEventDetailsTableTableManager get npcHeartEventDetails =>
       $$NpcHeartEventDetailsTableTableManager(_db, _db.npcHeartEventDetails);
+  $$PlayerOutfitChangedEventDetailsTableTableManager
+  get playerOutfitChangedEventDetails =>
+      $$PlayerOutfitChangedEventDetailsTableTableManager(
+        _db,
+        _db.playerOutfitChangedEventDetails,
+      );
+  $$TvWatchedEventDetailsTableTableManager get tvWatchedEventDetails =>
+      $$TvWatchedEventDetailsTableTableManager(_db, _db.tvWatchedEventDetails);
+  $$HomeDecorationEventDetailsTableTableManager
+  get homeDecorationEventDetails =>
+      $$HomeDecorationEventDetailsTableTableManager(
+        _db,
+        _db.homeDecorationEventDetails,
+      );
+  $$PhoneCallEventDetailsTableTableManager get phoneCallEventDetails =>
+      $$PhoneCallEventDetailsTableTableManager(_db, _db.phoneCallEventDetails);
 }

@@ -21,6 +21,7 @@ class SeasonStatsResult {
     required this.economy,
     required this.exploration,
     required this.growth,
+    required this.leisure,
     required this.npcReview,
     required this.rankedDomains,
     required this.primaryDomain,
@@ -33,6 +34,7 @@ class SeasonStatsResult {
   final SeasonEconomyStats economy;
   final SeasonExplorationStats exploration;
   final SeasonGrowthStats growth;
+  final SeasonLeisureStats leisure;
   final SeasonNpcReview npcReview;
   final List<SeasonLifeDomain> rankedDomains;
   final SeasonLifeDomain? primaryDomain;
@@ -65,6 +67,7 @@ SeasonStatsResult extractSeasonStats(List<SeasonEvent> events) {
   int dialogueCount = 0;
   int giftCount = 0;
   int heartEventCount = 0;
+  int phoneCallCount = 0;
   int friendshipGainTotal = 0;
   int friendshipLossTotal = 0;
 
@@ -88,6 +91,10 @@ SeasonStatsResult extractSeasonStats(List<SeasonEvent> events) {
   int questCompletedCount = 0;
   int questFailedCount = 0;
   int milestoneCount = 0;
+  int outfitChangeCount = 0;
+  int tvWatchedCount = 0;
+  int homeDecorationCount = 0;
+  int calendarViewedCount = 0;
 
   final Set<String> interactedNpcNames = <String>{};
   final Map<String, int> npcNetChanges = <String, int>{};
@@ -187,6 +194,16 @@ SeasonStatsResult extractSeasonStats(List<SeasonEvent> events) {
         }
       case 'npc_heart_event':
         heartEventCount++;
+      case 'phone_call':
+        phoneCallCount++;
+      case 'player_outfit_changed':
+        outfitChangeCount++;
+      case 'tv_watched':
+        tvWatchedCount++;
+      case 'home_decoration':
+        homeDecorationCount++;
+      case 'calendar_viewed':
+        calendarViewedCount++;
       case 'item_purchased':
         purchaseCount++;
         if (details is SeasonItemFlowDetails) {
@@ -256,6 +273,7 @@ SeasonStatsResult extractSeasonStats(List<SeasonEvent> events) {
     dialogueCount: dialogueCount,
     giftCount: giftCount,
     heartEventCount: heartEventCount,
+    phoneCallCount: phoneCallCount,
     friendshipGainTotal: friendshipGainTotal,
     friendshipLossTotal: friendshipLossTotal,
   );
@@ -282,6 +300,12 @@ SeasonStatsResult extractSeasonStats(List<SeasonEvent> events) {
     questCompletedCount: questCompletedCount,
     questFailedCount: questFailedCount,
     milestoneCount: milestoneCount,
+  );
+  final SeasonLeisureStats leisure = SeasonLeisureStats(
+    outfitChangeCount: outfitChangeCount,
+    tvWatchedCount: tvWatchedCount,
+    homeDecorationCount: homeDecorationCount,
+    calendarViewedCount: calendarViewedCount,
   );
 
   final List<SeasonNpcStanding> growthStandings =
@@ -322,6 +346,7 @@ SeasonStatsResult extractSeasonStats(List<SeasonEvent> events) {
     SeasonLifeDomain.economy: economy.activityCount,
     SeasonLifeDomain.exploration: exploration.activityCount,
     SeasonLifeDomain.growth: growth.activityCount,
+    SeasonLifeDomain.leisure: leisure.activityCount,
   };
   final List<MapEntry<SeasonLifeDomain, int>> rankedEntries =
       domainCounts.entries
@@ -359,6 +384,7 @@ SeasonStatsResult extractSeasonStats(List<SeasonEvent> events) {
     economy: economy,
     exploration: exploration,
     growth: growth,
+    leisure: leisure,
     npcReview: npcReview,
     rankedDomains: List.unmodifiable(rankedDomains),
     primaryDomain: primaryDomain,

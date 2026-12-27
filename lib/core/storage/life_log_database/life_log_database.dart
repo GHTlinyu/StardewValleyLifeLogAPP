@@ -11,6 +11,7 @@ import 'package:stardew_valley_life_log_app/core/storage/life_log_database/table
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/forage_collected.dart';
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/game_events.dart';
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/grass_planting.dart';
+import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/home_decoration.dart';
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/hoe_digging.dart';
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/item_cooked.dart';
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/item_crafted.dart';
@@ -24,12 +25,15 @@ import 'package:stardew_valley_life_log_app/core/storage/life_log_database/table
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/npc_gift.dart';
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/npc_heart_event.dart';
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/ore_mined.dart';
+import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/phone_call.dart';
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/player_fainted.dart';
+import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/player_outfit_changed.dart';
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/quest_event.dart';
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/skill_level_up.dart';
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/trash_can_search.dart';
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/tree_chopped.dart';
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/tree_planting.dart';
+import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/tv_watched.dart';
 
 part 'life_log_database.g.dart';
 
@@ -81,6 +85,10 @@ part 'life_log_database.g.dart';
     NpcGiftEventDetails,
     NpcFriendshipChangedEventDetails,
     NpcHeartEventDetails,
+    PlayerOutfitChangedEventDetails,
+    TvWatchedEventDetails,
+    HomeDecorationEventDetails,
+    PhoneCallEventDetails,
   ],
 )
 class LifeLogDatabase extends _$LifeLogDatabase {

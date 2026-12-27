@@ -1705,5 +1705,197 @@
         "type": "String"
       }
     }
+  },
+  "eventTypePlayerOutfitChanged": "Player Outfit Changed",
+  "eventTypeTvWatched": "TV Watched",
+  "eventTypeHomeDecoration": "Home Decoration",
+  "eventTypePhoneCall": "Phone Call",
+  "eventTypeCalendarViewed": "Calendar Viewed",
+  "activityOverviewLeisure": "Spent the day enjoying the little things",
+  "activitySecondaryLeisure": "leisure time",
+  "dailyMemoryLeisureOutfitClause": "{count, plural, =1{changed outfit 1 time} other{changed outfit {count} times}}",
+  "@dailyMemoryLeisureOutfitClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryLeisureTvClause": "{count, plural, =1{watched TV 1 time} other{watched TV {count} times}}",
+  "@dailyMemoryLeisureTvClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryLeisureHomeDecorationClause": "{count, plural, =1{decorated the home 1 time} other{decorated the home {count} times}}",
+  "@dailyMemoryLeisureHomeDecorationClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryLeisureCalendarClause": "{count, plural, =1{checked the calendar 1 time} other{checked the calendar {count} times}}",
+  "@dailyMemoryLeisureCalendarClause": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyMemoryDetailPhoneCall": "Made or received {count, plural, =1{1 phone call} other{{count} phone calls}}.",
+  "@dailyMemoryDetailPhoneCall": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timelineGroupOutfitChange": "Outfit Change",
+  "timelineGroupTvWatching": "Watching TV",
+  "timelineGroupHomeDecoration": "Home Decorating",
+  "timelineGroupPhoneCall": "Phone Calls",
+  "timelineGroupCalendarViewing": "Calendar Check",
+  "dailyMemoryTimelineTvWithPrograms": "Watched TV {count, plural, =1{1 time} other{{count} times}}: {programs}",
+  "@dailyMemoryTimelineTvWithPrograms": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "programs": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyMemoryTimelineHomeDecorationWithItems": "Decorated the home {count, plural, =1{1 time} other{{count} times}}: {items}",
+  "@dailyMemoryTimelineHomeDecorationWithItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyMemoryPhoneCallOutgoingNpc": "Called {npc}: {action}",
+  "@dailyMemoryPhoneCallOutgoingNpc": {
+    "placeholders": {
+      "npc": {
+        "type": "String"
+      },
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyMemoryPhoneCallOutgoing": "Outgoing call: {action}",
+  "@dailyMemoryPhoneCallOutgoing": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyMemoryPhoneCallIncomingNpc": "Call from {npc}: {action}",
+  "@dailyMemoryPhoneCallIncomingNpc": {
+    "placeholders": {
+      "npc": {
+        "type": "String"
+      },
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyMemoryPhoneCallIncoming": "Incoming call: {action}",
+  "@dailyMemoryPhoneCallIncoming": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyMemoryPhoneCallSummary": "{count, plural, =1{1 call} other{{count} calls}}: {details}",
+  "@dailyMemoryPhoneCallSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyMemoryPhoneCallDetailSeparator": "; ",
+  "tvProgramWeather": "Weather Forecast",
+  "tvProgramFortune": "Fortune Teller",
+  "tvProgramLivinOffTheLand": "Livin' Off the Land",
+  "tvProgramQueenOfSauce": "The Queen of Sauce",
+  "tvProgramFishing": "Fishing",
+  "tvProgramCursedDoll": "???",
+  "tvProgramGreenRain": "Green Rain Static",
+  "phoneActionCheckShopStock": "Check shop stock",
+  "phoneActionHouseUpgradeCost": "Check house upgrade costs",
+  "phoneActionBuildingUpgradeCost": "Check building upgrade costs",
+  "phoneActionToolUpgradeCost": "Check tool upgrade costs",
+  "phoneActionAnimalPrices": "Check animal prices",
+  "phoneActionSaloon": "Ask about hours and today's menu",
+  "phoneActionAdventureGuild": "Recover lost mine items",
+  "phoneActionIncoming0": "Ask if the farm has pigs",
+  "phoneActionIncoming1": "Check in on the farm",
+  "phoneActionIncoming2": "Thank you and promote the shop",
+  "phoneActionIncoming3": "Unintelligible recorded message",
+  "phoneActionIncoming4": "Thank you for the sauce",
+  "phoneActionIncoming5": "Hat sales pitch",
+  "phoneActionIncoming6": "Eerie whispers",
+  "phoneActionIncoming7": "Joja refund scam",
+  "seasonDomainLeisure": "Leisure & Home",
+  "seasonMetricOutfitChanges": "Outfit Changes",
+  "seasonMetricTvWatched": "TV Watched",
+  "seasonMetricHomeDecorations": "Home Decorating",
+  "seasonMetricCalendarViewed": "Calendar Checks",
+  "seasonMetricPhoneCalls": "Phone Calls",
+  "seasonClausePhoneCalls": "{count, plural, =1{made or received 1 phone call} other{made or received {count} phone calls}}",
+  "@seasonClausePhoneCalls": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonClauseOutfitChanges": "{count, plural, =1{changed outfits 1 time} other{changed outfits {count} times}}",
+  "@seasonClauseOutfitChanges": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonClauseTvWatched": "{count, plural, =1{watched TV 1 time} other{watched TV {count} times}}",
+  "@seasonClauseTvWatched": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonClauseHomeDecorations": "{count, plural, =1{decorated the home 1 time} other{decorated the home {count} times}}",
+  "@seasonClauseHomeDecorations": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seasonClauseCalendarViewed": "{count, plural, =1{checked the calendar 1 time} other{checked the calendar {count} times}}",
+  "@seasonClauseCalendarViewed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

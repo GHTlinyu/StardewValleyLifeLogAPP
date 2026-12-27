@@ -152,5 +152,6 @@ IconData _iconForDomain(SeasonLifeDomain domain) {
     SeasonLifeDomain.economy => Icons.account_balance_wallet_outlined,
     SeasonLifeDomain.exploration => Icons.explore_outlined,
     SeasonLifeDomain.growth => Icons.trending_up,
+    SeasonLifeDomain.leisure => Icons.weekend_outlined,
   };
 }

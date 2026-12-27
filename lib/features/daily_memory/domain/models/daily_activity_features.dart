@@ -42,6 +42,11 @@ class DailyActivityFeatures {
     this.craftedCount = 0,
     this.cookedCount = 0,
     this.faintedCount = 0,
+    this.outfitChangeCount = 0,
+    this.tvWatchedCount = 0,
+    this.homeDecorationCount = 0,
+    this.calendarViewedCount = 0,
+    this.phoneCallCount = 0,
   });
 
   final int totalEvents;
@@ -95,6 +100,12 @@ class DailyActivityFeatures {
   final int cookedCount;
 
   final int faintedCount;
+
+  final int outfitChangeCount;
+  final int tvWatchedCount;
+  final int homeDecorationCount;
+  final int calendarViewedCount;
+  final int phoneCallCount;
 
   int get animalCareCount => animalPettedCount + animalProduceCount;
 }

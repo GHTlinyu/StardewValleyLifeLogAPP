@@ -1,5 +1,13 @@
 /// 季节回忆的生活领域。
-enum SeasonLifeDomain { farming, mining, social, economy, exploration, growth }
+enum SeasonLifeDomain {
+  farming,
+  mining,
+  social,
+  economy,
+  exploration,
+  growth,
+  leisure,
+}
 
 /// 农场经营领域统计。
 class SeasonFarmingStats {
@@ -85,6 +93,7 @@ class SeasonSocialStats {
     this.dialogueCount = 0,
     this.giftCount = 0,
     this.heartEventCount = 0,
+    this.phoneCallCount = 0,
     this.friendshipGainTotal = 0,
     this.friendshipLossTotal = 0,
   });
@@ -95,6 +104,9 @@ class SeasonSocialStats {
   /// 当季 NPC 红心事件次数（按底层事件计，不按 NPC 条数重复计）。
   final int heartEventCount;
 
+  /// 当季通话次数（外拨与来电）。
+  final int phoneCallCount;
+
   /// 正向好感度变化合计（点数）。
   final int friendshipGainTotal;
 
@@ -103,7 +115,8 @@ class SeasonSocialStats {
 
   int get friendshipNetChange => friendshipGainTotal - friendshipLossTotal;
 
-  int get activityCount => dialogueCount + giftCount + heartEventCount;
+  int get activityCount =>
+      dialogueCount + giftCount + heartEventCount + phoneCallCount;
 }
 
 /// 经济生活领域统计。
@@ -180,4 +193,25 @@ class SeasonGrowthStats {
   final int milestoneCount;
 
   int get activityCount => skillUpCount + questCompletedCount + milestoneCount;
+}
+
+/// 休闲生活领域统计。
+class SeasonLeisureStats {
+  const SeasonLeisureStats({
+    this.outfitChangeCount = 0,
+    this.tvWatchedCount = 0,
+    this.homeDecorationCount = 0,
+    this.calendarViewedCount = 0,
+  });
+
+  final int outfitChangeCount;
+  final int tvWatchedCount;
+  final int homeDecorationCount;
+  final int calendarViewedCount;
+
+  int get activityCount =>
+      outfitChangeCount +
+      tvWatchedCount +
+      homeDecorationCount +
+      calendarViewedCount;
 }

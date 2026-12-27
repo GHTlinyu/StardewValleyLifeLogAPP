@@ -7,4 +7,5 @@ enum DailyActivityCategory {
   exploration,
   growth,
   crafting,
+  leisure,
 }

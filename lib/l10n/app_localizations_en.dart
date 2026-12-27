@@ -2619,4 +2619,291 @@ class AppLocalizationsEn extends AppLocalizations {
   String seasonHighlightFirstHeartEventMulti(String names) {
     return 'First heart event: $names';
   }
+
+  @override
+  String get eventTypePlayerOutfitChanged => 'Player Outfit Changed';
+
+  @override
+  String get eventTypeTvWatched => 'TV Watched';
+
+  @override
+  String get eventTypeHomeDecoration => 'Home Decoration';
+
+  @override
+  String get eventTypePhoneCall => 'Phone Call';
+
+  @override
+  String get eventTypeCalendarViewed => 'Calendar Viewed';
+
+  @override
+  String get activityOverviewLeisure =>
+      'Spent the day enjoying the little things';
+
+  @override
+  String get activitySecondaryLeisure => 'leisure time';
+
+  @override
+  String dailyMemoryLeisureOutfitClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'changed outfit $count times',
+      one: 'changed outfit 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dailyMemoryLeisureTvClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'watched TV $count times',
+      one: 'watched TV 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dailyMemoryLeisureHomeDecorationClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'decorated the home $count times',
+      one: 'decorated the home 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dailyMemoryLeisureCalendarClause(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'checked the calendar $count times',
+      one: 'checked the calendar 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dailyMemoryDetailPhoneCall(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count phone calls',
+      one: '1 phone call',
+    );
+    return 'Made or received $_temp0.';
+  }
+
+  @override
+  String get timelineGroupOutfitChange => 'Outfit Change';
+
+  @override
+  String get timelineGroupTvWatching => 'Watching TV';
+
+  @override
+  String get timelineGroupHomeDecoration => 'Home Decorating';
+
+  @override
+  String get timelineGroupPhoneCall => 'Phone Calls';
+
+  @override
+  String get timelineGroupCalendarViewing => 'Calendar Check';
+
+  @override
+  String dailyMemoryTimelineTvWithPrograms(int count, String programs) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: '1 time',
+    );
+    return 'Watched TV $_temp0: $programs';
+  }
+
+  @override
+  String dailyMemoryTimelineHomeDecorationWithItems(int count, String items) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count times',
+      one: '1 time',
+    );
+    return 'Decorated the home $_temp0: $items';
+  }
+
+  @override
+  String dailyMemoryPhoneCallOutgoingNpc(String npc, String action) {
+    return 'Called $npc: $action';
+  }
+
+  @override
+  String dailyMemoryPhoneCallOutgoing(String action) {
+    return 'Outgoing call: $action';
+  }
+
+  @override
+  String dailyMemoryPhoneCallIncomingNpc(String npc, String action) {
+    return 'Call from $npc: $action';
+  }
+
+  @override
+  String dailyMemoryPhoneCallIncoming(String action) {
+    return 'Incoming call: $action';
+  }
+
+  @override
+  String dailyMemoryPhoneCallSummary(int count, String details) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count calls',
+      one: '1 call',
+    );
+    return '$_temp0: $details';
+  }
+
+  @override
+  String get dailyMemoryPhoneCallDetailSeparator => '; ';
+
+  @override
+  String get tvProgramWeather => 'Weather Forecast';
+
+  @override
+  String get tvProgramFortune => 'Fortune Teller';
+
+  @override
+  String get tvProgramLivinOffTheLand => 'Livin\' Off the Land';
+
+  @override
+  String get tvProgramQueenOfSauce => 'The Queen of Sauce';
+
+  @override
+  String get tvProgramFishing => 'Fishing';
+
+  @override
+  String get tvProgramCursedDoll => '???';
+
+  @override
+  String get tvProgramGreenRain => 'Green Rain Static';
+
+  @override
+  String get phoneActionCheckShopStock => 'Check shop stock';
+
+  @override
+  String get phoneActionHouseUpgradeCost => 'Check house upgrade costs';
+
+  @override
+  String get phoneActionBuildingUpgradeCost => 'Check building upgrade costs';
+
+  @override
+  String get phoneActionToolUpgradeCost => 'Check tool upgrade costs';
+
+  @override
+  String get phoneActionAnimalPrices => 'Check animal prices';
+
+  @override
+  String get phoneActionSaloon => 'Ask about hours and today\'s menu';
+
+  @override
+  String get phoneActionAdventureGuild => 'Recover lost mine items';
+
+  @override
+  String get phoneActionIncoming0 => 'Ask if the farm has pigs';
+
+  @override
+  String get phoneActionIncoming1 => 'Check in on the farm';
+
+  @override
+  String get phoneActionIncoming2 => 'Thank you and promote the shop';
+
+  @override
+  String get phoneActionIncoming3 => 'Unintelligible recorded message';
+
+  @override
+  String get phoneActionIncoming4 => 'Thank you for the sauce';
+
+  @override
+  String get phoneActionIncoming5 => 'Hat sales pitch';
+
+  @override
+  String get phoneActionIncoming6 => 'Eerie whispers';
+
+  @override
+  String get phoneActionIncoming7 => 'Joja refund scam';
+
+  @override
+  String get seasonDomainLeisure => 'Leisure & Home';
+
+  @override
+  String get seasonMetricOutfitChanges => 'Outfit Changes';
+
+  @override
+  String get seasonMetricTvWatched => 'TV Watched';
+
+  @override
+  String get seasonMetricHomeDecorations => 'Home Decorating';
+
+  @override
+  String get seasonMetricCalendarViewed => 'Calendar Checks';
+
+  @override
+  String get seasonMetricPhoneCalls => 'Phone Calls';
+
+  @override
+  String seasonClausePhoneCalls(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'made or received $count phone calls',
+      one: 'made or received 1 phone call',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonClauseOutfitChanges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'changed outfits $count times',
+      one: 'changed outfits 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonClauseTvWatched(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'watched TV $count times',
+      one: 'watched TV 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonClauseHomeDecorations(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'decorated the home $count times',
+      one: 'decorated the home 1 time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String seasonClauseCalendarViewed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'checked the calendar $count times',
+      one: 'checked the calendar 1 time',
+    );
+    return '$_temp0';
+  }
 }

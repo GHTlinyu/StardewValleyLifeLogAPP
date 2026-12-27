@@ -14,6 +14,7 @@ class SeasonMemoryReport {
     this.economy = const SeasonEconomyStats(),
     this.exploration = const SeasonExplorationStats(),
     this.growth = const SeasonGrowthStats(),
+    this.leisure = const SeasonLeisureStats(),
     this.npcReview = const SeasonNpcReview(),
     this.rankedDomains = const <SeasonLifeDomain>[],
     this.primaryDomain,
@@ -32,6 +33,7 @@ class SeasonMemoryReport {
   final SeasonEconomyStats economy;
   final SeasonExplorationStats exploration;
   final SeasonGrowthStats growth;
+  final SeasonLeisureStats leisure;
   final SeasonNpcReview npcReview;
 
   /// 按领域活跃次数从高到低排序的生活领域。

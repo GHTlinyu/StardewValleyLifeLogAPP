@@ -112,6 +112,10 @@ const List<EventActivityRule> eventActivityRules = <EventActivityRule>[
     category: DailyActivityCategory.social,
   ),
   EventActivityRule(
+    eventType: 'phone_call',
+    category: DailyActivityCategory.social,
+  ),
+  EventActivityRule(
     eventType: 'npc_friendship_changed',
     category: DailyActivityCategory.social,
     countsAsActivity: false,
@@ -167,6 +171,24 @@ const List<EventActivityRule> eventActivityRules = <EventActivityRule>[
   EventActivityRule(
     eventType: 'item_cooked',
     category: DailyActivityCategory.crafting,
+  ),
+
+  // 休闲生活（补充分类：穿搭、看电视、装修、看日历）
+  EventActivityRule(
+    eventType: 'player_outfit_changed',
+    category: DailyActivityCategory.leisure,
+  ),
+  EventActivityRule(
+    eventType: 'tv_watched',
+    category: DailyActivityCategory.leisure,
+  ),
+  EventActivityRule(
+    eventType: 'home_decoration',
+    category: DailyActivityCategory.leisure,
+  ),
+  EventActivityRule(
+    eventType: 'calendar_viewed',
+    category: DailyActivityCategory.leisure,
   ),
 ];
 

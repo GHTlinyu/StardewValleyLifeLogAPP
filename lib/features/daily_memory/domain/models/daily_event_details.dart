@@ -198,3 +198,31 @@ class NpcHeartEventDetails extends DailyEventDetails {
 
   final List<NpcHeartEventNpc> npcs;
 }
+
+/// 看电视详情。
+class TvWatchedDetails extends DailyEventDetails {
+  const TvWatchedDetails({required this.programId, required this.programName});
+
+  final String programId;
+  final String programName;
+}
+
+/// 布置家居详情。
+class HomeDecorationDetails extends DailyEventDetails {
+  const HomeDecorationDetails({required this.itemName});
+
+  final String itemName;
+}
+
+/// 通电话详情。
+class PhoneCallDetails extends DailyEventDetails {
+  const PhoneCallDetails({
+    required this.npcName,
+    required this.actionId,
+    required this.actionName,
+  });
+
+  final String? npcName;
+  final String actionId;
+  final String actionName;
+}
