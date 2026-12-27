@@ -24,4 +24,10 @@ class GameEvents extends Table {
   IntColumn get tileX => integer().nullable()();
 
   IntColumn get tileY => integer().nullable()();
+
+  /// 事件发生地点上下文的天气代码（sunny/rainy/stormy/snowy/windy/green_rain）。
+  TextColumn get weather => text().nullable()();
+
+  /// 玩家当天运势原始数值（Game1.player.DailyLuck，通常范围 -0.2~0.2）。
+  RealColumn get dailyLuck => real().nullable()();
 }

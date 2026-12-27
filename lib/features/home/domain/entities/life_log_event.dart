@@ -14,6 +14,8 @@ class LifeLogEvent {
     this.locationName,
     this.tileX,
     this.tileY,
+    this.weather,
+    this.dailyLuck,
     this.detail,
   });
 
@@ -28,6 +30,12 @@ class LifeLogEvent {
   final String? locationName;
   final int? tileX;
   final int? tileY;
+
+  /// 事件发生地点上下文的天气代码（sunny/rainy/stormy/snowy/windy/green_rain）。
+  final String? weather;
+
+  /// 玩家当天运势原始数值（通常 -0.2~0.2）。
+  final double? dailyLuck;
 
   /// 事件详情；详情缺失或未知事件类型时为 null。
   final LifeLogEventDetail? detail;

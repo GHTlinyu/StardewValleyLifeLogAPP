@@ -92,6 +92,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get labelSaveId => '存档';
 
   @override
+  String get labelWeather => '天气';
+
+  @override
+  String get labelDailyLuck => '今日运势';
+
+  @override
   String get labelFarmType => '农场类型';
 
   @override
@@ -159,6 +165,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get labelSeed => '种子';
+
+  @override
+  String get labelCrop => '作物';
+
+  @override
+  String get labelCanLevel => '水壶等级';
+
+  @override
+  String get labelFertilizer => '肥料';
 
   @override
   String get labelGardenPot => '花盆种植';
@@ -297,6 +312,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get eventTypeCropPlanting => '农作物种植';
+
+  @override
+  String get eventTypeCropWatering => '农作物浇水';
+
+  @override
+  String get eventTypeCropFertilizing => '农作物施肥';
 
   @override
   String get eventTypeTreePlanting => '树苗种植';
@@ -612,6 +633,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get targetTypeMonster => '怪物';
+
+  @override
+  String get weatherSunny => '晴天';
+
+  @override
+  String get weatherRainy => '雨天';
+
+  @override
+  String get weatherStormy => '雷雨';
+
+  @override
+  String get weatherSnowy => '雪天';
+
+  @override
+  String get weatherWindy => '大风';
+
+  @override
+  String get weatherGreenRain => '绿雨';
 
   @override
   String get changeReasonTalk => '每日对话';

@@ -196,6 +196,42 @@ final class CropPlantingEventDetail extends LifeLogEventDetail {
   final bool isGardenPot;
 }
 
+/// `crop_watering`：农作物浇水。
+final class CropWateringEventDetail extends LifeLogEventDetail {
+  const CropWateringEventDetail({
+    this.cropItemId,
+    this.cropItemName,
+    required this.canLevel,
+    required this.isCharged,
+    required this.staminaCost,
+    required this.isGardenPot,
+  });
+
+  final String? cropItemId;
+  final String? cropItemName;
+  final int canLevel;
+  final bool isCharged;
+  final double staminaCost;
+  final bool isGardenPot;
+}
+
+/// `crop_fertilizing`：农作物施肥。
+final class CropFertilizingEventDetail extends LifeLogEventDetail {
+  const CropFertilizingEventDetail({
+    required this.fertilizerId,
+    required this.fertilizerName,
+    this.cropItemId,
+    this.cropItemName,
+    required this.isGardenPot,
+  });
+
+  final String fertilizerId;
+  final String fertilizerName;
+  final String? cropItemId;
+  final String? cropItemName;
+  final bool isGardenPot;
+}
+
 /// `tree_planting`：树苗种植。
 final class TreePlantingEventDetail extends LifeLogEventDetail {
   const TreePlantingEventDetail({

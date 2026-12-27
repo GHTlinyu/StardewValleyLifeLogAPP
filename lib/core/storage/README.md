@@ -11,7 +11,7 @@ lib/core/storage/
 │   ├── local_database.g.dart            # Drift 生成代码（提交，不手改）
 │   └── local_database_connection.dart   # 入口 openLocalDatabase / 关闭 closeLocalDatabase
 ├── life_log_database/                   # 上传的 life_log.db 数据库管理
-│   ├── life_log_database.dart           # LifeLogDatabase 定义（@DriftDatabase，39 张表）
+│   ├── life_log_database.dart           # LifeLogDatabase 定义（@DriftDatabase）
 │   ├── life_log_database.g.dart         # Drift 生成代码（提交，不手改）
 │   ├── life_log_database_connection.dart # 入口 openLifeLogDatabase / 关闭 closeLifeLogDatabase
 │   └── tables/                          # 每个事件类型一个表定义文件

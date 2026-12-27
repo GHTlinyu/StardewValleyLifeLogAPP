@@ -95,6 +95,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get labelSaveId => 'Save';
 
   @override
+  String get labelWeather => 'Weather';
+
+  @override
+  String get labelDailyLuck => 'Daily Luck';
+
+  @override
   String get labelFarmType => 'Farm Type';
 
   @override
@@ -162,6 +168,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get labelSeed => 'Seed';
+
+  @override
+  String get labelCrop => 'Crop';
+
+  @override
+  String get labelCanLevel => 'Watering Can Level';
+
+  @override
+  String get labelFertilizer => 'Fertilizer';
 
   @override
   String get labelGardenPot => 'Garden Pot';
@@ -300,6 +315,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eventTypeCropPlanting => 'Crop Planting';
+
+  @override
+  String get eventTypeCropWatering => 'Crop Watering';
+
+  @override
+  String get eventTypeCropFertilizing => 'Crop Fertilizing';
 
   @override
   String get eventTypeTreePlanting => 'Tree Planting';
@@ -615,6 +636,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get targetTypeMonster => 'Monster';
+
+  @override
+  String get weatherSunny => 'Sunny';
+
+  @override
+  String get weatherRainy => 'Rainy';
+
+  @override
+  String get weatherStormy => 'Stormy';
+
+  @override
+  String get weatherSnowy => 'Snowy';
+
+  @override
+  String get weatherWindy => 'Windy';
+
+  @override
+  String get weatherGreenRain => 'Green Rain';
 
   @override
   String get changeReasonTalk => 'Daily talk';

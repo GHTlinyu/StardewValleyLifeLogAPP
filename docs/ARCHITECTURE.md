@@ -11,7 +11,7 @@
   - `lib/l10n/`：本地化资源（ARB）与 `gen-l10n` 生成代码；
   - `lib/app/theme/`：浅色/深色主题与主题模式状态管理（Riverpod）；`lib/app/localization/`：默认中文的语言状态管理；
   - `lib/core/storage/`：Drift 数据库管理，分为 `local_database/`（本地数据库）与 `life_log_database/`（上传的 `life_log.db` 只读数据库），模块说明见 [../lib/core/storage/README.md](../lib/core/storage/README.md)；
-  - `lib/features/home/`：首页游戏日志功能（导入 `life_log.db` + 日志列表展示）。
+  - `lib/features/home/`：首页游戏日志功能（导入 `life_log.db` + 按 `save_id` 展示存档书架）。
 
 ## 路由
 
@@ -114,7 +114,7 @@ lib/
 │       │   ├── local_database.g.dart           # 生成文件
 │       │   └── local_database_connection.dart  # 入口 openLocalDatabase / 关闭 closeLocalDatabase
 │       ├── life_log_database/         # 上传的 life_log.db 数据库管理
-│       │   ├── life_log_database.dart          # LifeLogDatabase（39 张表）
+│       │   ├── life_log_database.dart          # LifeLogDatabase 定义（@DriftDatabase）
 │       │   ├── life_log_database.g.dart        # 生成文件
 │       │   ├── life_log_database_connection.dart # 入口 openLifeLogDatabase / 关闭 closeLifeLogDatabase
 │       │   └── tables/                         # 每个事件一个表定义文件
@@ -143,7 +143,7 @@ lib/
     │   │   ├── home_page.dart
     │   │   ├── life_log_localization.dart
     │   │   ├── providers/life_log_controller_provider.dart
-    │   │   └── widgets/life_log_event_card.dart
+    │   │   └── widgets/life_log_save_card.dart
     │   └── utils/                     # 文件选择工具
     │       └── life_log_file_picker.dart
     └── user/
@@ -185,4 +185,4 @@ test/                                  # 测试目录（当前仅保留 test/app
 
 - 配置：`lib/app/config/app_config.dart` 待补充。
 - 依赖注入、网络层与 CI 方案待确定。
-- 游戏日志功能后续可能的增强：分页/筛选、按存档切换、独立详情页、`life_log.db` 结构版本兼容提示（当前第一版仅导入 + 列表展示及全表校验）。
+- 游戏日志功能后续可能的增强：按存档查看事件列表、分页/筛选、独立详情页、`life_log.db` 结构版本兼容提示（当前第一版仅导入 + 按 `save_id` 展示存档书架）。

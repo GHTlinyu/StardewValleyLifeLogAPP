@@ -127,6 +127,28 @@ class $GameEventsTable extends GameEvents
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _weatherMeta = const VerificationMeta(
+    'weather',
+  );
+  @override
+  late final GeneratedColumn<String> weather = GeneratedColumn<String>(
+    'weather',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _dailyLuckMeta = const VerificationMeta(
+    'dailyLuck',
+  );
+  @override
+  late final GeneratedColumn<double> dailyLuck = GeneratedColumn<double>(
+    'daily_luck',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -140,6 +162,8 @@ class $GameEventsTable extends GameEvents
     locationName,
     tileX,
     tileY,
+    weather,
+    dailyLuck,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -231,6 +255,18 @@ class $GameEventsTable extends GameEvents
         tileY.isAcceptableOrUnknown(data['tile_y']!, _tileYMeta),
       );
     }
+    if (data.containsKey('weather')) {
+      context.handle(
+        _weatherMeta,
+        weather.isAcceptableOrUnknown(data['weather']!, _weatherMeta),
+      );
+    }
+    if (data.containsKey('daily_luck')) {
+      context.handle(
+        _dailyLuckMeta,
+        dailyLuck.isAcceptableOrUnknown(data['daily_luck']!, _dailyLuckMeta),
+      );
+    }
     return context;
   }
 
@@ -284,6 +320,14 @@ class $GameEventsTable extends GameEvents
         DriftSqlType.int,
         data['${effectivePrefix}tile_y'],
       ),
+      weather: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}weather'],
+      ),
+      dailyLuck: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}daily_luck'],
+      ),
     );
   }
 
@@ -307,6 +351,12 @@ class GameEvent extends DataClass implements Insertable<GameEvent> {
   final String? locationName;
   final int? tileX;
   final int? tileY;
+
+  /// 事件发生地点上下文的天气代码（sunny/rainy/stormy/snowy/windy/green_rain）。
+  final String? weather;
+
+  /// 玩家当天运势原始数值（Game1.player.DailyLuck，通常范围 -0.2~0.2）。
+  final double? dailyLuck;
   const GameEvent({
     required this.id,
     required this.eventType,
@@ -319,6 +369,8 @@ class GameEvent extends DataClass implements Insertable<GameEvent> {
     this.locationName,
     this.tileX,
     this.tileY,
+    this.weather,
+    this.dailyLuck,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -339,6 +391,12 @@ class GameEvent extends DataClass implements Insertable<GameEvent> {
     }
     if (!nullToAbsent || tileY != null) {
       map['tile_y'] = Variable<int>(tileY);
+    }
+    if (!nullToAbsent || weather != null) {
+      map['weather'] = Variable<String>(weather);
+    }
+    if (!nullToAbsent || dailyLuck != null) {
+      map['daily_luck'] = Variable<double>(dailyLuck);
     }
     return map;
   }
@@ -362,6 +420,12 @@ class GameEvent extends DataClass implements Insertable<GameEvent> {
       tileY: tileY == null && nullToAbsent
           ? const Value.absent()
           : Value(tileY),
+      weather: weather == null && nullToAbsent
+          ? const Value.absent()
+          : Value(weather),
+      dailyLuck: dailyLuck == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dailyLuck),
     );
   }
 
@@ -382,6 +446,8 @@ class GameEvent extends DataClass implements Insertable<GameEvent> {
       locationName: serializer.fromJson<String?>(json['locationName']),
       tileX: serializer.fromJson<int?>(json['tileX']),
       tileY: serializer.fromJson<int?>(json['tileY']),
+      weather: serializer.fromJson<String?>(json['weather']),
+      dailyLuck: serializer.fromJson<double?>(json['dailyLuck']),
     );
   }
   @override
@@ -399,6 +465,8 @@ class GameEvent extends DataClass implements Insertable<GameEvent> {
       'locationName': serializer.toJson<String?>(locationName),
       'tileX': serializer.toJson<int?>(tileX),
       'tileY': serializer.toJson<int?>(tileY),
+      'weather': serializer.toJson<String?>(weather),
+      'dailyLuck': serializer.toJson<double?>(dailyLuck),
     };
   }
 
@@ -414,6 +482,8 @@ class GameEvent extends DataClass implements Insertable<GameEvent> {
     Value<String?> locationName = const Value.absent(),
     Value<int?> tileX = const Value.absent(),
     Value<int?> tileY = const Value.absent(),
+    Value<String?> weather = const Value.absent(),
+    Value<double?> dailyLuck = const Value.absent(),
   }) => GameEvent(
     id: id ?? this.id,
     eventType: eventType ?? this.eventType,
@@ -426,6 +496,8 @@ class GameEvent extends DataClass implements Insertable<GameEvent> {
     locationName: locationName.present ? locationName.value : this.locationName,
     tileX: tileX.present ? tileX.value : this.tileX,
     tileY: tileY.present ? tileY.value : this.tileY,
+    weather: weather.present ? weather.value : this.weather,
+    dailyLuck: dailyLuck.present ? dailyLuck.value : this.dailyLuck,
   );
   GameEvent copyWithCompanion(GameEventsCompanion data) {
     return GameEvent(
@@ -444,6 +516,8 @@ class GameEvent extends DataClass implements Insertable<GameEvent> {
           : this.locationName,
       tileX: data.tileX.present ? data.tileX.value : this.tileX,
       tileY: data.tileY.present ? data.tileY.value : this.tileY,
+      weather: data.weather.present ? data.weather.value : this.weather,
+      dailyLuck: data.dailyLuck.present ? data.dailyLuck.value : this.dailyLuck,
     );
   }
 
@@ -460,7 +534,9 @@ class GameEvent extends DataClass implements Insertable<GameEvent> {
           ..write('whichFarm: $whichFarm, ')
           ..write('locationName: $locationName, ')
           ..write('tileX: $tileX, ')
-          ..write('tileY: $tileY')
+          ..write('tileY: $tileY, ')
+          ..write('weather: $weather, ')
+          ..write('dailyLuck: $dailyLuck')
           ..write(')'))
         .toString();
   }
@@ -478,6 +554,8 @@ class GameEvent extends DataClass implements Insertable<GameEvent> {
     locationName,
     tileX,
     tileY,
+    weather,
+    dailyLuck,
   );
   @override
   bool operator ==(Object other) =>
@@ -493,7 +571,9 @@ class GameEvent extends DataClass implements Insertable<GameEvent> {
           other.whichFarm == this.whichFarm &&
           other.locationName == this.locationName &&
           other.tileX == this.tileX &&
-          other.tileY == this.tileY);
+          other.tileY == this.tileY &&
+          other.weather == this.weather &&
+          other.dailyLuck == this.dailyLuck);
 }
 
 class GameEventsCompanion extends UpdateCompanion<GameEvent> {
@@ -508,6 +588,8 @@ class GameEventsCompanion extends UpdateCompanion<GameEvent> {
   final Value<String?> locationName;
   final Value<int?> tileX;
   final Value<int?> tileY;
+  final Value<String?> weather;
+  final Value<double?> dailyLuck;
   const GameEventsCompanion({
     this.id = const Value.absent(),
     this.eventType = const Value.absent(),
@@ -520,6 +602,8 @@ class GameEventsCompanion extends UpdateCompanion<GameEvent> {
     this.locationName = const Value.absent(),
     this.tileX = const Value.absent(),
     this.tileY = const Value.absent(),
+    this.weather = const Value.absent(),
+    this.dailyLuck = const Value.absent(),
   });
   GameEventsCompanion.insert({
     this.id = const Value.absent(),
@@ -533,6 +617,8 @@ class GameEventsCompanion extends UpdateCompanion<GameEvent> {
     this.locationName = const Value.absent(),
     this.tileX = const Value.absent(),
     this.tileY = const Value.absent(),
+    this.weather = const Value.absent(),
+    this.dailyLuck = const Value.absent(),
   }) : eventType = Value(eventType),
        category = Value(category),
        saveId = Value(saveId),
@@ -551,6 +637,8 @@ class GameEventsCompanion extends UpdateCompanion<GameEvent> {
     Expression<String>? locationName,
     Expression<int>? tileX,
     Expression<int>? tileY,
+    Expression<String>? weather,
+    Expression<double>? dailyLuck,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -564,6 +652,8 @@ class GameEventsCompanion extends UpdateCompanion<GameEvent> {
       if (locationName != null) 'location_name': locationName,
       if (tileX != null) 'tile_x': tileX,
       if (tileY != null) 'tile_y': tileY,
+      if (weather != null) 'weather': weather,
+      if (dailyLuck != null) 'daily_luck': dailyLuck,
     });
   }
 
@@ -579,6 +669,8 @@ class GameEventsCompanion extends UpdateCompanion<GameEvent> {
     Value<String?>? locationName,
     Value<int?>? tileX,
     Value<int?>? tileY,
+    Value<String?>? weather,
+    Value<double?>? dailyLuck,
   }) {
     return GameEventsCompanion(
       id: id ?? this.id,
@@ -592,6 +684,8 @@ class GameEventsCompanion extends UpdateCompanion<GameEvent> {
       locationName: locationName ?? this.locationName,
       tileX: tileX ?? this.tileX,
       tileY: tileY ?? this.tileY,
+      weather: weather ?? this.weather,
+      dailyLuck: dailyLuck ?? this.dailyLuck,
     );
   }
 
@@ -631,6 +725,12 @@ class GameEventsCompanion extends UpdateCompanion<GameEvent> {
     if (tileY.present) {
       map['tile_y'] = Variable<int>(tileY.value);
     }
+    if (weather.present) {
+      map['weather'] = Variable<String>(weather.value);
+    }
+    if (dailyLuck.present) {
+      map['daily_luck'] = Variable<double>(dailyLuck.value);
+    }
     return map;
   }
 
@@ -647,7 +747,9 @@ class GameEventsCompanion extends UpdateCompanion<GameEvent> {
           ..write('whichFarm: $whichFarm, ')
           ..write('locationName: $locationName, ')
           ..write('tileX: $tileX, ')
-          ..write('tileY: $tileY')
+          ..write('tileY: $tileY, ')
+          ..write('weather: $weather, ')
+          ..write('dailyLuck: $dailyLuck')
           ..write(')'))
         .toString();
   }
@@ -4178,6 +4280,1048 @@ class CropPlantingEventDetailsCompanion
           ..write('gameEventId: $gameEventId, ')
           ..write('seedId: $seedId, ')
           ..write('seedName: $seedName, ')
+          ..write('isGardenPot: $isGardenPot')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CropWateringEventDetailsTable extends CropWateringEventDetails
+    with TableInfo<$CropWateringEventDetailsTable, CropWateringEventDetail> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CropWateringEventDetailsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _gameEventIdMeta = const VerificationMeta(
+    'gameEventId',
+  );
+  @override
+  late final GeneratedColumn<int> gameEventId = GeneratedColumn<int>(
+    'game_event_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _cropItemIdMeta = const VerificationMeta(
+    'cropItemId',
+  );
+  @override
+  late final GeneratedColumn<String> cropItemId = GeneratedColumn<String>(
+    'crop_item_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _cropItemNameMeta = const VerificationMeta(
+    'cropItemName',
+  );
+  @override
+  late final GeneratedColumn<String> cropItemName = GeneratedColumn<String>(
+    'crop_item_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _canLevelMeta = const VerificationMeta(
+    'canLevel',
+  );
+  @override
+  late final GeneratedColumn<int> canLevel = GeneratedColumn<int>(
+    'can_level',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _isChargedMeta = const VerificationMeta(
+    'isCharged',
+  );
+  @override
+  late final GeneratedColumn<bool> isCharged = GeneratedColumn<bool>(
+    'is_charged',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_charged" IN (0, 1))',
+    ),
+  );
+  static const VerificationMeta _staminaCostMeta = const VerificationMeta(
+    'staminaCost',
+  );
+  @override
+  late final GeneratedColumn<double> staminaCost = GeneratedColumn<double>(
+    'stamina_cost',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _isGardenPotMeta = const VerificationMeta(
+    'isGardenPot',
+  );
+  @override
+  late final GeneratedColumn<bool> isGardenPot = GeneratedColumn<bool>(
+    'is_garden_pot',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_garden_pot" IN (0, 1))',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    gameEventId,
+    cropItemId,
+    cropItemName,
+    canLevel,
+    isCharged,
+    staminaCost,
+    isGardenPot,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'crop_watering_event_details';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CropWateringEventDetail> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('game_event_id')) {
+      context.handle(
+        _gameEventIdMeta,
+        gameEventId.isAcceptableOrUnknown(
+          data['game_event_id']!,
+          _gameEventIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_gameEventIdMeta);
+    }
+    if (data.containsKey('crop_item_id')) {
+      context.handle(
+        _cropItemIdMeta,
+        cropItemId.isAcceptableOrUnknown(
+          data['crop_item_id']!,
+          _cropItemIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('crop_item_name')) {
+      context.handle(
+        _cropItemNameMeta,
+        cropItemName.isAcceptableOrUnknown(
+          data['crop_item_name']!,
+          _cropItemNameMeta,
+        ),
+      );
+    }
+    if (data.containsKey('can_level')) {
+      context.handle(
+        _canLevelMeta,
+        canLevel.isAcceptableOrUnknown(data['can_level']!, _canLevelMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_canLevelMeta);
+    }
+    if (data.containsKey('is_charged')) {
+      context.handle(
+        _isChargedMeta,
+        isCharged.isAcceptableOrUnknown(data['is_charged']!, _isChargedMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_isChargedMeta);
+    }
+    if (data.containsKey('stamina_cost')) {
+      context.handle(
+        _staminaCostMeta,
+        staminaCost.isAcceptableOrUnknown(
+          data['stamina_cost']!,
+          _staminaCostMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_staminaCostMeta);
+    }
+    if (data.containsKey('is_garden_pot')) {
+      context.handle(
+        _isGardenPotMeta,
+        isGardenPot.isAcceptableOrUnknown(
+          data['is_garden_pot']!,
+          _isGardenPotMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_isGardenPotMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CropWateringEventDetail map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CropWateringEventDetail(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      gameEventId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}game_event_id'],
+      )!,
+      cropItemId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}crop_item_id'],
+      ),
+      cropItemName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}crop_item_name'],
+      ),
+      canLevel: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}can_level'],
+      )!,
+      isCharged: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_charged'],
+      )!,
+      staminaCost: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}stamina_cost'],
+      )!,
+      isGardenPot: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_garden_pot'],
+      )!,
+    );
+  }
+
+  @override
+  $CropWateringEventDetailsTable createAlias(String alias) {
+    return $CropWateringEventDetailsTable(attachedDatabase, alias);
+  }
+}
+
+class CropWateringEventDetail extends DataClass
+    implements Insertable<CropWateringEventDetail> {
+  final int id;
+  final int gameEventId;
+  final String? cropItemId;
+  final String? cropItemName;
+  final int canLevel;
+  final bool isCharged;
+  final double staminaCost;
+  final bool isGardenPot;
+  const CropWateringEventDetail({
+    required this.id,
+    required this.gameEventId,
+    this.cropItemId,
+    this.cropItemName,
+    required this.canLevel,
+    required this.isCharged,
+    required this.staminaCost,
+    required this.isGardenPot,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['game_event_id'] = Variable<int>(gameEventId);
+    if (!nullToAbsent || cropItemId != null) {
+      map['crop_item_id'] = Variable<String>(cropItemId);
+    }
+    if (!nullToAbsent || cropItemName != null) {
+      map['crop_item_name'] = Variable<String>(cropItemName);
+    }
+    map['can_level'] = Variable<int>(canLevel);
+    map['is_charged'] = Variable<bool>(isCharged);
+    map['stamina_cost'] = Variable<double>(staminaCost);
+    map['is_garden_pot'] = Variable<bool>(isGardenPot);
+    return map;
+  }
+
+  CropWateringEventDetailsCompanion toCompanion(bool nullToAbsent) {
+    return CropWateringEventDetailsCompanion(
+      id: Value(id),
+      gameEventId: Value(gameEventId),
+      cropItemId: cropItemId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cropItemId),
+      cropItemName: cropItemName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cropItemName),
+      canLevel: Value(canLevel),
+      isCharged: Value(isCharged),
+      staminaCost: Value(staminaCost),
+      isGardenPot: Value(isGardenPot),
+    );
+  }
+
+  factory CropWateringEventDetail.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CropWateringEventDetail(
+      id: serializer.fromJson<int>(json['id']),
+      gameEventId: serializer.fromJson<int>(json['gameEventId']),
+      cropItemId: serializer.fromJson<String?>(json['cropItemId']),
+      cropItemName: serializer.fromJson<String?>(json['cropItemName']),
+      canLevel: serializer.fromJson<int>(json['canLevel']),
+      isCharged: serializer.fromJson<bool>(json['isCharged']),
+      staminaCost: serializer.fromJson<double>(json['staminaCost']),
+      isGardenPot: serializer.fromJson<bool>(json['isGardenPot']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'gameEventId': serializer.toJson<int>(gameEventId),
+      'cropItemId': serializer.toJson<String?>(cropItemId),
+      'cropItemName': serializer.toJson<String?>(cropItemName),
+      'canLevel': serializer.toJson<int>(canLevel),
+      'isCharged': serializer.toJson<bool>(isCharged),
+      'staminaCost': serializer.toJson<double>(staminaCost),
+      'isGardenPot': serializer.toJson<bool>(isGardenPot),
+    };
+  }
+
+  CropWateringEventDetail copyWith({
+    int? id,
+    int? gameEventId,
+    Value<String?> cropItemId = const Value.absent(),
+    Value<String?> cropItemName = const Value.absent(),
+    int? canLevel,
+    bool? isCharged,
+    double? staminaCost,
+    bool? isGardenPot,
+  }) => CropWateringEventDetail(
+    id: id ?? this.id,
+    gameEventId: gameEventId ?? this.gameEventId,
+    cropItemId: cropItemId.present ? cropItemId.value : this.cropItemId,
+    cropItemName: cropItemName.present ? cropItemName.value : this.cropItemName,
+    canLevel: canLevel ?? this.canLevel,
+    isCharged: isCharged ?? this.isCharged,
+    staminaCost: staminaCost ?? this.staminaCost,
+    isGardenPot: isGardenPot ?? this.isGardenPot,
+  );
+  CropWateringEventDetail copyWithCompanion(
+    CropWateringEventDetailsCompanion data,
+  ) {
+    return CropWateringEventDetail(
+      id: data.id.present ? data.id.value : this.id,
+      gameEventId: data.gameEventId.present
+          ? data.gameEventId.value
+          : this.gameEventId,
+      cropItemId: data.cropItemId.present
+          ? data.cropItemId.value
+          : this.cropItemId,
+      cropItemName: data.cropItemName.present
+          ? data.cropItemName.value
+          : this.cropItemName,
+      canLevel: data.canLevel.present ? data.canLevel.value : this.canLevel,
+      isCharged: data.isCharged.present ? data.isCharged.value : this.isCharged,
+      staminaCost: data.staminaCost.present
+          ? data.staminaCost.value
+          : this.staminaCost,
+      isGardenPot: data.isGardenPot.present
+          ? data.isGardenPot.value
+          : this.isGardenPot,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CropWateringEventDetail(')
+          ..write('id: $id, ')
+          ..write('gameEventId: $gameEventId, ')
+          ..write('cropItemId: $cropItemId, ')
+          ..write('cropItemName: $cropItemName, ')
+          ..write('canLevel: $canLevel, ')
+          ..write('isCharged: $isCharged, ')
+          ..write('staminaCost: $staminaCost, ')
+          ..write('isGardenPot: $isGardenPot')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    gameEventId,
+    cropItemId,
+    cropItemName,
+    canLevel,
+    isCharged,
+    staminaCost,
+    isGardenPot,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CropWateringEventDetail &&
+          other.id == this.id &&
+          other.gameEventId == this.gameEventId &&
+          other.cropItemId == this.cropItemId &&
+          other.cropItemName == this.cropItemName &&
+          other.canLevel == this.canLevel &&
+          other.isCharged == this.isCharged &&
+          other.staminaCost == this.staminaCost &&
+          other.isGardenPot == this.isGardenPot);
+}
+
+class CropWateringEventDetailsCompanion
+    extends UpdateCompanion<CropWateringEventDetail> {
+  final Value<int> id;
+  final Value<int> gameEventId;
+  final Value<String?> cropItemId;
+  final Value<String?> cropItemName;
+  final Value<int> canLevel;
+  final Value<bool> isCharged;
+  final Value<double> staminaCost;
+  final Value<bool> isGardenPot;
+  const CropWateringEventDetailsCompanion({
+    this.id = const Value.absent(),
+    this.gameEventId = const Value.absent(),
+    this.cropItemId = const Value.absent(),
+    this.cropItemName = const Value.absent(),
+    this.canLevel = const Value.absent(),
+    this.isCharged = const Value.absent(),
+    this.staminaCost = const Value.absent(),
+    this.isGardenPot = const Value.absent(),
+  });
+  CropWateringEventDetailsCompanion.insert({
+    this.id = const Value.absent(),
+    required int gameEventId,
+    this.cropItemId = const Value.absent(),
+    this.cropItemName = const Value.absent(),
+    required int canLevel,
+    required bool isCharged,
+    required double staminaCost,
+    required bool isGardenPot,
+  }) : gameEventId = Value(gameEventId),
+       canLevel = Value(canLevel),
+       isCharged = Value(isCharged),
+       staminaCost = Value(staminaCost),
+       isGardenPot = Value(isGardenPot);
+  static Insertable<CropWateringEventDetail> custom({
+    Expression<int>? id,
+    Expression<int>? gameEventId,
+    Expression<String>? cropItemId,
+    Expression<String>? cropItemName,
+    Expression<int>? canLevel,
+    Expression<bool>? isCharged,
+    Expression<double>? staminaCost,
+    Expression<bool>? isGardenPot,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (gameEventId != null) 'game_event_id': gameEventId,
+      if (cropItemId != null) 'crop_item_id': cropItemId,
+      if (cropItemName != null) 'crop_item_name': cropItemName,
+      if (canLevel != null) 'can_level': canLevel,
+      if (isCharged != null) 'is_charged': isCharged,
+      if (staminaCost != null) 'stamina_cost': staminaCost,
+      if (isGardenPot != null) 'is_garden_pot': isGardenPot,
+    });
+  }
+
+  CropWateringEventDetailsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? gameEventId,
+    Value<String?>? cropItemId,
+    Value<String?>? cropItemName,
+    Value<int>? canLevel,
+    Value<bool>? isCharged,
+    Value<double>? staminaCost,
+    Value<bool>? isGardenPot,
+  }) {
+    return CropWateringEventDetailsCompanion(
+      id: id ?? this.id,
+      gameEventId: gameEventId ?? this.gameEventId,
+      cropItemId: cropItemId ?? this.cropItemId,
+      cropItemName: cropItemName ?? this.cropItemName,
+      canLevel: canLevel ?? this.canLevel,
+      isCharged: isCharged ?? this.isCharged,
+      staminaCost: staminaCost ?? this.staminaCost,
+      isGardenPot: isGardenPot ?? this.isGardenPot,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (gameEventId.present) {
+      map['game_event_id'] = Variable<int>(gameEventId.value);
+    }
+    if (cropItemId.present) {
+      map['crop_item_id'] = Variable<String>(cropItemId.value);
+    }
+    if (cropItemName.present) {
+      map['crop_item_name'] = Variable<String>(cropItemName.value);
+    }
+    if (canLevel.present) {
+      map['can_level'] = Variable<int>(canLevel.value);
+    }
+    if (isCharged.present) {
+      map['is_charged'] = Variable<bool>(isCharged.value);
+    }
+    if (staminaCost.present) {
+      map['stamina_cost'] = Variable<double>(staminaCost.value);
+    }
+    if (isGardenPot.present) {
+      map['is_garden_pot'] = Variable<bool>(isGardenPot.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CropWateringEventDetailsCompanion(')
+          ..write('id: $id, ')
+          ..write('gameEventId: $gameEventId, ')
+          ..write('cropItemId: $cropItemId, ')
+          ..write('cropItemName: $cropItemName, ')
+          ..write('canLevel: $canLevel, ')
+          ..write('isCharged: $isCharged, ')
+          ..write('staminaCost: $staminaCost, ')
+          ..write('isGardenPot: $isGardenPot')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CropFertilizingEventDetailsTable extends CropFertilizingEventDetails
+    with
+        TableInfo<
+          $CropFertilizingEventDetailsTable,
+          CropFertilizingEventDetail
+        > {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CropFertilizingEventDetailsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _gameEventIdMeta = const VerificationMeta(
+    'gameEventId',
+  );
+  @override
+  late final GeneratedColumn<int> gameEventId = GeneratedColumn<int>(
+    'game_event_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fertilizerIdMeta = const VerificationMeta(
+    'fertilizerId',
+  );
+  @override
+  late final GeneratedColumn<String> fertilizerId = GeneratedColumn<String>(
+    'fertilizer_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fertilizerNameMeta = const VerificationMeta(
+    'fertilizerName',
+  );
+  @override
+  late final GeneratedColumn<String> fertilizerName = GeneratedColumn<String>(
+    'fertilizer_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _cropItemIdMeta = const VerificationMeta(
+    'cropItemId',
+  );
+  @override
+  late final GeneratedColumn<String> cropItemId = GeneratedColumn<String>(
+    'crop_item_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _cropItemNameMeta = const VerificationMeta(
+    'cropItemName',
+  );
+  @override
+  late final GeneratedColumn<String> cropItemName = GeneratedColumn<String>(
+    'crop_item_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isGardenPotMeta = const VerificationMeta(
+    'isGardenPot',
+  );
+  @override
+  late final GeneratedColumn<bool> isGardenPot = GeneratedColumn<bool>(
+    'is_garden_pot',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_garden_pot" IN (0, 1))',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    gameEventId,
+    fertilizerId,
+    fertilizerName,
+    cropItemId,
+    cropItemName,
+    isGardenPot,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'crop_fertilizing_event_details';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CropFertilizingEventDetail> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('game_event_id')) {
+      context.handle(
+        _gameEventIdMeta,
+        gameEventId.isAcceptableOrUnknown(
+          data['game_event_id']!,
+          _gameEventIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_gameEventIdMeta);
+    }
+    if (data.containsKey('fertilizer_id')) {
+      context.handle(
+        _fertilizerIdMeta,
+        fertilizerId.isAcceptableOrUnknown(
+          data['fertilizer_id']!,
+          _fertilizerIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_fertilizerIdMeta);
+    }
+    if (data.containsKey('fertilizer_name')) {
+      context.handle(
+        _fertilizerNameMeta,
+        fertilizerName.isAcceptableOrUnknown(
+          data['fertilizer_name']!,
+          _fertilizerNameMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_fertilizerNameMeta);
+    }
+    if (data.containsKey('crop_item_id')) {
+      context.handle(
+        _cropItemIdMeta,
+        cropItemId.isAcceptableOrUnknown(
+          data['crop_item_id']!,
+          _cropItemIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('crop_item_name')) {
+      context.handle(
+        _cropItemNameMeta,
+        cropItemName.isAcceptableOrUnknown(
+          data['crop_item_name']!,
+          _cropItemNameMeta,
+        ),
+      );
+    }
+    if (data.containsKey('is_garden_pot')) {
+      context.handle(
+        _isGardenPotMeta,
+        isGardenPot.isAcceptableOrUnknown(
+          data['is_garden_pot']!,
+          _isGardenPotMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_isGardenPotMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CropFertilizingEventDetail map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CropFertilizingEventDetail(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      gameEventId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}game_event_id'],
+      )!,
+      fertilizerId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}fertilizer_id'],
+      )!,
+      fertilizerName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}fertilizer_name'],
+      )!,
+      cropItemId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}crop_item_id'],
+      ),
+      cropItemName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}crop_item_name'],
+      ),
+      isGardenPot: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_garden_pot'],
+      )!,
+    );
+  }
+
+  @override
+  $CropFertilizingEventDetailsTable createAlias(String alias) {
+    return $CropFertilizingEventDetailsTable(attachedDatabase, alias);
+  }
+}
+
+class CropFertilizingEventDetail extends DataClass
+    implements Insertable<CropFertilizingEventDetail> {
+  final int id;
+  final int gameEventId;
+  final String fertilizerId;
+  final String fertilizerName;
+  final String? cropItemId;
+  final String? cropItemName;
+  final bool isGardenPot;
+  const CropFertilizingEventDetail({
+    required this.id,
+    required this.gameEventId,
+    required this.fertilizerId,
+    required this.fertilizerName,
+    this.cropItemId,
+    this.cropItemName,
+    required this.isGardenPot,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['game_event_id'] = Variable<int>(gameEventId);
+    map['fertilizer_id'] = Variable<String>(fertilizerId);
+    map['fertilizer_name'] = Variable<String>(fertilizerName);
+    if (!nullToAbsent || cropItemId != null) {
+      map['crop_item_id'] = Variable<String>(cropItemId);
+    }
+    if (!nullToAbsent || cropItemName != null) {
+      map['crop_item_name'] = Variable<String>(cropItemName);
+    }
+    map['is_garden_pot'] = Variable<bool>(isGardenPot);
+    return map;
+  }
+
+  CropFertilizingEventDetailsCompanion toCompanion(bool nullToAbsent) {
+    return CropFertilizingEventDetailsCompanion(
+      id: Value(id),
+      gameEventId: Value(gameEventId),
+      fertilizerId: Value(fertilizerId),
+      fertilizerName: Value(fertilizerName),
+      cropItemId: cropItemId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cropItemId),
+      cropItemName: cropItemName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cropItemName),
+      isGardenPot: Value(isGardenPot),
+    );
+  }
+
+  factory CropFertilizingEventDetail.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CropFertilizingEventDetail(
+      id: serializer.fromJson<int>(json['id']),
+      gameEventId: serializer.fromJson<int>(json['gameEventId']),
+      fertilizerId: serializer.fromJson<String>(json['fertilizerId']),
+      fertilizerName: serializer.fromJson<String>(json['fertilizerName']),
+      cropItemId: serializer.fromJson<String?>(json['cropItemId']),
+      cropItemName: serializer.fromJson<String?>(json['cropItemName']),
+      isGardenPot: serializer.fromJson<bool>(json['isGardenPot']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'gameEventId': serializer.toJson<int>(gameEventId),
+      'fertilizerId': serializer.toJson<String>(fertilizerId),
+      'fertilizerName': serializer.toJson<String>(fertilizerName),
+      'cropItemId': serializer.toJson<String?>(cropItemId),
+      'cropItemName': serializer.toJson<String?>(cropItemName),
+      'isGardenPot': serializer.toJson<bool>(isGardenPot),
+    };
+  }
+
+  CropFertilizingEventDetail copyWith({
+    int? id,
+    int? gameEventId,
+    String? fertilizerId,
+    String? fertilizerName,
+    Value<String?> cropItemId = const Value.absent(),
+    Value<String?> cropItemName = const Value.absent(),
+    bool? isGardenPot,
+  }) => CropFertilizingEventDetail(
+    id: id ?? this.id,
+    gameEventId: gameEventId ?? this.gameEventId,
+    fertilizerId: fertilizerId ?? this.fertilizerId,
+    fertilizerName: fertilizerName ?? this.fertilizerName,
+    cropItemId: cropItemId.present ? cropItemId.value : this.cropItemId,
+    cropItemName: cropItemName.present ? cropItemName.value : this.cropItemName,
+    isGardenPot: isGardenPot ?? this.isGardenPot,
+  );
+  CropFertilizingEventDetail copyWithCompanion(
+    CropFertilizingEventDetailsCompanion data,
+  ) {
+    return CropFertilizingEventDetail(
+      id: data.id.present ? data.id.value : this.id,
+      gameEventId: data.gameEventId.present
+          ? data.gameEventId.value
+          : this.gameEventId,
+      fertilizerId: data.fertilizerId.present
+          ? data.fertilizerId.value
+          : this.fertilizerId,
+      fertilizerName: data.fertilizerName.present
+          ? data.fertilizerName.value
+          : this.fertilizerName,
+      cropItemId: data.cropItemId.present
+          ? data.cropItemId.value
+          : this.cropItemId,
+      cropItemName: data.cropItemName.present
+          ? data.cropItemName.value
+          : this.cropItemName,
+      isGardenPot: data.isGardenPot.present
+          ? data.isGardenPot.value
+          : this.isGardenPot,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CropFertilizingEventDetail(')
+          ..write('id: $id, ')
+          ..write('gameEventId: $gameEventId, ')
+          ..write('fertilizerId: $fertilizerId, ')
+          ..write('fertilizerName: $fertilizerName, ')
+          ..write('cropItemId: $cropItemId, ')
+          ..write('cropItemName: $cropItemName, ')
+          ..write('isGardenPot: $isGardenPot')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    gameEventId,
+    fertilizerId,
+    fertilizerName,
+    cropItemId,
+    cropItemName,
+    isGardenPot,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CropFertilizingEventDetail &&
+          other.id == this.id &&
+          other.gameEventId == this.gameEventId &&
+          other.fertilizerId == this.fertilizerId &&
+          other.fertilizerName == this.fertilizerName &&
+          other.cropItemId == this.cropItemId &&
+          other.cropItemName == this.cropItemName &&
+          other.isGardenPot == this.isGardenPot);
+}
+
+class CropFertilizingEventDetailsCompanion
+    extends UpdateCompanion<CropFertilizingEventDetail> {
+  final Value<int> id;
+  final Value<int> gameEventId;
+  final Value<String> fertilizerId;
+  final Value<String> fertilizerName;
+  final Value<String?> cropItemId;
+  final Value<String?> cropItemName;
+  final Value<bool> isGardenPot;
+  const CropFertilizingEventDetailsCompanion({
+    this.id = const Value.absent(),
+    this.gameEventId = const Value.absent(),
+    this.fertilizerId = const Value.absent(),
+    this.fertilizerName = const Value.absent(),
+    this.cropItemId = const Value.absent(),
+    this.cropItemName = const Value.absent(),
+    this.isGardenPot = const Value.absent(),
+  });
+  CropFertilizingEventDetailsCompanion.insert({
+    this.id = const Value.absent(),
+    required int gameEventId,
+    required String fertilizerId,
+    required String fertilizerName,
+    this.cropItemId = const Value.absent(),
+    this.cropItemName = const Value.absent(),
+    required bool isGardenPot,
+  }) : gameEventId = Value(gameEventId),
+       fertilizerId = Value(fertilizerId),
+       fertilizerName = Value(fertilizerName),
+       isGardenPot = Value(isGardenPot);
+  static Insertable<CropFertilizingEventDetail> custom({
+    Expression<int>? id,
+    Expression<int>? gameEventId,
+    Expression<String>? fertilizerId,
+    Expression<String>? fertilizerName,
+    Expression<String>? cropItemId,
+    Expression<String>? cropItemName,
+    Expression<bool>? isGardenPot,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (gameEventId != null) 'game_event_id': gameEventId,
+      if (fertilizerId != null) 'fertilizer_id': fertilizerId,
+      if (fertilizerName != null) 'fertilizer_name': fertilizerName,
+      if (cropItemId != null) 'crop_item_id': cropItemId,
+      if (cropItemName != null) 'crop_item_name': cropItemName,
+      if (isGardenPot != null) 'is_garden_pot': isGardenPot,
+    });
+  }
+
+  CropFertilizingEventDetailsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? gameEventId,
+    Value<String>? fertilizerId,
+    Value<String>? fertilizerName,
+    Value<String?>? cropItemId,
+    Value<String?>? cropItemName,
+    Value<bool>? isGardenPot,
+  }) {
+    return CropFertilizingEventDetailsCompanion(
+      id: id ?? this.id,
+      gameEventId: gameEventId ?? this.gameEventId,
+      fertilizerId: fertilizerId ?? this.fertilizerId,
+      fertilizerName: fertilizerName ?? this.fertilizerName,
+      cropItemId: cropItemId ?? this.cropItemId,
+      cropItemName: cropItemName ?? this.cropItemName,
+      isGardenPot: isGardenPot ?? this.isGardenPot,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (gameEventId.present) {
+      map['game_event_id'] = Variable<int>(gameEventId.value);
+    }
+    if (fertilizerId.present) {
+      map['fertilizer_id'] = Variable<String>(fertilizerId.value);
+    }
+    if (fertilizerName.present) {
+      map['fertilizer_name'] = Variable<String>(fertilizerName.value);
+    }
+    if (cropItemId.present) {
+      map['crop_item_id'] = Variable<String>(cropItemId.value);
+    }
+    if (cropItemName.present) {
+      map['crop_item_name'] = Variable<String>(cropItemName.value);
+    }
+    if (isGardenPot.present) {
+      map['is_garden_pot'] = Variable<bool>(isGardenPot.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CropFertilizingEventDetailsCompanion(')
+          ..write('id: $id, ')
+          ..write('gameEventId: $gameEventId, ')
+          ..write('fertilizerId: $fertilizerId, ')
+          ..write('fertilizerName: $fertilizerName, ')
+          ..write('cropItemId: $cropItemId, ')
+          ..write('cropItemName: $cropItemName, ')
           ..write('isGardenPot: $isGardenPot')
           ..write(')'))
         .toString();
@@ -17962,6 +19106,10 @@ abstract class _$LifeLogDatabase extends GeneratedDatabase {
       $TrashCanSearchEventDetailsTable(this);
   late final $CropPlantingEventDetailsTable cropPlantingEventDetails =
       $CropPlantingEventDetailsTable(this);
+  late final $CropWateringEventDetailsTable cropWateringEventDetails =
+      $CropWateringEventDetailsTable(this);
+  late final $CropFertilizingEventDetailsTable cropFertilizingEventDetails =
+      $CropFertilizingEventDetailsTable(this);
   late final $TreePlantingEventDetailsTable treePlantingEventDetails =
       $TreePlantingEventDetailsTable(this);
   late final $GrassPlantingEventDetailsTable grassPlantingEventDetails =
@@ -18043,6 +19191,8 @@ abstract class _$LifeLogDatabase extends GeneratedDatabase {
     itemSoldEventDetails,
     trashCanSearchEventDetails,
     cropPlantingEventDetails,
+    cropWateringEventDetails,
+    cropFertilizingEventDetails,
     treePlantingEventDetails,
     grassPlantingEventDetails,
     cropHarvestEventDetails,
@@ -18089,6 +19239,8 @@ typedef $$GameEventsTableCreateCompanionBuilder = GameEventsCompanion Function({
   Value<String?> locationName,
   Value<int?> tileX,
   Value<int?> tileY,
+  Value<String?> weather,
+  Value<double?> dailyLuck,
 });
 typedef $$GameEventsTableUpdateCompanionBuilder = GameEventsCompanion Function({
   Value<int> id,
@@ -18102,6 +19254,8 @@ typedef $$GameEventsTableUpdateCompanionBuilder = GameEventsCompanion Function({
   Value<String?> locationName,
   Value<int?> tileX,
   Value<int?> tileY,
+  Value<String?> weather,
+  Value<double?> dailyLuck,
 });
 
 class $$GameEventsTableFilterComposer
@@ -18165,6 +19319,16 @@ class $$GameEventsTableFilterComposer
 
   ColumnFilters<int> get tileY => $composableBuilder(
     column: $table.tileY,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get weather => $composableBuilder(
+    column: $table.weather,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get dailyLuck => $composableBuilder(
+    column: $table.dailyLuck,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -18232,6 +19396,16 @@ class $$GameEventsTableOrderingComposer
     column: $table.tileY,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get weather => $composableBuilder(
+    column: $table.weather,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get dailyLuck => $composableBuilder(
+    column: $table.dailyLuck,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$GameEventsTableAnnotationComposer
@@ -18279,6 +19453,12 @@ class $$GameEventsTableAnnotationComposer
 
   GeneratedColumn<int> get tileY =>
       $composableBuilder(column: $table.tileY, builder: (column) => column);
+
+  GeneratedColumn<String> get weather =>
+      $composableBuilder(column: $table.weather, builder: (column) => column);
+
+  GeneratedColumn<double> get dailyLuck =>
+      $composableBuilder(column: $table.dailyLuck, builder: (column) => column);
 }
 
 class $$GameEventsTableTableManager
@@ -18323,6 +19503,8 @@ class $$GameEventsTableTableManager
                 Value<String?> locationName = const Value.absent(),
                 Value<int?> tileX = const Value.absent(),
                 Value<int?> tileY = const Value.absent(),
+                Value<String?> weather = const Value.absent(),
+                Value<double?> dailyLuck = const Value.absent(),
               }) => GameEventsCompanion(
                 id: id,
                 eventType: eventType,
@@ -18335,6 +19517,8 @@ class $$GameEventsTableTableManager
                 locationName: locationName,
                 tileX: tileX,
                 tileY: tileY,
+                weather: weather,
+                dailyLuck: dailyLuck,
               ),
           createCompanionCallback:
               ({
@@ -18349,6 +19533,8 @@ class $$GameEventsTableTableManager
                 Value<String?> locationName = const Value.absent(),
                 Value<int?> tileX = const Value.absent(),
                 Value<int?> tileY = const Value.absent(),
+                Value<String?> weather = const Value.absent(),
+                Value<double?> dailyLuck = const Value.absent(),
               }) => GameEventsCompanion.insert(
                 id: id,
                 eventType: eventType,
@@ -18361,6 +19547,8 @@ class $$GameEventsTableTableManager
                 locationName: locationName,
                 tileX: tileX,
                 tileY: tileY,
+                weather: weather,
+                dailyLuck: dailyLuck,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -20360,6 +21548,573 @@ typedef $$CropPlantingEventDetailsTableProcessedTableManager =
         >,
       ),
       CropPlantingEventDetail,
+      PrefetchHooks Function()
+    >;
+typedef $$CropWateringEventDetailsTableCreateCompanionBuilder =
+    CropWateringEventDetailsCompanion Function({
+      Value<int> id,
+      required int gameEventId,
+      Value<String?> cropItemId,
+      Value<String?> cropItemName,
+      required int canLevel,
+      required bool isCharged,
+      required double staminaCost,
+      required bool isGardenPot,
+    });
+typedef $$CropWateringEventDetailsTableUpdateCompanionBuilder =
+    CropWateringEventDetailsCompanion Function({
+      Value<int> id,
+      Value<int> gameEventId,
+      Value<String?> cropItemId,
+      Value<String?> cropItemName,
+      Value<int> canLevel,
+      Value<bool> isCharged,
+      Value<double> staminaCost,
+      Value<bool> isGardenPot,
+    });
+
+class $$CropWateringEventDetailsTableFilterComposer
+    extends Composer<_$LifeLogDatabase, $CropWateringEventDetailsTable> {
+  $$CropWateringEventDetailsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get gameEventId => $composableBuilder(
+    column: $table.gameEventId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get cropItemId => $composableBuilder(
+    column: $table.cropItemId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get cropItemName => $composableBuilder(
+    column: $table.cropItemName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get canLevel => $composableBuilder(
+    column: $table.canLevel,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isCharged => $composableBuilder(
+    column: $table.isCharged,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get staminaCost => $composableBuilder(
+    column: $table.staminaCost,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isGardenPot => $composableBuilder(
+    column: $table.isGardenPot,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CropWateringEventDetailsTableOrderingComposer
+    extends Composer<_$LifeLogDatabase, $CropWateringEventDetailsTable> {
+  $$CropWateringEventDetailsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get gameEventId => $composableBuilder(
+    column: $table.gameEventId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get cropItemId => $composableBuilder(
+    column: $table.cropItemId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get cropItemName => $composableBuilder(
+    column: $table.cropItemName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get canLevel => $composableBuilder(
+    column: $table.canLevel,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isCharged => $composableBuilder(
+    column: $table.isCharged,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get staminaCost => $composableBuilder(
+    column: $table.staminaCost,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isGardenPot => $composableBuilder(
+    column: $table.isGardenPot,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CropWateringEventDetailsTableAnnotationComposer
+    extends Composer<_$LifeLogDatabase, $CropWateringEventDetailsTable> {
+  $$CropWateringEventDetailsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get gameEventId => $composableBuilder(
+    column: $table.gameEventId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get cropItemId => $composableBuilder(
+    column: $table.cropItemId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get cropItemName => $composableBuilder(
+    column: $table.cropItemName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get canLevel =>
+      $composableBuilder(column: $table.canLevel, builder: (column) => column);
+
+  GeneratedColumn<bool> get isCharged =>
+      $composableBuilder(column: $table.isCharged, builder: (column) => column);
+
+  GeneratedColumn<double> get staminaCost => $composableBuilder(
+    column: $table.staminaCost,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isGardenPot => $composableBuilder(
+    column: $table.isGardenPot,
+    builder: (column) => column,
+  );
+}
+
+class $$CropWateringEventDetailsTableTableManager
+    extends
+        RootTableManager<
+          _$LifeLogDatabase,
+          $CropWateringEventDetailsTable,
+          CropWateringEventDetail,
+          $$CropWateringEventDetailsTableFilterComposer,
+          $$CropWateringEventDetailsTableOrderingComposer,
+          $$CropWateringEventDetailsTableAnnotationComposer,
+          $$CropWateringEventDetailsTableCreateCompanionBuilder,
+          $$CropWateringEventDetailsTableUpdateCompanionBuilder,
+          (
+            CropWateringEventDetail,
+            BaseReferences<
+              _$LifeLogDatabase,
+              $CropWateringEventDetailsTable,
+              CropWateringEventDetail
+            >,
+          ),
+          CropWateringEventDetail,
+          PrefetchHooks Function()
+        > {
+  $$CropWateringEventDetailsTableTableManager(
+    _$LifeLogDatabase db,
+    $CropWateringEventDetailsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CropWateringEventDetailsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$CropWateringEventDetailsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$CropWateringEventDetailsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> gameEventId = const Value.absent(),
+                Value<String?> cropItemId = const Value.absent(),
+                Value<String?> cropItemName = const Value.absent(),
+                Value<int> canLevel = const Value.absent(),
+                Value<bool> isCharged = const Value.absent(),
+                Value<double> staminaCost = const Value.absent(),
+                Value<bool> isGardenPot = const Value.absent(),
+              }) => CropWateringEventDetailsCompanion(
+                id: id,
+                gameEventId: gameEventId,
+                cropItemId: cropItemId,
+                cropItemName: cropItemName,
+                canLevel: canLevel,
+                isCharged: isCharged,
+                staminaCost: staminaCost,
+                isGardenPot: isGardenPot,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int gameEventId,
+                Value<String?> cropItemId = const Value.absent(),
+                Value<String?> cropItemName = const Value.absent(),
+                required int canLevel,
+                required bool isCharged,
+                required double staminaCost,
+                required bool isGardenPot,
+              }) => CropWateringEventDetailsCompanion.insert(
+                id: id,
+                gameEventId: gameEventId,
+                cropItemId: cropItemId,
+                cropItemName: cropItemName,
+                canLevel: canLevel,
+                isCharged: isCharged,
+                staminaCost: staminaCost,
+                isGardenPot: isGardenPot,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $CropWateringEventDetailsTable,
+                    CropWateringEventDetail
+                  >(table),
+                  BaseReferences<
+                    _$LifeLogDatabase,
+                    $CropWateringEventDetailsTable,
+                    CropWateringEventDetail
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CropWateringEventDetailsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LifeLogDatabase,
+      $CropWateringEventDetailsTable,
+      CropWateringEventDetail,
+      $$CropWateringEventDetailsTableFilterComposer,
+      $$CropWateringEventDetailsTableOrderingComposer,
+      $$CropWateringEventDetailsTableAnnotationComposer,
+      $$CropWateringEventDetailsTableCreateCompanionBuilder,
+      $$CropWateringEventDetailsTableUpdateCompanionBuilder,
+      (
+        CropWateringEventDetail,
+        BaseReferences<
+          _$LifeLogDatabase,
+          $CropWateringEventDetailsTable,
+          CropWateringEventDetail
+        >,
+      ),
+      CropWateringEventDetail,
+      PrefetchHooks Function()
+    >;
+typedef $$CropFertilizingEventDetailsTableCreateCompanionBuilder =
+    CropFertilizingEventDetailsCompanion Function({
+      Value<int> id,
+      required int gameEventId,
+      required String fertilizerId,
+      required String fertilizerName,
+      Value<String?> cropItemId,
+      Value<String?> cropItemName,
+      required bool isGardenPot,
+    });
+typedef $$CropFertilizingEventDetailsTableUpdateCompanionBuilder =
+    CropFertilizingEventDetailsCompanion Function({
+      Value<int> id,
+      Value<int> gameEventId,
+      Value<String> fertilizerId,
+      Value<String> fertilizerName,
+      Value<String?> cropItemId,
+      Value<String?> cropItemName,
+      Value<bool> isGardenPot,
+    });
+
+class $$CropFertilizingEventDetailsTableFilterComposer
+    extends Composer<_$LifeLogDatabase, $CropFertilizingEventDetailsTable> {
+  $$CropFertilizingEventDetailsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get gameEventId => $composableBuilder(
+    column: $table.gameEventId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fertilizerId => $composableBuilder(
+    column: $table.fertilizerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fertilizerName => $composableBuilder(
+    column: $table.fertilizerName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get cropItemId => $composableBuilder(
+    column: $table.cropItemId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get cropItemName => $composableBuilder(
+    column: $table.cropItemName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isGardenPot => $composableBuilder(
+    column: $table.isGardenPot,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CropFertilizingEventDetailsTableOrderingComposer
+    extends Composer<_$LifeLogDatabase, $CropFertilizingEventDetailsTable> {
+  $$CropFertilizingEventDetailsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get gameEventId => $composableBuilder(
+    column: $table.gameEventId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fertilizerId => $composableBuilder(
+    column: $table.fertilizerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fertilizerName => $composableBuilder(
+    column: $table.fertilizerName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get cropItemId => $composableBuilder(
+    column: $table.cropItemId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get cropItemName => $composableBuilder(
+    column: $table.cropItemName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isGardenPot => $composableBuilder(
+    column: $table.isGardenPot,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CropFertilizingEventDetailsTableAnnotationComposer
+    extends Composer<_$LifeLogDatabase, $CropFertilizingEventDetailsTable> {
+  $$CropFertilizingEventDetailsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get gameEventId => $composableBuilder(
+    column: $table.gameEventId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get fertilizerId => $composableBuilder(
+    column: $table.fertilizerId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get fertilizerName => $composableBuilder(
+    column: $table.fertilizerName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get cropItemId => $composableBuilder(
+    column: $table.cropItemId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get cropItemName => $composableBuilder(
+    column: $table.cropItemName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isGardenPot => $composableBuilder(
+    column: $table.isGardenPot,
+    builder: (column) => column,
+  );
+}
+
+class $$CropFertilizingEventDetailsTableTableManager
+    extends
+        RootTableManager<
+          _$LifeLogDatabase,
+          $CropFertilizingEventDetailsTable,
+          CropFertilizingEventDetail,
+          $$CropFertilizingEventDetailsTableFilterComposer,
+          $$CropFertilizingEventDetailsTableOrderingComposer,
+          $$CropFertilizingEventDetailsTableAnnotationComposer,
+          $$CropFertilizingEventDetailsTableCreateCompanionBuilder,
+          $$CropFertilizingEventDetailsTableUpdateCompanionBuilder,
+          (
+            CropFertilizingEventDetail,
+            BaseReferences<
+              _$LifeLogDatabase,
+              $CropFertilizingEventDetailsTable,
+              CropFertilizingEventDetail
+            >,
+          ),
+          CropFertilizingEventDetail,
+          PrefetchHooks Function()
+        > {
+  $$CropFertilizingEventDetailsTableTableManager(
+    _$LifeLogDatabase db,
+    $CropFertilizingEventDetailsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CropFertilizingEventDetailsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$CropFertilizingEventDetailsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$CropFertilizingEventDetailsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> gameEventId = const Value.absent(),
+                Value<String> fertilizerId = const Value.absent(),
+                Value<String> fertilizerName = const Value.absent(),
+                Value<String?> cropItemId = const Value.absent(),
+                Value<String?> cropItemName = const Value.absent(),
+                Value<bool> isGardenPot = const Value.absent(),
+              }) => CropFertilizingEventDetailsCompanion(
+                id: id,
+                gameEventId: gameEventId,
+                fertilizerId: fertilizerId,
+                fertilizerName: fertilizerName,
+                cropItemId: cropItemId,
+                cropItemName: cropItemName,
+                isGardenPot: isGardenPot,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int gameEventId,
+                required String fertilizerId,
+                required String fertilizerName,
+                Value<String?> cropItemId = const Value.absent(),
+                Value<String?> cropItemName = const Value.absent(),
+                required bool isGardenPot,
+              }) => CropFertilizingEventDetailsCompanion.insert(
+                id: id,
+                gameEventId: gameEventId,
+                fertilizerId: fertilizerId,
+                fertilizerName: fertilizerName,
+                cropItemId: cropItemId,
+                cropItemName: cropItemName,
+                isGardenPot: isGardenPot,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $CropFertilizingEventDetailsTable,
+                    CropFertilizingEventDetail
+                  >(table),
+                  BaseReferences<
+                    _$LifeLogDatabase,
+                    $CropFertilizingEventDetailsTable,
+                    CropFertilizingEventDetail
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CropFertilizingEventDetailsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$LifeLogDatabase,
+      $CropFertilizingEventDetailsTable,
+      CropFertilizingEventDetail,
+      $$CropFertilizingEventDetailsTableFilterComposer,
+      $$CropFertilizingEventDetailsTableOrderingComposer,
+      $$CropFertilizingEventDetailsTableAnnotationComposer,
+      $$CropFertilizingEventDetailsTableCreateCompanionBuilder,
+      $$CropFertilizingEventDetailsTableUpdateCompanionBuilder,
+      (
+        CropFertilizingEventDetail,
+        BaseReferences<
+          _$LifeLogDatabase,
+          $CropFertilizingEventDetailsTable,
+          CropFertilizingEventDetail
+        >,
+      ),
+      CropFertilizingEventDetail,
       PrefetchHooks Function()
     >;
 typedef $$TreePlantingEventDetailsTableCreateCompanionBuilder =
@@ -28387,6 +30142,17 @@ class $LifeLogDatabaseManager {
       $$CropPlantingEventDetailsTableTableManager(
         _db,
         _db.cropPlantingEventDetails,
+      );
+  $$CropWateringEventDetailsTableTableManager get cropWateringEventDetails =>
+      $$CropWateringEventDetailsTableTableManager(
+        _db,
+        _db.cropWateringEventDetails,
+      );
+  $$CropFertilizingEventDetailsTableTableManager
+  get cropFertilizingEventDetails =>
+      $$CropFertilizingEventDetailsTableTableManager(
+        _db,
+        _db.cropFertilizingEventDetails,
       );
   $$TreePlantingEventDetailsTableTableManager get treePlantingEventDetails =>
       $$TreePlantingEventDetailsTableTableManager(

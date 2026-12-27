@@ -10,6 +10,8 @@ String lifeLogEventTypeLabel(AppLocalizations l10n, String eventType) {
     'item_sold' => l10n.eventTypeItemSold,
     'trash_can_search' => l10n.eventTypeTrashCanSearch,
     'crop_planting' => l10n.eventTypeCropPlanting,
+    'crop_watering' => l10n.eventTypeCropWatering,
+    'crop_fertilizing' => l10n.eventTypeCropFertilizing,
     'tree_planting' => l10n.eventTypeTreePlanting,
     'grass_planting' => l10n.eventTypeGrassPlanting,
     'crop_harvest' => l10n.eventTypeCropHarvest,
@@ -104,6 +106,18 @@ String lifeLogQualityLabel(AppLocalizations l10n, int quality) {
 
 String lifeLogBoolLabel(AppLocalizations l10n, bool value) {
   return value ? l10n.commonYes : l10n.commonNo;
+}
+
+String lifeLogWeatherLabel(AppLocalizations l10n, String weather) {
+  return switch (weather) {
+    'sunny' => l10n.weatherSunny,
+    'rainy' => l10n.weatherRainy,
+    'stormy' => l10n.weatherStormy,
+    'snowy' => l10n.weatherSnowy,
+    'windy' => l10n.weatherWindy,
+    'green_rain' => l10n.weatherGreenRain,
+    _ => weather,
+  };
 }
 
 String lifeLogHarvestTypeLabel(AppLocalizations l10n, String type) {

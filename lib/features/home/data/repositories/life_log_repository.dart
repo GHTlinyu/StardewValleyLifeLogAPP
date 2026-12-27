@@ -50,6 +50,8 @@ class LifeLogRepository {
             locationName: row.locationName,
             tileX: row.tileX,
             tileY: row.tileY,
+            weather: row.weather,
+            dailyLuck: row.dailyLuck,
             detail: details[row.id],
           ),
         )
@@ -167,6 +169,37 @@ class LifeLogRepository {
             row.gameEventId: CropPlantingEventDetail(
               seedId: row.seedId,
               seedName: row.seedName,
+              isGardenPot: row.isGardenPot,
+            ),
+        };
+
+      case 'crop_watering':
+        final rows = await (_database.select(
+          _database.cropWateringEventDetails,
+        )..where((t) => t.gameEventId.isIn(eventIds))).get();
+        return <int, LifeLogEventDetail>{
+          for (final row in rows)
+            row.gameEventId: CropWateringEventDetail(
+              cropItemId: row.cropItemId,
+              cropItemName: row.cropItemName,
+              canLevel: row.canLevel,
+              isCharged: row.isCharged,
+              staminaCost: row.staminaCost,
+              isGardenPot: row.isGardenPot,
+            ),
+        };
+
+      case 'crop_fertilizing':
+        final rows = await (_database.select(
+          _database.cropFertilizingEventDetails,
+        )..where((t) => t.gameEventId.isIn(eventIds))).get();
+        return <int, LifeLogEventDetail>{
+          for (final row in rows)
+            row.gameEventId: CropFertilizingEventDetail(
+              fertilizerId: row.fertilizerId,
+              fertilizerName: row.fertilizerName,
+              cropItemId: row.cropItemId,
+              cropItemName: row.cropItemName,
               isGardenPot: row.isGardenPot,
             ),
         };

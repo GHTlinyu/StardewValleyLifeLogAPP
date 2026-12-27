@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:stardew_valley_life_log_app/features/home/presentation/life_log_localization.dart';
 import 'package:stardew_valley_life_log_app/features/home/presentation/providers/life_log_controller_provider.dart';
-import 'package:stardew_valley_life_log_app/features/home/presentation/widgets/life_log_event_card.dart';
+import 'package:stardew_valley_life_log_app/features/home/presentation/widgets/life_log_save_card.dart';
 import 'package:stardew_valley_life_log_app/l10n/app_localizations.dart';
 
-/// 首页：展示导入的 `life_log.db` 中的游戏日志。
+/// 首页：展示导入的 `life_log.db` 中的存档列表。
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
 
@@ -65,7 +65,8 @@ class HomePage extends ConsumerWidget {
       );
     }
 
-    if (state.events.isEmpty) {
+    final List<String> saveIds = state.saveIds;
+    if (saveIds.isEmpty) {
       return _MessageView(
         icon: Icons.article_outlined,
         title: l10n.homeEmptyNoLogsTitle,
@@ -75,13 +76,17 @@ class HomePage extends ConsumerWidget {
       );
     }
 
-    return ListView.separated(
-      padding: const EdgeInsets.all(12),
-      itemCount: state.events.length,
-      separatorBuilder: (BuildContext context, int index) =>
-          const SizedBox(height: 8),
+    return GridView.builder(
+      padding: const EdgeInsets.all(16),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        mainAxisExtent: 176,
+        crossAxisSpacing: 16,
+        mainAxisSpacing: 16,
+      ),
+      itemCount: saveIds.length,
       itemBuilder: (BuildContext context, int index) =>
-          LifeLogEventCard(event: state.events[index]),
+          LifeLogSaveCard(saveId: saveIds[index]),
     );
   }
 }

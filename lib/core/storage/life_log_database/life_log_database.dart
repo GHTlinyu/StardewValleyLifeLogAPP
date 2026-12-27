@@ -3,8 +3,10 @@ import 'package:stardew_valley_life_log_app/core/storage/life_log_database/table
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/animal_produce_collected.dart';
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/artisan_goods_harvest.dart';
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/bomb_exploded.dart';
+import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/crop_fertilizing.dart';
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/crop_harvest.dart';
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/crop_planting.dart';
+import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/crop_watering.dart';
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/fish_caught.dart';
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/forage_collected.dart';
 import 'package:stardew_valley_life_log_app/core/storage/life_log_database/tables/game_events.dart';
@@ -44,6 +46,8 @@ part 'life_log_database.g.dart';
     ItemSoldEventDetails,
     TrashCanSearchEventDetails,
     CropPlantingEventDetails,
+    CropWateringEventDetails,
+    CropFertilizingEventDetails,
     TreePlantingEventDetails,
     GrassPlantingEventDetails,
     CropHarvestEventDetails,

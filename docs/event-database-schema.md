@@ -20,6 +20,8 @@
 | `item_sold` | 物品出售 | `economy` | `item_sold_event_details` | 无 |
 | `trash_can_search` | 翻垃圾桶 | `exploration` | `trash_can_search_event_details` | 无 |
 | `crop_planting` | 农作物种植 | `farming` | `crop_planting_event_details` | 无 |
+| `crop_watering` | 农作物浇水 | `farming` | `crop_watering_event_details` | 无 |
+| `crop_fertilizing` | 农作物施肥 | `farming` | `crop_fertilizing_event_details` | 无 |
 | `tree_planting` | 树苗种植 | `farming` | `tree_planting_event_details` | 无 |
 | `grass_planting` | 草籽种植 | `farming` | `grass_planting_event_details` | 无 |
 | `crop_harvest` | 农作物收获（含果树、蘑菇、干草、纤维） | `farming` | `crop_harvest_event_details` | 无 |
@@ -61,7 +63,9 @@ CREATE TABLE IF NOT EXISTS game_events (
     which_farm TEXT NOT NULL DEFAULT '',
     location_name TEXT,
     tile_x INTEGER,
-    tile_y INTEGER
+    tile_y INTEGER,
+    weather TEXT,
+    daily_luck REAL
 );
 ```
 
@@ -78,6 +82,13 @@ CREATE TABLE IF NOT EXISTS game_events (
 | `location_name` | TEXT | 可空 | 事件触发时的地图名称 |
 | `tile_x` | INTEGER | 可空 | 事件关联的瓦片 X 坐标 |
 | `tile_y` | INTEGER | 可空 | 事件关联的瓦片 Y 坐标 |
+| `weather` | TEXT | 可空 | 事件发生地点上下文的天气代码（`sunny`、`rainy`、`stormy`、`snowy`、`windy`、`green_rain`）；无法获取时为 `NULL` |
+| `daily_luck` | REAL | 可空 | 玩家当天运势原始数值（`Game1.player.DailyLuck`，通常范围 -0.2~0.2，包含特殊魅力加成）；无法获取时为 `NULL` |
+
+天气与运势说明：
+
+- `weather` 取事件发生时 `Game1.currentLocation.GetWeather()` 对应的地点上下文天气，而非固定取农场（Default）天气；例如姜岛与山谷的天气可能不同。判定优先级：绿雨 > 雷雨 > 雨天 > 雪天 > 大风 > 晴天；无上述天气标志的日期（包括普通晴天、节日、婚礼日）记为 `sunny`。
+- `daily_luck` 为游戏原始数值，正数偏好运、负数偏霉运，`0` 附近为中性；解析方可自行按区间转换为文字运势。
 
 索引：
 
@@ -89,6 +100,8 @@ CREATE TABLE IF NOT EXISTS game_events (
 坐标说明：除以下事件使用事件目标瓦片外，其余事件使用事件触发时玩家所在瓦片坐标。
 
 - `crop_planting`
+- `crop_watering`
+- `crop_fertilizing`
 - `tree_planting`
 - `grass_planting`
 - `crop_harvest`
@@ -118,8 +131,8 @@ game_events (1)
 | 类别 | 表名 | 与 `game_events` 关系 |
 | --- | --- | --- |
 | 公共事件表 | `game_events` | 主表 |
-| 1:1 详情表 | 第 4 节每个事件列出的详情表（共 27 张） | `game_event_id` 唯一索引关联 `game_events.id` |
-| 1:N 子表 | `hoe_digging_event_drops`、`fish_caught_event_treasures`、`tree_chopped_event_drops`、`ore_mined_event_drops`、`museum_donation_event_reward`、`quest_event_rewards`、`monster_defeated_event_drops`、`player_fainted_event_lost_items`、`milestone_event_rewards`、`bomb_explosion_event_destroyed_objects`、`bomb_explosion_event_drops`（共 11 张） | `game_event_id` 非唯一索引关联 `game_events.id` |
+| 1:1 详情表 | 第 4 节每个事件列出的详情表 | `game_event_id` 唯一索引关联 `game_events.id` |
+| 1:N 子表 | `hoe_digging_event_drops`、`fish_caught_event_treasures`、`tree_chopped_event_drops`、`ore_mined_event_drops`、`museum_donation_event_reward`、`quest_event_rewards`、`monster_defeated_event_drops`、`player_fainted_event_lost_items`、`milestone_event_rewards`、`bomb_explosion_event_destroyed_objects`、`bomb_explosion_event_drops` | `game_event_id` 非唯一索引关联 `game_events.id` |
 
 ## 4. 各事件相关表结构与字段注释
 
@@ -696,6 +709,42 @@ game_events (1)
 | `friendship_change` | INTEGER | NOT NULL | 实际好感度变化值（变化后减变化前，可为负） |
 | `change_reason` | TEXT | NOT NULL | 变化来源（英文），取值及中文含义见第 5 节 |
 
+### 4.28 `crop_watering` — 农作物浇水
+
+- 关系：`game_events` 1:1 `crop_watering_event_details`；无子表。
+- `game_events.tile_x` / `tile_y` 为浇水瓦片。
+- 一次蓄力浇水覆盖多个格子时，每个由干变湿的格子各产生一条事件。
+
+#### `crop_watering_event_details`
+
+| 字段 | 类型 | 约束/可空 | 说明 |
+| --- | --- | --- | --- |
+| `id` | INTEGER | PRIMARY KEY AUTOINCREMENT | 详情唯一 ID |
+| `game_event_id` | INTEGER | NOT NULL | 逻辑关联 `game_events.id` |
+| `crop_item_id` | TEXT | 可空 | 浇水瓦片上作物的收获物 `QualifiedItemId`；空格子为 `NULL` |
+| `crop_item_name` | TEXT | 可空 | 作物的收获物显示名称；空格子为 `NULL` |
+| `can_level` | INTEGER | NOT NULL | 浇水壶升级等级（0~4） |
+| `is_charged` | INTEGER | NOT NULL | 是否蓄力浇水（0/1） |
+| `stamina_cost` | REAL | NOT NULL | 本次使用水壶实际扣除的体力值 |
+| `is_garden_pot` | INTEGER | NOT NULL | 是否在花盆中浇水（0/1） |
+
+### 4.29 `crop_fertilizing` — 农作物施肥
+
+- 关系：`game_events` 1:1 `crop_fertilizing_event_details`；无子表。
+- `game_events.tile_x` / `tile_y` 为施肥瓦片。
+
+#### `crop_fertilizing_event_details`
+
+| 字段 | 类型 | 约束/可空 | 说明 |
+| --- | --- | --- | --- |
+| `id` | INTEGER | PRIMARY KEY AUTOINCREMENT | 详情唯一 ID |
+| `game_event_id` | INTEGER | NOT NULL | 逻辑关联 `game_events.id` |
+| `fertilizer_id` | TEXT | NOT NULL | 实际使用的肥料 `QualifiedItemId` |
+| `fertilizer_name` | TEXT | NOT NULL | 肥料显示名称 |
+| `crop_item_id` | TEXT | 可空 | 施肥瓦片上作物的收获物 `QualifiedItemId`；空格子为 `NULL` |
+| `crop_item_name` | TEXT | 可空 | 作物的收获物显示名称；空格子为 `NULL` |
+| `is_garden_pot` | INTEGER | NOT NULL | 是否在花盆中施肥（0/1） |
+
 ## 5. 枚举与取值汇总
 
 ### 5.1 `npc_friendship_changed_event_details.change_reason`
@@ -739,5 +788,7 @@ game_events (1)
 | `bomb_explosion_event_details.radius` | `3`、`5`、`7` | 樱桃炸弹 / 炸弹 / 大炸弹 |
 | `skill_level_up_event_details.skill_id` | `0`、`1`、`2`、`3`、`4` | 耕种 / 钓鱼 / 采集 / 采矿 / 战斗 |
 | `game_events.which_farm` | 游戏农场类型标识 | 默认空字符串；由 `Game1.GetFarmTypeKey()` 生成 |
+| `game_events.weather` | `sunny`、`rainy`、`stormy`、`snowy`、`windy`、`green_rain` | 晴天、雨天、雷雨、雪天、大风、绿雨（无法获取时为 `NULL`） |
+| `game_events.daily_luck` | REAL，通常 `-0.2` ~ `0.2` | 玩家当天运势原始数值，正数偏好运、负数偏霉运（无法获取时为 `NULL`） |
 | 各类品质字段 `quality` | `0`、`1`、`2`、`4` | 普通、银、金、铱（无品质时为 0） |
 | 各类布尔字段 | `0`、`1` | 否 / 是 |

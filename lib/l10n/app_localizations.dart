@@ -260,6 +260,18 @@ abstract class AppLocalizations {
   /// **'Save'**
   String get labelSaveId;
 
+  /// No description provided for @labelWeather.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather'**
+  String get labelWeather;
+
+  /// No description provided for @labelDailyLuck.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Luck'**
+  String get labelDailyLuck;
+
   /// No description provided for @labelFarmType.
   ///
   /// In en, this message translates to:
@@ -397,6 +409,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Seed'**
   String get labelSeed;
+
+  /// No description provided for @labelCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop'**
+  String get labelCrop;
+
+  /// No description provided for @labelCanLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Watering Can Level'**
+  String get labelCanLevel;
+
+  /// No description provided for @labelFertilizer.
+  ///
+  /// In en, this message translates to:
+  /// **'Fertilizer'**
+  String get labelFertilizer;
 
   /// No description provided for @labelGardenPot.
   ///
@@ -673,6 +703,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Crop Planting'**
   String get eventTypeCropPlanting;
+
+  /// No description provided for @eventTypeCropWatering.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop Watering'**
+  String get eventTypeCropWatering;
+
+  /// No description provided for @eventTypeCropFertilizing.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop Fertilizing'**
+  String get eventTypeCropFertilizing;
 
   /// No description provided for @eventTypeTreePlanting.
   ///
@@ -1303,6 +1345,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Monster'**
   String get targetTypeMonster;
+
+  /// No description provided for @weatherSunny.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunny'**
+  String get weatherSunny;
+
+  /// No description provided for @weatherRainy.
+  ///
+  /// In en, this message translates to:
+  /// **'Rainy'**
+  String get weatherRainy;
+
+  /// No description provided for @weatherStormy.
+  ///
+  /// In en, this message translates to:
+  /// **'Stormy'**
+  String get weatherStormy;
+
+  /// No description provided for @weatherSnowy.
+  ///
+  /// In en, this message translates to:
+  /// **'Snowy'**
+  String get weatherSnowy;
+
+  /// No description provided for @weatherWindy.
+  ///
+  /// In en, this message translates to:
+  /// **'Windy'**
+  String get weatherWindy;
+
+  /// No description provided for @weatherGreenRain.
+  ///
+  /// In en, this message translates to:
+  /// **'Green Rain'**
+  String get weatherGreenRain;
 
   /// No description provided for @changeReasonTalk.
   ///

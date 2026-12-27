@@ -23,6 +23,18 @@ class LifeLogHomeState {
 
   /// 解析后的日志事件列表。
   final List<LifeLogEvent> events;
+
+  /// 去重后的存档 ID 列表（保持事件顺序，最近有事件的存档在前）。
+  List<String> get saveIds {
+    final Set<String> seen = <String>{};
+    final List<String> result = <String>[];
+    for (final LifeLogEvent event in events) {
+      if (event.saveId.isNotEmpty && seen.add(event.saveId)) {
+        result.add(event.saveId);
+      }
+    }
+    return result;
+  }
 }
 
 /// 首页日志控制器：负责导入 `life_log.db`、打开只读数据库并加载日志列表。
