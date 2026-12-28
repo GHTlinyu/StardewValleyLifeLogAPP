@@ -594,5 +594,8 @@
   "seasonClauseOutfitChanges": "更换穿搭 {count} 次",
   "seasonClauseTvWatched": "观看电视 {count} 次",
   "seasonClauseHomeDecorations": "布置家居 {count} 次",
-  "seasonClauseCalendarViewed": "查看日历 {count} 次"
+  "seasonClauseCalendarViewed": "查看日历 {count} 次",
+  "homeSaveGameTimeLabel": "游戏时间",
+  "homeSaveRealTimeLabel": "现实时间",
+  "homeSaveGameTime": "第{year}年 {season}{day}日 {time}"
 }

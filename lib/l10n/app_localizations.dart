@@ -3675,6 +3675,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{checked the calendar 1 time} other{checked the calendar {count} times}}'**
   String seasonClauseCalendarViewed(int count);
+
+  /// No description provided for @homeSaveGameTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Game Time'**
+  String get homeSaveGameTimeLabel;
+
+  /// No description provided for @homeSaveRealTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Real Time'**
+  String get homeSaveRealTimeLabel;
+
+  /// No description provided for @homeSaveGameTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{season} {day}, Y{year} {time}'**
+  String homeSaveGameTime(int year, String season, int day, String time);
 }
 
 class _AppLocalizationsDelegate

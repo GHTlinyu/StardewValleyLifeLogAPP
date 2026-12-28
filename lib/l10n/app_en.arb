@@ -1897,5 +1897,24 @@
         "type": "int"
       }
     }
+  },
+  "homeSaveGameTimeLabel": "Game Time",
+  "homeSaveRealTimeLabel": "Real Time",
+  "homeSaveGameTime": "{season} {day}, Y{year} {time}",
+  "@homeSaveGameTime": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      },
+      "season": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
   }
 }

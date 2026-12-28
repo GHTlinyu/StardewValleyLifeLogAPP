@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:stardew_valley_life_log_app/features/home/domain/models/life_log_save_summary.dart';
 import 'package:stardew_valley_life_log_app/features/home/presentation/providers/life_log_controller_provider.dart';
 import 'package:stardew_valley_life_log_app/features/home/presentation/widgets/life_log_save_card.dart';
 import 'package:stardew_valley_life_log_app/features/home/presentation/widgets/save_memory_sheet.dart';
@@ -75,8 +76,8 @@ class HomePage extends ConsumerWidget {
       );
     }
 
-    final List<String> saveIds = state.saveIds;
-    if (saveIds.isEmpty) {
+    final List<LifeLogSaveSummary> saves = state.saves;
+    if (saves.isEmpty) {
       return _MessageView(
         showLogo: true,
         title: l10n.homeEmptyNoLogsTitle,
@@ -90,16 +91,16 @@ class HomePage extends ConsumerWidget {
       padding: const EdgeInsets.all(16),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        mainAxisExtent: 176,
+        mainAxisExtent: 216,
         crossAxisSpacing: 16,
         mainAxisSpacing: 16,
       ),
-      itemCount: saveIds.length,
+      itemCount: saves.length,
       itemBuilder: (BuildContext context, int index) {
-        final String saveId = saveIds[index];
+        final LifeLogSaveSummary save = saves[index];
         return LifeLogSaveCard(
-          saveId: saveId,
-          onTap: () => _showMemoryOptions(context, saveId),
+          save: save,
+          onTap: () => _showMemoryOptions(context, save.saveId),
         );
       },
     );

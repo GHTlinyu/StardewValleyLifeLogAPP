@@ -31,7 +31,10 @@
     - `AsyncError`：导入或读取失败，错误类型为 `LifeLogException`
     - `AsyncData<LifeLogHomeState>`：加载完成
       - `hasFile`：`bool`，是否已导入 `life_log.db`；未导入时为 `false`，加载成功后为 `true`
-      - `saveIds`：`List<String>`，归类后的存档 ID 列表；无文件或无数据时为 `[]`
+      - `saves`：`List<LifeLogSaveSummary>`，归类后的存档摘要列表（去重、忽略空 `save_id`，按最近事件时间倒序）；无文件或无数据时为 `[]`
+        - `saveId`：`String`，存档 ID
+        - `firstGameDay` / `firstGameTime`：`String`，该存档第一条事件（按 `occurred_at`、`id` 升序）的游戏日期与游戏内时间
+        - `firstOccurredAt`：`String`，该存档第一条事件的现实发生时间原始文本（`occurred_at`）
 
 ## 每日记忆
 

@@ -2136,4 +2136,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String seasonClauseCalendarViewed(int count) {
     return '查看日历 $count 次';
   }
+
+  @override
+  String get homeSaveGameTimeLabel => '游戏时间';
+
+  @override
+  String get homeSaveRealTimeLabel => '现实时间';
+
+  @override
+  String homeSaveGameTime(int year, String season, int day, String time) {
+    return '第$year年 $season$day日 $time';
+  }
 }

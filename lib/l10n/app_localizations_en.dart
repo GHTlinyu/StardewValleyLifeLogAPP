@@ -2906,4 +2906,15 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get homeSaveGameTimeLabel => 'Game Time';
+
+  @override
+  String get homeSaveRealTimeLabel => 'Real Time';
+
+  @override
+  String homeSaveGameTime(int year, String season, int day, String time) {
+    return '$season $day, Y$year $time';
+  }
 }
