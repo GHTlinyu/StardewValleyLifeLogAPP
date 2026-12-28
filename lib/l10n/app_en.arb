@@ -1,10 +1,10 @@
 {
   "@@locale": "en",
-  "appTitle": "Stardew Valley Life Log",
+  "appTitle": "Stardew Valley Log",
   "navDiary": "Diary",
   "navVillagers": "Villagers",
   "homeTitle": "Home",
-  "homeWelcome": "Stardew Valley Life Log",
+  "homeWelcome": "Stardew Valley Log",
   "userTitle": "User",
   "languageTitle": "Language",
   "languageChinese": "简体中文",
@@ -1895,6 +1895,25 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "homeSaveGameTimeLabel": "Game Time",
+  "homeSaveRealTimeLabel": "Real Time",
+  "homeSaveGameTime": "{season} {day}, Y{year} {time}",
+  "@homeSaveGameTime": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      },
+      "season": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
       }
     }
   }

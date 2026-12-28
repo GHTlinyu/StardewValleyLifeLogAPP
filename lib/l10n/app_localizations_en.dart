@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Stardew Valley Life Log';
+  String get appTitle => 'Stardew Valley Log';
 
   @override
   String get navDiary => 'Diary';
@@ -22,7 +22,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeTitle => 'Home';
 
   @override
-  String get homeWelcome => 'Stardew Valley Life Log';
+  String get homeWelcome => 'Stardew Valley Log';
 
   @override
   String get userTitle => 'User';
@@ -2905,5 +2905,16 @@ class AppLocalizationsEn extends AppLocalizations {
       one: 'checked the calendar 1 time',
     );
     return '$_temp0';
+  }
+
+  @override
+  String get homeSaveGameTimeLabel => 'Game Time';
+
+  @override
+  String get homeSaveRealTimeLabel => 'Real Time';
+
+  @override
+  String homeSaveGameTime(int year, String season, int day, String time) {
+    return '$season $day, Y$year $time';
   }
 }

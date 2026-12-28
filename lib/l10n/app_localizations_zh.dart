@@ -10,7 +10,7 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => '星露谷生活日志';
+  String get appTitle => '星露谷日志';
 
   @override
   String get navDiary => '日记';
@@ -22,7 +22,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeTitle => '首页';
 
   @override
-  String get homeWelcome => '星露谷生活日志';
+  String get homeWelcome => '星露谷日志';
 
   @override
   String get userTitle => '用户';
@@ -2135,5 +2135,16 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String seasonClauseCalendarViewed(int count) {
     return '查看日历 $count 次';
+  }
+
+  @override
+  String get homeSaveGameTimeLabel => '游戏时间';
+
+  @override
+  String get homeSaveRealTimeLabel => '现实时间';
+
+  @override
+  String homeSaveGameTime(int year, String season, int day, String time) {
+    return '第$year年 $season$day日 $time';
   }
 }

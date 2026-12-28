@@ -8,18 +8,21 @@ import 'package:stardew_valley_life_log_app/features/home/data/repositories/life
 import 'package:stardew_valley_life_log_app/features/home/data/services/life_log_import_service.dart';
 import 'package:stardew_valley_life_log_app/features/home/data/services/life_log_incoming_file_service.dart';
 import 'package:stardew_valley_life_log_app/features/home/domain/errors/life_log_exception.dart';
+import 'package:stardew_valley_life_log_app/features/home/domain/models/life_log_save_summary.dart';
 
 /// 首页日志状态。
 class LifeLogHomeState {
-  const LifeLogHomeState({required this.hasFile, required this.saveIds});
+  const LifeLogHomeState({required this.hasFile, required this.saves});
 
-  const LifeLogHomeState.empty() : hasFile = false, saveIds = const <String>[];
+  const LifeLogHomeState.empty()
+    : hasFile = false,
+      saves = const <LifeLogSaveSummary>[];
 
   /// 是否已导入 `life_log.db` 文件。
   final bool hasFile;
 
-  /// 归类后的存档 ID 列表。
-  final List<String> saveIds;
+  /// 归类后的存档摘要列表。
+  final List<LifeLogSaveSummary> saves;
 }
 
 /// 首页日志控制器：负责导入 `life_log.db`、打开只读数据库并加载日志列表。
@@ -92,9 +95,10 @@ class LifeLogController extends AsyncNotifier<LifeLogHomeState> {
     }
     try {
       final LifeLogDatabase database = await _openDatabase(file.path);
-      final List<String> saveIds = await LifeLogHomeRepository(database)
-          .loadSaveIds();
-      return LifeLogHomeState(hasFile: true, saveIds: saveIds);
+      final List<LifeLogSaveSummary> saves = await LifeLogHomeRepository(
+        database,
+      ).loadSaves();
+      return LifeLogHomeState(hasFile: true, saves: saves);
     } catch (error) {
       await _closeDatabase();
       throw _toException(error, fallback: LifeLogErrorCode.readFailed);
@@ -112,9 +116,10 @@ class LifeLogController extends AsyncNotifier<LifeLogHomeState> {
     await _closeDatabase();
     try {
       final LifeLogDatabase database = await _openDatabase(target.path);
-      final List<String> saveIds = await LifeLogHomeRepository(database)
-          .loadSaveIds();
-      return LifeLogHomeState(hasFile: true, saveIds: saveIds);
+      final List<LifeLogSaveSummary> saves = await LifeLogHomeRepository(
+        database,
+      ).loadSaves();
+      return LifeLogHomeState(hasFile: true, saves: saves);
     } catch (error) {
       await _closeDatabase();
       throw _toException(error, fallback: LifeLogErrorCode.readFailed);
