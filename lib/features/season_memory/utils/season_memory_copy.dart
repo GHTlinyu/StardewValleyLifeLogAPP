@@ -54,10 +54,15 @@ class SeasonHighlightCopy {
 
 /// NPC 榜单条目文案。
 class SeasonNpcRankCopy {
-  const SeasonNpcRankCopy({required this.name, required this.changeText});
+  const SeasonNpcRankCopy({
+    required this.name,
+    required this.changeText,
+    this.npcId,
+  });
 
   final String name;
   final String changeText;
+  final String? npcId;
 }
 
 /// NPC 关系回顾文案。
@@ -152,6 +157,7 @@ class SeasonMemoryCopy {
           .map(
             (SeasonNpcStanding standing) => SeasonNpcRankCopy(
               name: standing.npcName,
+              npcId: standing.npcId,
               changeText: l10n.seasonNpcPositiveChange(standing.netChange),
             ),
           )
@@ -162,6 +168,7 @@ class SeasonMemoryCopy {
           .map(
             (SeasonNpcStanding standing) => SeasonNpcRankCopy(
               name: standing.npcName,
+              npcId: standing.npcId,
               changeText: l10n.seasonNpcNegativeChange(-standing.netChange),
             ),
           )

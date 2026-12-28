@@ -1,7 +1,13 @@
 /// 单个 NPC 的季节好感度净变化。
 class SeasonNpcStanding {
-  const SeasonNpcStanding({required this.npcName, required this.netChange});
+  const SeasonNpcStanding({
+    required this.npcName,
+    required this.netChange,
+    this.npcId,
+  });
 
+  /// NPC 内部名（用于匹配头像素材；可能为空）。
+  final String? npcId;
   final String npcName;
   final int netChange;
 }

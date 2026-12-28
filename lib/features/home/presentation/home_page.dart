@@ -91,7 +91,7 @@ class HomePage extends ConsumerWidget {
       padding: const EdgeInsets.all(16),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        mainAxisExtent: 216,
+        mainAxisExtent: 248,
         crossAxisSpacing: 16,
         mainAxisSpacing: 16,
       ),

@@ -201,6 +201,7 @@ class SeasonMemoryRepository {
       )..where((t) => t.gameEventId.isIn(friendshipIds))).get();
       for (final row in rows) {
         details[row.gameEventId] = SeasonFriendshipDetails(
+          npcId: row.npcId,
           npcName: row.npcName,
           friendshipChange: row.friendshipChange,
         );

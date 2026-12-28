@@ -45,17 +45,12 @@ class LifeLogSaveCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      Row(
-                        children: <Widget>[
-                          Icon(Icons.menu_book_outlined, color: onContainer),
-                          const Spacer(),
-                          if (onTap != null)
-                            Icon(
-                              Icons.arrow_forward_ios_rounded,
-                              size: 14,
-                              color: onContainer.withValues(alpha: 0.6),
-                            ),
-                        ],
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Icon(
+                          Icons.menu_book_outlined,
+                          color: onContainer,
+                        ),
                       ),
                       const Spacer(),
                       Text(
@@ -141,8 +136,6 @@ class _TimeRow extends StatelessWidget {
                   color: color,
                   fontWeight: FontWeight.w600,
                 ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
               ),
             ],
           ),
