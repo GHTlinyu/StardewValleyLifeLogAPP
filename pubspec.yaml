@@ -52,6 +52,7 @@ flutter:
   # 资源与字体在需要时再开启：
   assets:
     - assets/images/
+    - assets/images/npc/
     - assets/icons/
     - assets/logo/
   #

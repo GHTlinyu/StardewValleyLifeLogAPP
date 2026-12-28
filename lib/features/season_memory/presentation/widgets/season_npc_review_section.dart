@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:stardew_valley_life_log_app/features/season_memory/utils/season_memory_copy.dart';
 import 'package:stardew_valley_life_log_app/l10n/app_localizations.dart';
+import 'package:stardew_valley_life_log_app/shared/widgets/npc_avatar.dart';
 import 'package:stardew_valley_life_log_app/shared/widgets/section_header.dart';
 
 /// NPC 关系回顾区块：互动概况、好感度增长最多与关系下降的村民。
@@ -136,14 +137,10 @@ class _NpcGroup extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 4),
                     child: Row(
                       children: <Widget>[
-                        CircleAvatar(
-                          radius: 14,
-                          backgroundColor: colorScheme.surfaceContainerHighest,
-                          child: Icon(
-                            Icons.person_outline,
-                            size: 16,
-                            color: colorScheme.onSurfaceVariant,
-                          ),
+                        NpcAvatar(
+                          npcId: entry.npcId,
+                          npcName: entry.name,
+                          size: 32,
                         ),
                         const SizedBox(width: 10),
                         Expanded(

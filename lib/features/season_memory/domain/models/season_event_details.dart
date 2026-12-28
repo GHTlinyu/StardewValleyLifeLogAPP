@@ -13,10 +13,12 @@ class SeasonNpcDetails extends SeasonEventDetails {
 /// NPC 好感度变化详情。
 class SeasonFriendshipDetails extends SeasonEventDetails {
   const SeasonFriendshipDetails({
+    required this.npcId,
     required this.npcName,
     required this.friendshipChange,
   });
 
+  final String npcId;
   final String npcName;
   final int friendshipChange;
 }

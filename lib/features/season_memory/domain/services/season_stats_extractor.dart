@@ -98,6 +98,34 @@ SeasonStatsResult extractSeasonStats(List<SeasonEvent> events) {
 
   final Set<String> interactedNpcNames = <String>{};
   final Map<String, int> npcNetChanges = <String, int>{};
+  final Map<String, String> npcDisplayNames = <String, String>{};
+  final Map<String, String> npcIds = <String, String>{};
+
+  void addNpcNetChange(SeasonFriendshipDetails details, int change) {
+    final String name = details.npcName.trim();
+    final String id = details.npcId.trim();
+    if (name.isEmpty && id.isEmpty) {
+      return;
+    }
+    final String key = id.isNotEmpty ? 'id:$id' : 'name:$name';
+    npcNetChanges.update(
+      key,
+      (int current) => current + change,
+      ifAbsent: () => change,
+    );
+    if (name.isNotEmpty) {
+      npcDisplayNames[key] = name;
+    }
+    if (id.isNotEmpty) {
+      npcIds[key] = id;
+    }
+  }
+
+  String npcDisplayNameFor(String key) {
+    return npcDisplayNames[key] ??
+        npcIds[key] ??
+        key.replaceFirst(RegExp(r'^(id|name):'), '');
+  }
 
   void updateDeepestFloor(int? floor) {
     if (floor == null || floor <= 0) {
@@ -183,14 +211,7 @@ SeasonStatsResult extractSeasonStats(List<SeasonEvent> events) {
           } else if (change < 0) {
             friendshipLossTotal += -change;
           }
-          final String name = details.npcName.trim();
-          if (name.isNotEmpty) {
-            npcNetChanges.update(
-              name,
-              (int current) => current + change,
-              ifAbsent: () => change,
-            );
-          }
+          addNpcNetChange(details, change);
         }
       case 'npc_heart_event':
         heartEventCount++;
@@ -312,8 +333,11 @@ SeasonStatsResult extractSeasonStats(List<SeasonEvent> events) {
       npcNetChanges.entries
           .where((MapEntry<String, int> entry) => entry.value > 0)
           .map(
-            (MapEntry<String, int> entry) =>
-                SeasonNpcStanding(npcName: entry.key, netChange: entry.value),
+            (MapEntry<String, int> entry) => SeasonNpcStanding(
+              npcId: npcIds[entry.key],
+              npcName: npcDisplayNameFor(entry.key),
+              netChange: entry.value,
+            ),
           )
           .toList()
         ..sort((SeasonNpcStanding a, SeasonNpcStanding b) {
@@ -324,8 +348,11 @@ SeasonStatsResult extractSeasonStats(List<SeasonEvent> events) {
       npcNetChanges.entries
           .where((MapEntry<String, int> entry) => entry.value < 0)
           .map(
-            (MapEntry<String, int> entry) =>
-                SeasonNpcStanding(npcName: entry.key, netChange: entry.value),
+            (MapEntry<String, int> entry) => SeasonNpcStanding(
+              npcId: npcIds[entry.key],
+              npcName: npcDisplayNameFor(entry.key),
+              netChange: entry.value,
+            ),
           )
           .toList()
         ..sort((SeasonNpcStanding a, SeasonNpcStanding b) {
