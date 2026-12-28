@@ -10,7 +10,7 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => '星露谷生活日志';
+  String get appTitle => '星露谷日志';
 
   @override
   String get navDiary => '日记';
@@ -22,7 +22,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeTitle => '首页';
 
   @override
-  String get homeWelcome => '星露谷生活日志';
+  String get homeWelcome => '星露谷日志';
 
   @override
   String get userTitle => '用户';

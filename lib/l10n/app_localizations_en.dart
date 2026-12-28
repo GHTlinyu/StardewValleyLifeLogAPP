@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Stardew Valley Life Log';
+  String get appTitle => 'Stardew Valley Log';
 
   @override
   String get navDiary => 'Diary';
@@ -22,7 +22,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeTitle => 'Home';
 
   @override
-  String get homeWelcome => 'Stardew Valley Life Log';
+  String get homeWelcome => 'Stardew Valley Log';
 
   @override
   String get userTitle => 'User';

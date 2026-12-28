@@ -1,6 +1,6 @@
 # StardewValleyLifeLogAPP
 
-StardewValleyLifeLogAPP（星露谷生活日志 App）是一款用于展示玩家在《星露谷物语》（Stardew Valley）游戏中的日志数据的移动端应用，方便玩家随时查看和回顾自己在游戏中的记录。
+StardewValleyLifeLogAPP（星露谷日志 App）是一款用于展示玩家在《星露谷物语》（Stardew Valley）游戏中的日志数据的移动端应用，方便玩家随时查看和回顾自己在游戏中的记录。
 
 ## 应用简介
 

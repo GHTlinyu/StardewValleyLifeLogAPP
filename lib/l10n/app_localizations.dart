@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Stardew Valley Life Log'**
+  /// **'Stardew Valley Log'**
   String get appTitle;
 
   /// No description provided for @navDiary.
@@ -125,7 +125,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeWelcome.
   ///
   /// In en, this message translates to:
-  /// **'Stardew Valley Life Log'**
+  /// **'Stardew Valley Log'**
   String get homeWelcome;
 
   /// No description provided for @userTitle.

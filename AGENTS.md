@@ -4,7 +4,7 @@
 
 ## 项目概览
 
-- **项目**：StardewValleyLifeLogAPP（星露谷生活日志 App）
+- **项目**：StardewValleyLifeLogAPP（星露谷日志 App）
 - **形态**：Flutter 移动端应用，目标平台为 Android 与 iOS
 - **标识**：Dart 包名 `stardew_valley_life_log_app`；Android `applicationId` / `namespace` 为 `com.stardewvalleylifelog.stardewvalleylifelogapp`，iOS Bundle ID 为 `com.stardewvalleylifelog.stardewvalleylifelogapp`
 

@@ -6,6 +6,7 @@ import 'package:stardew_valley_life_log_app/features/home/presentation/widgets/l
 import 'package:stardew_valley_life_log_app/features/home/presentation/widgets/save_memory_sheet.dart';
 import 'package:stardew_valley_life_log_app/features/home/utils/life_log_localization.dart';
 import 'package:stardew_valley_life_log_app/l10n/app_localizations.dart';
+import 'package:stardew_valley_life_log_app/shared/widgets/app_logo.dart';
 
 /// 首页：展示导入的 `life_log.db` 中的存档列表。
 class HomePage extends ConsumerWidget {
@@ -20,7 +21,14 @@ class HomePage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.homeTitle),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            AppLogo(size: 32, semanticLabel: l10n.appTitle),
+            const SizedBox(width: 10),
+            Text(l10n.homeTitle),
+          ],
+        ),
         actions: <Widget>[
           IconButton(
             tooltip: l10n.homeImportAction,
@@ -59,7 +67,7 @@ class HomePage extends ConsumerWidget {
 
     if (!state.hasFile) {
       return _MessageView(
-        icon: Icons.file_open_outlined,
+        showLogo: true,
         title: l10n.homeEmptyNoFileTitle,
         description: l10n.homeEmptyNoFileDescription,
         buttonLabel: l10n.homeImportButton,
@@ -70,7 +78,7 @@ class HomePage extends ConsumerWidget {
     final List<String> saveIds = state.saveIds;
     if (saveIds.isEmpty) {
       return _MessageView(
-        icon: Icons.article_outlined,
+        showLogo: true,
         title: l10n.homeEmptyNoLogsTitle,
         description: l10n.homeEmptyNoLogsDescription,
         buttonLabel: l10n.homeImportButton,
@@ -121,14 +129,16 @@ class HomePage extends ConsumerWidget {
 
 class _MessageView extends StatelessWidget {
   const _MessageView({
-    required this.icon,
+    this.icon,
+    this.showLogo = false,
     required this.title,
     required this.description,
     required this.buttonLabel,
     required this.onPressed,
   });
 
-  final IconData icon;
+  final IconData? icon;
+  final bool showLogo;
   final String title;
   final String description;
   final String buttonLabel;
@@ -144,7 +154,10 @@ class _MessageView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            Icon(icon, size: 56),
+            if (showLogo)
+              const AppLogo(size: 96, borderRadius: 22)
+            else
+              Icon(icon ?? Icons.info_outline, size: 56),
             const SizedBox(height: 16),
             Text(
               title,
