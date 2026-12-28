@@ -47,12 +47,8 @@ class LifeLogSaveCard extends StatelessWidget {
                     children: <Widget>[
                       Row(
                         children: <Widget>[
-                          Expanded(
-                            child: Icon(
-                              Icons.menu_book_outlined,
-                              color: onContainer,
-                            ),
-                          ),
+                          Icon(Icons.menu_book_outlined, color: onContainer),
+                          const Spacer(),
                           if (onTap != null)
                             Icon(
                               Icons.arrow_forward_ios_rounded,
